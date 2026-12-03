@@ -90,6 +90,10 @@ footer{background:var(--deep);border-top:0}
 .mapbox.mini{max-width:520px}
 .mpt text,.mlab{font:600 22px "Golos Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:6px}
 .mlab.big{font-size:26px;fill:var(--red)}
+.mnum{font:700 15px "Golos Text",sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.maplist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.maplist li{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.mn{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .mnote{font:16px "Golos Text",sans-serif;fill:var(--mute)}
 .mpt:hover circle,.mpt:focus circle{stroke:var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:14px;color:var(--mute)}
@@ -428,9 +432,10 @@ footer a{color:#9fd0f2}
 <section class="view band" data-v="map"><div class="wrap">
   <p class="crumb"><a href="#home">Главная</a> / Карта</p>
   <h2>Карта республики</h2>
-  <p>Схема долин Кубани, Теберды и Большого Зеленчука с городами, курортами и главными достопримечательностями. Нажмите на точку: путеводители откроются на портале, остальные места на Яндекс Картах.</p>
+  <p>Схема долин Кубани, Теберды и Большого Зеленчука с городами, курортами и 37 точками: водопадами, озёрами, храмами, городищами, обсерваторией. Номера на схеме соответствуют списку под ней. Нажмите на точку: путеводители откроются на портале, остальные места на Яндекс Картах.</p>
   <div class="legend"></div>
   <div class="mapbox"><svg id="bigmap" role="img" aria-label="Схема Карачаево-Черкесии с городами и достопримечательностями"></svg></div>
+  <h3 class="gsec">Все точки на карте</h3><ol class="maplist" id="maplist"></ol>
   <p class="meta">Хребет с зубцами: Главный Кавказский хребет. Синие линии: Кубань (справа), Теберда (в центре) и Большой Зеленчук (слева).</p>
 </div></section>
 
@@ -886,12 +891,31 @@ document.getElementById('govlist').innerHTML=govs.map(([c,items])=>`<h4 class="d
 
 /* ---------- карта республики (схема) ---------- */
 const pts=[
-  ['Черкесск','city',44.226,42.046,'cherkessk'],['Усть-Джегута','city',44.092,41.973],['Карачаевск','city',43.773,41.910],
-  ['Теберда','city',43.444,41.740,'teberda'],['Домбай','ski',43.289,41.624,'dombay'],['Зеленчукская','city',43.858,41.589],
-  ['Архыз (село)','ski',43.561,41.284,'arkhyz'],['Хабез','city',44.041,41.770],['Учкулан','city',43.452,42.079],['Хурзук','city',43.428,42.160],
-  ['Эльбрус','nature',43.349,42.440],['Бадукские озёра','nature',43.400,41.700],['Софийские озёра','nature',43.430,41.290],
-  ['Нижне-Архызское городище','history',43.680,41.456],['Сентинский храм','history',43.640,41.880],['Шоанинский храм','history',43.835,41.915],
-  ['БТА, САО РАН','science',43.647,41.440],['РАТАН-600','science',43.826,41.587]];
+  ['Черкесск','city',44.226,42.046,'cherkessk','Столица республики на Кубани.'],['Усть-Джегута','city',44.092,41.973,'','Город на Кубани по пути в горы.'],['Карачаевск','city',43.773,41.910,'','Ворота в Тебердинское ущелье.'],
+  ['Теберда','city',43.444,41.740,'teberda','Горноклиматический курорт, усадьба нацпарка.'],['Домбай','ski',43.289,41.624,'dombay','Горнолыжный курорт, 13 трасс.'],['Зеленчукская','city',43.858,41.589,'','Крупная станица по пути в Архыз.'],
+  ['Архыз (село)','ski',43.561,41.284,'arkhyz','Посёлок и всесезонный курорт.'],['Хабез','city',44.041,41.770,'','Черкесский аул, районный центр.'],['Учкулан','city',43.452,42.079,'','Аул в верховьях Кубани.'],['Хурзук','city',43.428,42.160,'','Аул у слияния истоков Кубани, родина Х. Байрамуковой и О. Касаева.'],
+  ['Эльбрус','nature',43.349,42.440,'','Высочайшая вершина России, 5642 м.'],['Бадукские озёра','nature',43.400,41.700,'','Три озера в пихтовом лесу, ≈1980 м.'],['Софийские озёра','nature',43.430,41.290,'','Озёра под ледниками горы София, круговой маршрут ≈12 км.'],
+  ['Нижне-Архызское городище','history',43.680,41.456,'','Аланский город X века с тремя храмами.'],['Сентинский храм','history',43.640,41.880,'','Аланский храм X века у Нижней Теберды.'],['Шоанинский храм','history',43.835,41.915,'','Храм конца X – начала XI века над Кубанью.'],
+  ['БТА, САО РАН','science',43.647,41.440,'','Оптический телескоп с зеркалом 6 м, экскурсии.'],['РАТАН-600','science',43.826,41.587,'','Кольцевой радиотелескоп диаметром 576 м.'],
+  ['Лик Христа','history',43.690,41.462,'','Наскальное изображение, найдено в 1999 году; лестница от Нижнего Архыза.'],
+  ['Лесо-Кяфарское городище','history',43.790,41.400,'','Остатки 19 дольменов возрастом ≈4 тыс. лет.'],
+  ['Озеро Любви','nature',43.520,41.310,'','Озеро ≈100 м в диаметре, 7 км от села Архыз.'],
+  ['Казачий водопад','nature',43.565,41.300,'','Лёгкая тропа нацпарка, 2 км от села Архыз.'],
+  ['Озеро Семицветное','nature',43.540,41.220,'','Высокогорное озеро на 2450 м, поход на день.'],
+  ['Дуккинские озёра','nature',43.600,41.120,'','Аркасарское, Рыбка и Сказка Кавказа.'],
+  ['Софийские водопады','nature',43.450,41.320,'','Водопад высотой ≈70 м.'],
+  ['Пик Динника','nature',43.500,41.170,'','Вершина ≈3200 м от станции «Орбита».'],
+  ['Мусса-Ачитара','ski',43.272,41.640,'','Верх гондолы Домбая, 3146 м, панорама хребта.'],
+  ['Алибекский ледник и Турье озеро','nature',43.300,41.550,'','Ущелье с альплагерем и озером у ледника.'],
+  ['Чучхурские водопады','nature',43.255,41.640,'','Каскад у подножия Домбай-Ульгена.'],
+  ['Суфруджинские водопады','nature',43.300,41.670,'','Каскад в лесу над Домбайской поляной.'],
+  ['Муруджинские озёра','nature',43.330,41.590,'','Высокогорные озёра на ≈2800 м.'],
+  ['Водопад Шумка','nature',43.455,41.725,'','Короткая тропа у Теберды.'],
+  ['Джамагатские нарзаны','nature',43.470,41.660,'','Ущелье с минеральными источниками.'],
+  ['Озеро Туманлы-Кёль','nature',43.360,41.820,'','Озеро в Гоначхирском ущелье.'],
+  ['Плато Бермамыт','nature',43.750,42.470,'','Плато с видом на Эльбрус.'],
+  ['Медовые водопады','nature',43.860,42.560,'','Каскад водопадов у границы с Кисловодском.'],
+  ['Термальные источники','nature',44.180,42.000,'','СОК «Горки» и «Жемчужина Кавказа» у Черкесска.']];
 const pcol={city:'#1d3557',ski:'#2f86c6',nature:'#2e7d4f',history:'#a3242a',science:'#c9a24a'};
 const pname={city:'Города и сёла',ski:'Курорты',nature:'Природа',history:'История',science:'Наука'};
 const B={lo0:40.95,lo1:42.65,la0:43.18,la1:44.36};
@@ -911,12 +935,13 @@ const drawMap=(svg,b,hl)=>{
    <polyline points="${line(ridge)}" fill="none" stroke="#9fb4c4" stroke-width="22" stroke-linecap="round" opacity=".35"/>
    <path d="${ridgeTeeth}" fill="#fff" stroke="#7d93a5" stroke-width="2"/>
    ${rivers.map(r=>`<polyline points="${line(r)}" fill="none" stroke="#5aa9dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
-   ${ps.map(([n,t,la,lo,g])=>{const[x,y]=proj(la,lo,W,H,b);const big=hl&&hl.includes(n);return `<a href="${g?'#'+g:esc(ymap(n+' Карачаево-Черкесия'))}" ${g?'':'target="_blank" rel="noopener"'} class="mpt"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${big?16:11}" fill="${pcol[t]}" stroke="#fff" stroke-width="4"/><text x="${(x+18).toFixed(0)}" y="${(y+7).toFixed(0)}" class="mlab${big?' big':''}">${esc(n)}</text></a>`}).join('')}
+   ${ps.map(([n,t,la,lo,g,d],i)=>{const[x,y]=proj(la,lo,W,H,b);const big=hl&&hl.includes(n);const lab=g||t==='city'||big;const num=pts.indexOf(ps[i])+1;return `<a href="${g?'#'+g:esc(ymap(n+' Карачаево-Черкесия'))}" ${g?'':'target="_blank" rel="noopener"'} class="mpt"><title>${esc(n+': '+d)}</title><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${big?16:lab?11:13}" fill="${pcol[t]}" stroke="#fff" stroke-width="4"/>${lab?`<text x="${(x+18).toFixed(0)}" y="${(y+7).toFixed(0)}" class="mlab${big?' big':''}">${esc(n)}</text>`:`<text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}" class="mnum">${num}</text>`}</a>`}).join('')}
    <text x="${W-20}" y="${H-18}" text-anchor="end" class="mnote">схема, положение точек приблизительное</text>`;
 };
 const legend=()=>Object.entries(pname).map(([k,v])=>`<span><i style="background:${pcol[k]}"></i>${v}</span>`).join('');
 document.querySelectorAll('.legend').forEach(e=>e.innerHTML=legend());
 drawMap(document.getElementById('bigmap'),B);
+document.getElementById('maplist').innerHTML=pts.map(([n,t,la,lo,g,d],i)=>`<li><span class="mn" style="background:${pcol[t]}">${i+1}</span><div><a href="${g?'#'+g:esc(ymap(n+' Карачаево-Черкесия'))}" ${g?'':'target="_blank" rel="noopener"'}><b>${esc(n)}</b></a> <span class="meta">· ${esc(pname[t].toLowerCase())}</span><br><span>${esc(d)}</span></div></li>`).join('');
 const gbox2={cherkessk:{lo0:41.55,lo1:42.25,la0:43.70,la1:44.33,hl:['Черкесск','Шоанинский храм','Усть-Джегута','Хабез']},
   arkhyz:{lo0:41.05,lo1:41.75,la0:43.38,la1:43.92,hl:['Архыз (село)','Нижне-Архызское городище','БТА, САО РАН','Софийские озёра','РАТАН-600','Зеленчукская']},
   dombay:{lo0:41.35,lo1:42.05,la0:43.22,la1:43.70,hl:['Домбай','Теберда','Бадукские озёра','Сентинский храм']},
