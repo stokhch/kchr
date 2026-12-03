@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карачаево-Черкесия: путеводитель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ясный путеводитель, тёплый к людям и точный в фактах
+   IDEA: развёрнутая туристская карта-буклет горной республики
+   PICTURE: многоплановый горный пейзаж: двуглавый Эльбрус, пики Домбая, Кубань, солнце с флага
+   COLOUR and TYPE: цвета флага КЧР: небесно-синий, травяной зелёный, красный акцент; Unbounded + Golos Text
+   LAYOUT: широкая шапка-пейзаж, ряд ссылок по разделам, полосы на всю ширину, карточки в сетке */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f0,#11151d);--ink:light-dark(#1b1b22,#f1ece2);--mute:light-dark(#5b5560,#b4ad9f);
+--sky:light-dark(#2f6fa3,#7fb6e3);--deep:light-dark(#1d2a4a,#151f38);--grass:light-dark(#2e7d4f,#6cc08f);
+--red:light-dark(#a3242a,#ff6b6b);--gold:#c9a24a;--card:light-dark(#fffdf8,#1a2130);--line:light-dark(#e4d7bf,#2c3446);
+--band:light-dark(#f3eadb,#171d29);--map:light-dark(#eef2ec,#1b2433);
+--horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Crect width='80' height='40' fill='%23f3eadb'/%3E%3Cpath d='M40 8 L48 20 L40 32 L32 20Z' fill='%23c9a24a'/%3E%3Cpath d='M32 20 C24 20 18 14 18 9 C18 4 24 3 26 7 C28 11 24 13 22 11 M48 20 C56 20 62 14 62 9 C62 4 56 3 54 7 C52 11 56 13 58 11 M32 20 C24 20 18 26 18 31 C18 36 24 37 26 33 C28 29 24 27 22 29 M48 20 C56 20 62 26 62 31 C62 36 56 37 54 33 C52 29 56 27 58 29' fill='none' stroke='%23a3242a' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M0 20 L6 14 L12 20 L6 26Z M68 20 L74 14 L80 20 L74 26Z' fill='%23a3242a'/%3E%3C/svg%3E");--zig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 12 L6 2 L12 12 L18 2 L24 12' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ccircle cx='12' cy='3' r='1.6' fill='%23c9a24a'/%3E%3C/svg%3E");--lat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 L44 24 L24 44 L4 24Z M24 14 L34 24 L24 34 L14 24Z' fill='none' stroke='%23c9a24a' stroke-opacity='.22' stroke-width='1.5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Crect width='80' height='40' fill='%231d2a4a'/%3E%3Cpath d='M40 8 L48 20 L40 32 L32 20Z' fill='%23c9a24a'/%3E%3Cpath d='M32 20 C24 20 18 14 18 9 C18 4 24 3 26 7 C28 11 24 13 22 11 M48 20 C56 20 62 14 62 9 C62 4 56 3 54 7 C52 11 56 13 58 11 M32 20 C24 20 18 26 18 31 C18 36 24 37 26 33 C28 29 24 27 22 29 M48 20 C56 20 62 26 62 31 C62 36 56 37 54 33 C52 29 56 27 58 29' fill='none' stroke='%23d9534f' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M0 20 L6 14 L12 20 L6 26Z M68 20 L74 14 L80 20 L74 26Z' fill='%23d9534f'/%3E%3C/svg%3E")}}
+:root[data-theme=dark]{--horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Crect width='80' height='40' fill='%231d2a4a'/%3E%3Cpath d='M40 8 L48 20 L40 32 L32 20Z' fill='%23c9a24a'/%3E%3Cpath d='M32 20 C24 20 18 14 18 9 C18 4 24 3 26 7 C28 11 24 13 22 11 M48 20 C56 20 62 14 62 9 C62 4 56 3 54 7 C52 11 56 13 58 11 M32 20 C24 20 18 26 18 31 C18 36 24 37 26 33 C28 29 24 27 22 29 M48 20 C56 20 62 26 62 31 C62 36 56 37 54 33 C52 29 56 27 58 29' fill='none' stroke='%23d9534f' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M0 20 L6 14 L12 20 L6 26Z M68 20 L74 14 L80 20 L74 26Z' fill='%23d9534f'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.4vw,58px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:500;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sun{animation:none!important}}
+
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:18px;padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
+.hero p{color:#d8e8f4;font-size:17.5px}
+.kicker{font-weight:600;color:#9fd0f2}
+.quick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quick span{font-weight:600;color:#9fd0f2;margin-right:4px}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:#0f3a5c;font-weight:600;text-decoration:none}
+.quick a:hover,.quick a:focus-visible{background:#ffd9da;outline:2px solid #fff;outline-offset:2px}
+.scene{display:block;width:100%;height:clamp(240px,38vw,440px);margin-top:-10px}
+.sun{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.facts div{background:var(--card);padding:16px max(2vw,14px)}
+.facts b{display:block;font:700 clamp(20px,2.4vw,28px)/1.1 Unbounded,sans-serif;color:var(--deep);white-space:nowrap}
+:root[data-theme=dark] .facts b{color:#9fd0f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:#9fd0f2}}
+.facts span{font-size:14px;color:var(--mute)}
+
+
+/* этнический слой: войлочный «бараний рог», золотное шитьё */
+.orn{height:40px;background:var(--horn) repeat-x center/80px 40px;border-block:3px solid var(--gold)}
+.zig{height:12px;background:var(--zig) repeat-x center/24px 12px}
+.top{border-bottom:0;box-shadow:inset 0 -12px 0 -9px var(--gold)}
+.brand::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 3px var(--deep),0 0 0 5px var(--gold)}
+h2{position:relative;padding-left:30px}
+h2::before{content:"";position:absolute;left:2px;top:.32em;width:14px;height:14px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.hero h1,.gcard b{letter-spacing:.01em}
+.hero{background:radial-gradient(120% 90% at 80% 0%,#2b3d6b 0%,#1d2a4a 55%,#131c33 100%)}
+.hero .kicker{color:var(--gold);letter-spacing:.04em}
+.hero h1{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.quick a{background:#f3eadb;color:#1d2a4a;border:2px solid var(--gold)}
+.quick a:hover,.quick a:focus-visible{background:var(--gold);color:#1d2a4a}
+.facts b{color:var(--red)!important}
+.card{border-color:var(--line);border-radius:16px;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(29,42,74,.45)}
+.gcard{background:var(--lat) center/48px 48px,linear-gradient(160deg,#24345c,#1d2a4a 60%,#151f38);border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #1d2a4a,inset 0 0 0 5px rgba(201,162,74,.6)}
+.gcard svg{width:100%;height:auto;max-height:110px;border-radius:10px;background:rgba(255,255,255,.06)}
+.gcard .sub{color:var(--gold)}
+.ghero{background:var(--lat) center/48px 48px,var(--band);position:relative}
+.gill{max-width:1240px;margin:0 auto 6px}.gill svg{width:min(100%,360px);height:auto;display:block;border-radius:14px;background:#1d2a4a;border:2px solid var(--gold)}
+.tiles a{border-radius:14px;border-color:var(--line);position:relative;padding-left:44px}
+.tiles a::before{content:"";position:absolute;left:16px;top:22px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.tiles a:hover,.tiles a:focus-visible{border-color:var(--red);outline:2px solid var(--red)}
+.tl{border-left-color:var(--gold)}.tl li::before{border-color:var(--red);border-radius:2px;transform:rotate(45deg)}
+.pill{border-color:var(--red)}.pill:hover{background:var(--red);color:#fff}
+.menu a.on{background:var(--gold);color:#1d2a4a}
+.rate{color:#b07d10}
+.note{border-left-color:var(--gold);background:var(--lat) right/48px 48px,var(--card)}
+footer{background:var(--deep);border-top:0}
+.mapbox{position:relative;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--map);box-shadow:inset 0 0 0 5px var(--card)}
+.mapbox svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.mapbox.mini{max-width:520px}
+.mpt text,.mlab{font:600 22px "Golos Text",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--map);stroke-width:6px}
+.mlab.big{font-size:26px;fill:var(--red)}
+.mnote{font:16px "Golos Text",sans-serif;fill:var(--mute)}
+.mpt:hover circle,.mpt:focus circle{stroke:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.schemebox{border:2px solid var(--gold);border-radius:16px;background:var(--card);padding:10px;overflow-x:auto}
+.schemebox svg{display:block;width:100%;min-width:620px;height:auto}
+.tl-line path{fill:none;stroke:var(--red);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.tl-st circle{fill:var(--card);stroke:var(--deep);stroke-width:6}.tl-st circle.hub{stroke:var(--red);stroke-width:8}.tl-st circle.end{fill:var(--gold);stroke:var(--deep)}
+.tl-st text{font:600 20px "Golos Text",sans-serif;fill:var(--ink);text-anchor:middle}.tl-st text.s{font-weight:400;font-size:15px;fill:var(--mute)}
+.tl-t text{font:600 15px "Golos Text",sans-serif;fill:var(--mute);text-anchor:middle}
+.sclab{font:16px "Golos Text",sans-serif;fill:var(--ink)}.sch{font-weight:700;fill:var(--red)}
+.fl.climb{background:linear-gradient(90deg,var(--gold),var(--red))}
+.tel{font-weight:600}
+/* top bar & views */
+.top{position:relative;z-index:30;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px max(5vw,16px)}
+.brand{font:700 17px Unbounded,sans-serif;color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;margin-right:auto}
+.menubtn{display:none;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;font:600 16px "Golos Text",sans-serif;cursor:pointer}
+.menu{display:flex;flex-wrap:wrap;gap:2px 10px;width:100%}
+.mg{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.mg span{display:none}
+.mg+.mg{border-left:1px solid rgba(255,255,255,.25);padding-left:10px}
+.menu a{color:#fff;text-decoration:none;padding:6px 9px;font-size:15px;border-radius:18px;min-height:40px;display:inline-flex;align-items:center;font-weight:500}
+.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.menu a.on{background:#fff;color:#0f3a5c}
+@media(max-width:900px){.menubtn{display:block}.menu{display:none}.menu.open{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 0 12px}.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mg+.mg{border:0;padding:0}.mg span{display:block;grid-column:1/-1;margin:6px 0 0;font-size:13px;color:#9fd0f2}}
+.view{display:none}.view.on{display:block}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}.crumb a{color:inherit}
+.ghero{background:var(--band)}
+.ghero .kicker{color:var(--sky);font-weight:600}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.gcard{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:var(--deep);color:#e4f0f8;text-decoration:none;min-height:220px}
+.gcard b{font:700 26px/1.1 Unbounded,sans-serif;color:#fff}.gcard .sub{color:#9fd0f2;font-weight:600}.gcard .go{margin-top:auto;font-weight:600;color:#fff}
+.gcard:hover,.gcard:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.tiles a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.tiles a b{font-size:17px}.tiles a span{font-size:14px;color:var(--mute)}
+.tiles a:hover,.tiles a:focus-visible{border-color:var(--sky);outline:2px solid var(--sky)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--deep);color:var(--ink);text-decoration:none;font-weight:600}
+.dcat{margin:18px 0 8px;font-size:16px;color:var(--mute);font-weight:600}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.ditem{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.ditem b{font-size:16px}.ditem .dw{color:var(--mute);font-size:14px}
+.dl{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.rate{font-weight:700;color:#b7791f}.rate small{font-weight:400;color:var(--mute);font-size:13px}
+.toprate{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:8px}
+.toprate li{counter-increment:t;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.toprate li::before{content:counter(t);font:700 18px Unbounded,sans-serif;color:var(--sky);min-width:1.4em}
+.toprate a{color:var(--ink)}
+.norate{font-size:13px;color:var(--mute)}.dl a{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);min-width:min(100%,220px)}
+.pager a span{font-size:13px;color:var(--mute)}.pager a b{font-size:17px}.pager a.nx{text-align:right;margin-left:auto}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--band);outline:2px solid var(--sky);outline-offset:-2px}
+@media(max-width:900px){nav.toc{position:static}}
+
+/* layouts */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+.card p{font-size:15.5px;margin-bottom:.6em}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;background:var(--band);color:var(--mute);margin-bottom:8px}
+.t-nature{color:var(--grass)}.t-history{color:var(--red)}.t-science{color:var(--sky)}.t-ski{color:var(--deep)}
+:root[data-theme=dark] .t-ski{color:#9fd0f2}
+.meta{font-size:14px;color:var(--mute)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--sky)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;white-space:nowrap}
+
+/* peoples bars */
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center}
+.bar .tr{height:22px;background:var(--band);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;border-radius:6px}
+.bar .v{text-align:right;font-weight:600;white-space:nowrap}
+@media(max-width:420px){.bar{grid-template-columns:7em minmax(0,1fr) 3.6em;font-size:14px}}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.filters button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.search{min-height:44px;font:16px "Golos Text",sans-serif;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px}
+.empty{color:var(--mute);padding:20px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.tabs button{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--deep);background:transparent;color:var(--ink);font:600 16px "Golos Text",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.gh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-bottom:22px}
+@media(max-width:800px){.gh{grid-template-columns:minmax(0,1fr)}}
+.gfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;align-self:start}
+.gfacts div{background:var(--card);padding:12px 14px}.gfacts b{display:block;font:600 18px/1.2 Unbounded,sans-serif}.gfacts span{font-size:13.5px;color:var(--mute)}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.gcols ul{margin:0;padding-left:1.1em}.gcols li{margin-bottom:.45em;font-size:15.5px}
+.gsec{margin:22px 0 10px}
+.rg{margin:0 0 26px}.rg h3{margin-bottom:12px}
+.res a.t{font-weight:600;font-size:17px;text-decoration:none;overflow-wrap:anywhere}.res a.t:hover{text-decoration:underline}
+.ok{display:inline-block;font-size:13px;color:var(--grass);font-weight:600;margin-left:6px;white-space:nowrap}
+
+/* tables */
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.note{border-left:4px solid var(--red);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+footer{background:var(--deep);color:#cfe1ee;font-size:14.5px}
+footer a{color:#9fd0f2}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home">Карачаево-Черкесия</a>
+  <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav id="menu" class="menu" aria-label="Разделы портала">
+    <div class="mg"><span>Путеводители</span><a href="#guides">Путеводители</a><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a></div>
+    <div class="mg"><span>О республике</span><a href="#nature">Природа</a><a href="#history">История</a><a href="#peoples">Народы и культура</a><a href="#people">Известные люди</a><a href="#cities">Города</a></div>
+    <div class="mg"><span>Путешествие</span><a href="#places">Что посмотреть</a><a href="#food">Кухня</a><a href="#map">Карта</a><a href="#transport">Транспорт</a><a href="#gov">Учреждения</a><a href="#info">Практическая информация</a><a href="#links">Ресурсы</a></div>
+  </nav>
+</header>
+<div class="zig" aria-hidden="true" style="background-color:var(--deep)"></div>
+<main>
+<div class="view" data-v="home">
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Независимый информационный путеводитель</div>
+    <h1>Карачаево-Черкесия: горы, народы и дороги к ним</h1>
+    <div class="quick" aria-label="Путеводители по городам и курортам"><span>Путеводители:</span><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a></div>
+    <p>Республика на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса. Здесь рядом живут карачаевцы, русские, черкесы, абазины и ногайцы, стоят храмы аланской эпохи и работает крупнейший телескоп России.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Горный пейзаж: двуглавый Эльбрус, пики Домбая и долина Кубани">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a5c"/><stop offset="1" stop-color="#3f8fc9"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4fb"/><stop offset=".45" stop-color="#a9cbe3"/><stop offset="1" stop-color="#5d8fb3"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c9dcea"/><stop offset=".55" stop-color="#4f7a96"/><stop offset="1" stop-color="#2a5470"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a63"/><stop offset="1" stop-color="#1f5e3a"/></linearGradient>
+      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d4f"/><stop offset="1" stop-color="#174a2e"/></linearGradient>
+      <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc3ee"/><stop offset="1" stop-color="#bfe3f8"/></linearGradient>
+      <path id="fir" d="M0 0 L-9 22 L-4 22 L-12 40 L12 40 L4 22 L9 22 Z"/>
+    </defs>
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <g class="sun"><circle cx="905" cy="120" r="54" fill="#ffffff" opacity=".95"/><circle cx="905" cy="120" r="78" fill="#ffffff" opacity=".12"/></g>
+    <!-- Elbrus, two summits, far plane -->
+    <path d="M560 300 L700 175 Q735 140 760 128 Q778 120 792 132 L810 150 Q830 132 850 138 Q868 142 885 165 L1010 300 Z" fill="url(#far)"/>
+    <path d="M760 128 Q778 120 792 132 L810 150 Q830 132 850 138 Q868 142 885 165 L860 175 L840 158 L820 172 L800 152 L780 168 L760 150 L735 160 Z" fill="#fff"/>
+    <!-- Dombay peaks, middle plane -->
+    <path d="M-20 330 L120 210 L170 240 L250 120 L285 150 L315 95 L360 170 L420 140 L520 250 L600 215 L720 330 Z" fill="url(#mid)"/>
+    <path d="M250 120 L285 150 L315 95 L345 145 L320 160 L300 140 L280 168 L262 150 L232 160 Z" fill="#fff"/>
+    <path d="M315 95 L360 170 L340 175 Z" fill="#0f3a5c" opacity=".25"/>
+    <path d="M700 340 L880 230 L960 270 L1040 210 L1220 330 Z" fill="#3c6b8a"/>
+    <!-- foothills -->
+    <path d="M-20 360 Q150 280 320 330 T640 320 T980 300 T1220 320 L1220 440 L-20 440 Z" fill="url(#hill)"/>
+    <path d="M-20 400 Q220 340 460 380 T900 370 T1220 380 L1220 440 L-20 440 Z" fill="url(#hill2)"/>
+    <!-- Kuban river -->
+    <path d="M620 330 Q560 360 600 385 T540 440 L600 440 Q640 400 655 380 T660 330 Z" fill="url(#river)" opacity=".9"/>
+    <g fill="#123d26">
+      <use href="#fir" x="120" y="345"/><use href="#fir" x="150" y="352" transform="scale(1)"/><use href="#fir" x="185" y="344"/>
+      <use href="#fir" x="760" y="338"/><use href="#fir" x="795" y="346"/><use href="#fir" x="830" y="340"/><use href="#fir" x="1080" y="335"/><use href="#fir" x="1110" y="342"/>
+      <use href="#fir" x="420" y="368"/><use href="#fir" x="455" y="372"/>
+    </g>
+    <text x="772" y="110" fill="#ffffff" font-family="Golos Text,sans-serif" font-size="17" font-weight="600" text-anchor="middle">Эльбрус</text>
+    <text x="315" y="80" fill="#ffffff" font-family="Golos Text,sans-serif" font-size="17" font-weight="600" text-anchor="middle">Домбай-Ульген</text>
+  </svg>
+  <div class="facts">
+    <div><b>14 277 км²</b><span>площадь</span></div>
+    <div><b>469 865</b><span>жителей, перепись 2021</span></div>
+    <div><b>5642 м</b><span>Эльбрус, высшая точка</span></div>
+    <div><b>Черкесск</b><span>столица на Кубани</span></div>
+    <div><b>5 языков</b><span>государственных: абазинский, карачаевский, ногайский, русский, черкесский</span></div>
+  </div>
+</section>
+<div class="orn" aria-hidden="true"></div>
+<section class="band"><div class="wrap">
+  <h2>Путеводители</h2>
+  <p>Подробно о четырёх главных точках республики: история, достопримечательности, маршруты, план по дням, транспорт, жильё, еда и сезоны.</p>
+  <div class="gcards" id="guideCardsHome"></div>
+  <h2 style="margin-top:40px">Разделы портала</h2>
+  <div class="tiles">
+    <a href="#nature"><b>Природа</b><span>Горы, реки, климат, нацпарк</span></a>
+    <a href="#history"><b>История</b><span>От Алании до республики</span></a>
+    <a href="#peoples"><b>Народы и культура</b><span>Пять народов и их языки</span></a>
+    <a href="#people"><b>Известные люди</b><span>Уроженцы республики</span></a>
+    <a href="#cities"><b>Города</b><span>Черкесск, Карачаевск и другие</span></a>
+    <a href="#places"><b>Что посмотреть</b><span>14 мест с фильтром и поиском</span></a>
+    <a href="#food"><b>Кухня</b><span>Хычины, айран, сыр</span></a>
+    <a href="#map"><b>Карта</b><span>Схема республики с точками</span></a>
+    <a href="#transport"><b>Транспорт</b><span>Автобусы, поезда, схема</span></a>
+    <a href="#gov"><b>Учреждения</b><span>Адреса и телефоны ведомств</span></a>
+    <a href="#info"><b>Практическая информация</b><span>Дорога, сезоны, безопасность</span></a>
+    <a href="#links"><b>Ресурсы</b><span>Каталог проверенных сайтов</span></a>
+  </div>
+</div></section>
+</div>
+<section class="view band" data-v="nature"><div class="wrap two">
+  <div>
+    <h2>Природа: от степи до ледников</h2>
+    <p>Республика занимает северные склоны Большого Кавказа в верховьях Кубани. На юге проходит Главный Кавказский хребет с ледниками и пиками выше 4000 м, к северу горы сменяются Скалистым и Пастбищным хребтами, а затем предгорной равниной вокруг Черкесска.</p>
+    <p>Главная река, Кубань, рождается у подножия Эльбруса при слиянии Уллукама и Учкулана. Её притоки Теберда, Большой и Малый Зеленчук, Уруп и Большая Лаба прорезают живописные долины, по которым и проложены основные туристические дороги.</p>
+    <p>Климат умеренный: средняя температура января около −3 °C, июля около +21 °C. Осадков на равнине выпадает около 550 мм в год, в высокогорье до 2500 мм, поэтому снег в Домбае и Архызе держится с декабря по апрель.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag t-nature">Охраняемая природа</span><h3>Тебердинский национальный парк</h3><p>Основан как заповедник в 1936 году, в 2021-м получил статус национального парка без изменения границ. Более 112 тыс. га: пихтовые леса, альпийские луга, ледники, туры и серны.</p></div>
+    <div class="card"><span class="tag t-nature">Горы</span><h3>Эльбрус</h3><p>Высочайшая вершина России и Европы. Западная вершина (5642 м) лежит на границе Карачаево-Черкесии и Кабардино-Балкарии; из Карачаево-Черкесии к его западным склонам ведут маршруты из долины Уллукама от Хурзука.</p></div>
+    <div class="card"><span class="tag t-nature">Горы</span><h3>Домбайская поляна</h3><p>Посёлок на высоте около 1650 м в окружении пиков Домбай-Ульген, Белалакая, Софруджу и Сулахат. Вокруг ледники, водопады и высокогорные озёра.</p></div>
+  </div>
+</div></section>
+
+<section class="view band" data-v="history"><div class="wrap two">
+  <div>
+    <h2>История: Алания, Кавказская война, автономия</h2>
+    <p>Земли республики населены с глубокой древности. В раннем Средневековье здесь лежало ядро Алании; в долине Большого Зеленчука находился крупный городской и церковный центр, остатки которого сегодня называют Нижне-Архызским городищем.</p>
+    <p>После монгольских нашествий на этих территориях сложились общества предков современных народов. В XIX веке край стал ареной Кавказской войны; её последствия, в том числе массовое переселение адыгов и абазин в Османскую империю, сильно изменили карту расселения.</p>
+    <p>Самая тяжёлая страница XX века: депортация карачаевского народа в ноябре 1943 года, когда в Среднюю Азию выслали около 70 тыс. человек. Народ был реабилитирован и вернулся на родину в 1957 году; 3 мая в республике отмечают День возрождения карачаевского народа.</p>
+  </div>
+  <ol class="tl">
+    <li><b>X век</b>Строятся Нижне-Архызские, Сентинский и Шоанинский храмы: памятники аланского христианства.</li>
+    <li><b>1804–1825</b>Батальпашинский редут на Кубани, затем станица Баталпашинская: будущий Черкесск.</li>
+    <li><b>1817–1864</b>Кавказская война и мухаджирство адыгов, абазин, ногайцев.</li>
+    <li><b>12 января 1922</b>Образована Карачаево-Черкесская автономная область.</li>
+    <li><b>1926–1943</b>Раздельные Карачаевская и Черкесская автономные области.</li>
+    <li><b>Ноябрь 1943</b>Депортация карачаевцев, ликвидация Карачаевской АО.</li>
+    <li><b>9 января 1957</b>Восстановлена единая Карачаево-Черкесская АО.</li>
+    <li><b>3 июля 1991</b>Преобразование в автономную республику.</li>
+    <li><b>9 декабря 1992</b>Название Карачаево-Черкесская Республика закреплено в Конституции РФ.</li>
+  </ol>
+</div></section>
+
+<section class="view band" data-v="peoples"><div class="wrap">
+  <h2>Народы и культура</h2>
+  <div class="two">
+    <div>
+      <p>Карачаево-Черкесия многонациональна: пять народов имеют здесь статус титульных, а их языки, наряду с русским, государственные. Языки принадлежат к трём разным семьям: тюркской (карачаевский, ногайский), абхазо-адыгской (черкесский, абазинский) и славянской (русский).</p>
+      <div class="bars" id="bars" aria-label="Национальный состав по переписи 2021 года"></div>
+      <p class="meta" style="margin-top:12px">Доля от указавших национальность, Всероссийская перепись 2020 года (проведена в 2021-м).</p>
+    </div>
+    <div class="grid" id="peopleCards"></div>
+  </div>
+</div></section>
+
+<section class="view band" data-v="people"><div class="wrap">
+  <h2>Известные люди: история и современность</h2>
+  <p>Уроженцы республики и люди, чья судьба с ней связана: просветители, писатели, герои войны, политики, музыканты и спортсмены. Список не исчерпывающий: мы включили только тех, чьи биографии смогли сверить по источникам.</p>
+  <h3 style="margin-top:8px">История</h3>
+  <div class="grid" id="pplPast"></div>
+  <h3 style="margin-top:28px">Современность</h3>
+  <div class="grid" id="pplNow"></div>
+</div></section>
+
+<section class="view band" data-v="cities"><div class="wrap">
+  <h2>Города и посёлки</h2>
+  <p>Административно республика делится на 10 муниципальных районов и 2 городских округа: Черкесск и Карачаевск.</p>
+  <div class="grid" id="cityCards"></div>
+</div></section>
+
+<section class="view band" data-v="places"><div class="wrap">
+  <h2>Что посмотреть</h2>
+  <div class="filters" role="group" aria-label="Фильтр мест">
+    <button data-f="all" aria-pressed="true">Все</button>
+    <button data-f="nature" aria-pressed="false">Природа</button>
+    <button data-f="history" aria-pressed="false">История</button>
+    <button data-f="science" aria-pressed="false">Наука</button>
+    <button data-f="ski" aria-pressed="false">Курорты</button>
+    <input class="search" id="q" type="search" placeholder="Поиск: озеро, храм, Архыз…" aria-label="Поиск по местам">
+  </div>
+  <div class="grid" id="places"></div>
+  <p class="empty" id="none" hidden>Ничего не нашлось. Попробуйте другое слово или сбросьте фильтр.</p>
+</div></section>
+
+<section class="view band" data-v="food"><div class="wrap">
+  <h2>Кухня: сыр, айран и тонкие лепёшки</h2>
+  <p>Кухня гор строится на молоке, мясе и муке. В каждой семье свои рецепты, а у разных народов одно блюдо может называться по-разному.</p>
+  <div class="grid" id="dishes"></div>
+</div></section>
+
+<section class="view band" data-v="info"><div class="wrap">
+  <h2>Практическая информация</h2>
+  <div class="two">
+    <div>
+      <h3>Как добраться</h3>
+      <table class="stack">
+        <thead><tr><th>Маршрут</th><th>Как</th><th class="n">Расстояние</th></tr></thead>
+        <tbody>
+          <tr><td>Аэропорт Минеральные Воды → Черкесск</td><td>Такси, автобус, трансфер</td><td class="n">≈ 100 км</td></tr>
+          <tr><td>Минеральные Воды → Домбай</td><td>Трансфер или авто через Черкесск и Карачаевск</td><td class="n">≈ 200 км</td></tr>
+          <tr><td>Минеральные Воды → Архыз (Романтик)</td><td>Трансфер, автобус около 4,5 ч</td><td class="n">≈ 210 км</td></tr>
+          <tr><td>Черкесск → Архыз</td><td>Авто через Зеленчукскую</td><td class="n">≈ 126 км</td></tr>
+          <tr><td>Поезд</td><td>До Невинномысска (поезда дальнего следования), далее авто</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="meta" style="margin-top:10px">Расстояния приблизительные, по путеводителям; время в пути зависит от сезона и перевалов.</p>
+    </div>
+    <div>
+      <h3>Полезно знать</h3>
+      <table class="stack">
+        <thead><tr><th>Тема</th><th>Что важно</th></tr></thead>
+        <tbody>
+          <tr><td>Время</td><td>Московское, UTC+3</td></tr>
+          <tr><td>Экстренные службы</td><td>112 (единый номер), с мобильного без сим-карты тоже</td></tr>
+          <tr><td>Сезон катания</td><td>Декабрь – апрель; комфортнее всего февраль и март</td></tr>
+          <tr><td>Треккинг</td><td>Июль – сентябрь, когда открываются перевалы и озёра</td></tr>
+          <tr><td>Погранзона</td><td>Часть маршрутов у Главного хребта в пограничной зоне: на них нужен пропуск ПУ ФСБ, оформляйте заранее</td></tr>
+          <tr><td>Нацпарк</td><td>На ряд участков Тебердинского нацпарка может взиматься плата за посещение; ходите только по разрешённым маршрутам</td></tr>
+          <tr><td>Этикет</td><td>Скромная одежда в сёлах и храмах; спрашивайте разрешения перед фотосъёмкой людей</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note"><b>Безопасность в горах.</b> Регистрируйте групповые походы в МЧС, следите за лавинными предупреждениями зимой и не выходите на ледники без снаряжения и проводника. Погода в высокогорье меняется за час.</div>
+</div></section>
+<section class="view band" data-v="links"><div class="wrap">
+  <h2>Каталог информационных ресурсов</h2>
+  <p>Подборка современных сайтов о республике: новости, путеводители, наука, образование, библиотеки и справочники. Ссылки с отметкой «открывается» мы проверили 3 декабря 2026 года.</p>
+  <div id="res"></div>
+  <div class="note"><b>Официальные сайты, которые не удалось проверить.</b> Эти ресурсы не отвечают на автоматические запросы из-за рубежа, поэтому мы не смогли проверить их сами. Из России они обычно открываются: <span id="resGov"></span></div>
+</div></section>
+<section class="view band" data-v="guides"><div class="wrap">
+  <p class="crumb"><a href="#home">Главная</a> / Путеводители</p>
+  <h2>Путеводители</h2>
+  <p>Выберите место: на каждой странице история, что посмотреть, пешие маршруты, план по дням, как добраться, где жить, что попробовать и когда ехать.</p>
+  <div class="gcards" id="guideCards"></div>
+</div></section>
+<div class="view" data-v="cherkessk" id="g-cherkessk"></div>
+<div class="view" data-v="arkhyz" id="g-arkhyz"></div>
+<div class="view" data-v="dombay" id="g-dombay"></div>
+<div class="view" data-v="teberda" id="g-teberda"></div>
+<section class="view band" data-v="map"><div class="wrap">
+  <p class="crumb"><a href="#home">Главная</a> / Карта</p>
+  <h2>Карта республики</h2>
+  <p>Схема долин Кубани, Теберды и Большого Зеленчука с городами, курортами и главными достопримечательностями. Нажмите на точку: путеводители откроются на портале, остальные места на Яндекс Картах.</p>
+  <div class="legend"></div>
+  <div class="mapbox"><svg id="bigmap" role="img" aria-label="Схема Карачаево-Черкесии с городами и достопримечательностями"></svg></div>
+  <p class="meta">Хребет с зубцами: Главный Кавказский хребет. Синие линии: Кубань (справа), Теберда (в центре) и Большой Зеленчук (слева).</p>
+</div></section>
+
+<section class="view band" data-v="transport"><div class="wrap">
+  <p class="crumb"><a href="#home">Главная</a> / Транспорт</p>
+  <h2>Транспорт: как ездить по республике</h2>
+  <p>Главные ворота республики: аэропорт и автовокзалы Минеральных Вод и железнодорожная станция Невинномысск. Дальше всё держится на автобусах: через Черкесск и Карачаевск в Теберду и Домбай, через Зеленчукскую в Архыз.</p>
+  <div class="schemebox"><svg id="tscheme" viewBox="0 0 1000 420" role="img" aria-label="Схема транспорта: Минеральные Воды, Невинномысск, Черкесск, Карачаевск, Теберда, Домбай, Зеленчукская, Архыз">
+    <g class="tl-line"><path d="M110 70 L330 170"/><path d="M110 300 L330 170"/><path d="M330 170 L560 110 L760 110 L900 110"/><path d="M330 170 L560 300 L800 300"/></g>
+    <g class="tl-st">
+      <circle cx="110" cy="70" r="16"/><text x="110" y="38">Минеральные Воды</text><text class="s" x="110" y="105">аэропорт, автовокзалы</text>
+      <circle cx="110" cy="300" r="16"/><text x="110" y="268">Невинномысск</text><text class="s" x="110" y="335">поезда дальнего следования</text>
+      <circle cx="330" cy="170" r="20" class="hub"/><text x="330" y="132">Черкесск</text><text class="s" x="330" y="210">автовокзал</text>
+      <circle cx="560" cy="110" r="14"/><text x="560" y="80">Карачаевск</text>
+      <circle cx="760" cy="110" r="14"/><text x="760" y="80">Теберда</text>
+      <circle cx="900" cy="110" r="18" class="end"/><text x="900" y="78">Домбай</text>
+      <circle cx="560" cy="300" r="14"/><text x="560" y="270">Зеленчукская</text>
+      <circle cx="800" cy="300" r="18" class="end"/><text x="800" y="268">Архыз</text>
+    </g>
+    <g class="tl-t"><text x="240" y="98">≈100 км</text><text x="215" y="250">≈60 км</text><text x="445" y="128">≈60 км</text><text x="660" y="134">≈55 км</text><text x="830" y="134">22 км</text><text x="445" y="252">≈70 км</text><text x="680" y="324">≈60 км</text></g>
+  </svg></div>
+  <p class="meta">Расстояния по дорогам приблизительные.</p>
+
+  <h3 class="gsec">Междугородние автобусы</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Маршрут</th><th>Отправление</th><th>В пути / прибытие</th><th class="n">Цена</th><th>Источник</th></tr></thead>
+    <tbody>
+      <tr><td>Черкесск → Архыз</td><td>07:25, 08:40</td><td>прибытие 10:15, 11:20</td><td class="n">230 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Зеленчукская → Архыз</td><td>9 рейсов с 06:50 до 16:20</td><td>≈1 ч</td><td class="n">110 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Невинномысск → Архыз</td><td>13:00 (по другим данным и 14:30)</td><td>прибытие 17:45</td><td class="n">450 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Аэропорт Минводы → Архыз</td><td>08:35, 12:35</td><td>≈4,5 ч</td><td class="n">от 1000 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Пятигорск → Архыз (через Минводы)</td><td>06:00</td><td>прибытие 11:55</td><td class="n">550 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Кисловодск → Архыз</td><td>07:55</td><td>прибытие 13:55</td><td class="n">560 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Ставрополь → Архыз</td><td>11:20</td><td>прибытие 15:30</td><td class="n">598 ₽</td><td>«Наша планета», 2026</td></tr>
+      <tr><td>Минводы → Теберда / Домбай</td><td>09:30, 14:45</td><td>≈6 ч</td><td class="n">≈461 ₽</td><td>«Наша планета»</td></tr>
+      <tr><td>Невинномысск → Теберда / Домбай</td><td>07:20, 10:20, 15:00</td><td>≈4 ч</td><td class="n">от 430 ₽</td><td>«Наша планета»</td></tr>
+      <tr><td>Минводы → Домбай (через Черкесск)</td><td>из Черкесска 06:41</td><td>в Домбае 09:10</td><td class="n">—</td><td>Яндекс Расписания</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Расписания меняются по сезонам.</b> Источники расходятся и в ценах: например, другой путеводитель (travelto, 2026) называет для поездки Черкесск — Архыз цену от 900 ₽. Перед поездкой обязательно проверьте рейс в сервисах ниже или в кассе автовокзала.</div>
+  <div class="pills">
+    <a class="pill" href="https://rasp.yandex.ru/" target="_blank" rel="noopener">Яндекс Расписания</a>
+    <a class="pill" href="https://bus.tutu.ru/" target="_blank" rel="noopener">Туту: автобусы</a>
+    <a class="pill" href="https://www.tutu.ru/poezda/" target="_blank" rel="noopener">Туту: поезда</a>
+    <a class="pill" href="https://unitiki.com/" target="_blank" rel="noopener">Unitiki</a>
+    <a class="pill" href="https://kmvavto.ru/" target="_blank" rel="noopener">Автовокзалы КМВ</a>
+  </div>
+
+  <div class="gcols">
+    <div class="card"><h3>Автовокзалы и станции</h3><ul>
+      <li>Автовокзал Черкесск: Привокзальная ул., 1а; автостанция: Магазинная ул., 13.</li>
+      <li>Автовокзал Зеленчукская: ул. Гагарина, 77.</li>
+      <li>Автостанция Усть-Джегута: Московский мкр, 45/1.</li>
+      <li>Автостанция Архыз: ул. Ленина, 2; автобусы идут до конечной в посёлке Романтик.</li>
+      <li>Минеральные Воды: автовокзал на ул. Советской, 97 и автовокзал «Аэропорт» на ул. Советской, 148а.</li>
+    </ul></div>
+    <div class="card"><h3>Поезда</h3><ul>
+      <li>Поезда дальнего следования приходят в Невинномысск и Минеральные Воды.</li>
+      <li>Вокзал Черкесска (Привокзальная пл., 1) сейчас принимает только пригородные рельсовые автобусы; там же касса билетов на дальние поезда.</li>
+      <li>От Невинномысска до автовокзала такси около 100 ₽.</li>
+    </ul></div>
+    <div class="card"><h3>Город Черкесск</h3><ul>
+      <li>Автобусы и троллейбусы «Черкесскгортранса»: 25 ₽ картой, 28 ₽ наличными (2026).</li>
+      <li>Проездной на 50 поездок: 1100 ₽, действует месяц; бесплатных пересадок нет.</li>
+      <li>У частных маршруток своя цена, она указана в салоне; держите наличные.</li>
+    </ul></div>
+    <div class="card"><h3>Из аэропорта и на месте</h3><ul>
+      <li>От аэропорта до автовокзала Минвод: маршрутка №11 или такси 15–20 минут.</li>
+      <li>Такси из аэропорта в Архыз от 4000 ₽, около 3,5 часа.</li>
+      <li>В Домбае такси по посёлку около 80 ₽, до Теберды около 450 ₽; Яндекс Go часто не находит машин.</li>
+      <li>Парковка в Домбае 100 ₽ в сутки, ближайшая АЗС в Теберде.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="view band" data-v="gov"><div class="wrap">
+  <p class="crumb"><a href="#home">Главная</a> / Учреждения</p>
+  <h2>Справочник учреждений и ведомств</h2>
+  <p>Адреса проверены по 2ГИС 3 декабря 2026 года, телефоны только из официальных сайтов ведомств и свежих путеводителей. Где телефона нет, мы не смогли его надёжно проверить: уточняйте по ссылке на карте.</p>
+  <div class="note"><b>Экстренные службы: 112</b> (единый номер, с любого телефона). Также 101 пожарные, 102 полиция, 103 скорая, 104 газовая служба.</div>
+  <div id="govlist"></div>
+</div></section>
+
+<nav class="pager band" id="pager" aria-label="Соседние страницы"></nav>
+</main>
+
+<div class="orn" aria-hidden="true"></div>
+<footer class="band"><div class="wrap">
+  <p><b>Это независимый информационный путеводитель, а не официальный ресурс органов власти Карачаево-Черкесской Республики.</b> Данные собраны из открытых источников (Росстат, Большая российская энциклопедия, Википедия, туристические путеводители) в декабре 2026 года. Цены, расписания и правила посещения меняются: перед поездкой проверяйте их у перевозчиков, курортов и национального парка.</p>
+  <p>Источники: <a href="https://en.wikipedia.org/wiki/Karachay-Cherkessia">Karachay-Cherkessia, Wikipedia</a> · <a href="https://bigenc.ru/c/cherkessk-13e081">Черкесск, БРЭ</a> · <a href="https://rg.ru/2021/09/07/reg-skfo/teberdinskij-nacionalnyj-park-prodolzhit-sohranenie-prirody.html">Тебердинский нацпарк, РГ</a> · <a href="https://en.wikipedia.org/wiki/Special_Astrophysical_Observatory">САО РАН</a> · <a href="https://experience.tripster.ru/journal/articles/gornolyzhnyj-kurort-dombaj/">Домбай</a> · <a href="https://experience.tripster.ru/journal/articles/vsesezonnyj-kurort-arhyz/">Архыз</a> · <a href="https://en.wikipedia.org/wiki/Osman_Kasaev">О. Касаев</a> · <a href="https://lgz.ru/article/bez-rodiny-ne-mozhet-chelovek">Литература КЧР, ЛГ</a></p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const peoples=[
+  ['Карачаевцы',44.4,'var(--sky)'],['Русские',27.5,'var(--deep)'],['Черкесы',12.7,'var(--grass)'],
+  ['Абазины',8.1,'var(--red)'],['Ногайцы',3.7,'#d39a2b'],['Другие',3.5,'var(--mute)']];
+document.getElementById('bars').innerHTML=peoples.map(([n,v,c])=>`<div class="bar"><span>${esc(n)}</span><div class="tr"><div class="fl" style="width:${v/44.4*100}%;background:${c}"></div></div><span class="v">${String(v).replace('.',',')} %</span></div>`).join('');
+
+const pc=[
+  ['Карачаевцы','Тюркоязычный горский народ, родственный балкарцам. Исторический центр: верховья Кубани и Теберды, Учкулан, Карачаевск. Славятся скотоводством, карачаевской породой лошадей и овец, войлоками и вязаными изделиями.'],
+  ['Черкесы','Часть адыгского народа, говорят на кабардино-черкесском языке. Хранят свод неписаных правил поведения «адыгэ хабзэ», традиции танца, джигитовки и черкесского костюма.'],
+  ['Абазины','Близкие родственники абхазов, живут главным образом в Абазинском районе и в окрестностях Черкесска. Абазинский язык отличается богатейшей системой согласных.'],
+  ['Ногайцы','Потомки кочевников степей Северного Кавказа, тюркский язык. Компактно живут в Ногайском районе на севере республики.'],
+  ['Русские','В основном потомки кубанских казаков и переселенцев. Живут в Черкесске, Зеленчукской, Сторожевой и других станицах.']];
+document.getElementById('peopleCards').innerHTML=pc.map(([n,t])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('');
+
+const pplPast=[
+  ['Умар Алиев','1895–1937','Аул Карт-Джурт','Просветитель и учёный, создатель первого карачаево-балкарского алфавита (1921) и букваря «Элибле» (1923), один из основателей карачаево-балкароведения. Репрессирован, посмертно реабилитирован; его имя носит Карачаево-Черкесский государственный университет.'],
+  ['Коста Хетагуров','1859–1906','Связан с республикой','Осетинский поэт и просветитель, основоположник осетинской литературы. Последние годы жил и умер в селении Георгиевско-Осетинском, ныне посёлок имени Коста Хетагурова в Карачаево-Черкесии.'],
+  ['Осман Касаев','1916–1944','Аул Хурзук','Майор, в 1941 году создал и возглавил партизанский отряд в Могилёвской области Белоруссии, позже 121-й партизанский полк. Погиб в феврале 1944 года. Герой Советского Союза посмертно (1965).'],
+  ['Замахшяри Кунижев','1916–1992','Аул Дударуковский (ныне Псыж)','Абазин, пулемётчик, Герой Советского Союза (1940) за бой в советско-финляндской войне. В 1944-м несправедливо осуждён и лишён звания, реабилитирован в 1971-м; звание возвращено в 1972 году.'],
+  ['Халимат Байрамукова','1917–1996','Аул Хурзук','Народный писатель Карачаево-Черкесии. Поэма «Залихат», романы «Годы и горы», «Чолпан» и «Четырнадцать лет», роман о депортации карачаевцев.'],
+  ['Кельдихан Кумратова','XX век','ногайская поэзия','Заложила основы лирической поэзии в ногайской литературе: стихи о внутреннем мире человека, нравственных заповедях и судьбе народа.'],
+  ['Владимир Хубиев','1932–2004','Посёлок Архыз','Председатель облисполкома с 1979 года, затем глава республики до 1999 года; руководил регионом в сложный переходный период 1990-х.']];
+const pplNow=[
+  ['Тимур Шаов','род. 1964','Черкесск','Автор-исполнитель, один из самых известных современных бардов. По образованию врач, свои ироничные песни о современной жизни исполняет по всей России.'],
+  ['Мурат Храчев','род. 1983','Черкесск','Боксёр, бронзовый призёр Олимпийских игр 2004 года в Афинах в лёгком весе, чемпион мира среди юниоров 2002 года.'],
+  ['Султан Лагучев','род. 1995','Аул Кубина','Абазин, певец, заслуженный артист Карачаево-Черкесии; известен песнями «Горький вкус» и «Мы абазины!».'],
+  ['Рустам Нахушев','род. 1995','Аул Хабез','Черкесский певец и рэпер (псевдоним Enrasta), выпустил альбомы «Болит сердце» и «Три желания».']];
+const pcard=([n,y,b,t])=>`<div class="card"><h3>${esc(n)}</h3><p class="meta">${esc(y)} · ${esc(b)}</p><p>${esc(t)}</p></div>`;
+document.getElementById('pplPast').innerHTML=pplPast.map(pcard).join('');
+document.getElementById('pplNow').innerHTML=pplNow.map(pcard).join('');
+
+const res=[
+  ['Новости',[
+    ['«День республики»','https://denresp.ru/','Общественно-политическая газета Карачаево-Черкесии: ежедневные новости республики, архив номеров в PDF.'],
+    ['Рамблер/новости: Карачаево-Черкесия','https://news.rambler.ru/KCR/','Региональная лента, собирающая свежие новости о республике из многих СМИ.']]],
+  ['Путеводители и туризм',[
+    ['Tripster: подробный гайд по региону','https://experience.tripster.ru/journal/articles/karachaevo-cherkesiya/','История, как добраться, что посмотреть и попробовать; обновлён в декабре 2026 года.'],
+    ['«Тонкости туризма»: Карачаево-Черкесия','https://tonkosti.ru/%D0%9A%D0%B0%D1%80%D0%B0%D1%87%D0%B0%D0%B5%D0%B2%D0%BE-%D0%A7%D0%B5%D1%80%D0%BA%D0%B5%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0','Справочник по курортам, трассам, отелям и достопримечательностям с отзывами туристов.'],
+    ['Т—Ж: гид по Архызу','https://t-j.ru/spec-arkhiz-guide/','Практичный гид по сезону 2026/27: ски-пассы, прокат, жильё, кафе, развлечения летом и зимой.'],
+    ['Яндекс Путешествия: Архыз','https://travel.yandex.ru/wow/promo/mountains-of-impressions-2026/arkhyz/','Высоты, трассы, погода по месяцам, ориентировочные цены и подбор жилья.'],
+    ['Tripster: курорт Домбай','https://experience.tripster.ru/journal/articles/gornolyzhnyj-kurort-dombaj/','Трассы, канатные дороги, летние маршруты и окрестности Домбая.'],
+    ['Tripster: курорт Архыз','https://experience.tripster.ru/journal/articles/vsesezonnyj-kurort-arhyz/','Всесезонный курорт: трассы, абонементы, дорога из Минвод, что посмотреть рядом.']]],
+  ['Природа и наука',[
+    ['Tripster: Тебердинский национальный парк','https://experience.tripster.ru/articles/teberdinskij-zapovednik/','Экотропы, часы работы, сезонность и что охраняет парк.'],
+    ['Обсерватория САО РАН для туристов','https://www.putevka.com/karachaevo-cherkesskaya-respublika/arkhyz/sight/spetsialnaya-astrofizicheskaya-observatoriya','Экскурсии к БТА и РАТАН-600: расписание, цены, как добраться до Нижнего Архыза.'],
+    ['Special Astrophysical Observatory','https://en.wikipedia.org/wiki/Special_Astrophysical_Observatory','Статья на английском об истории и инструментах обсерватории.']]],
+  ['Образование, библиотеки, справка',[
+    ['Национальная библиотека КЧР им. Х. Б. Байрамуковой','https://biblioteka09.ru/','Электронные книги, краеведческая периодика, летописи печати, виртуальные выставки.'],
+    ['КЧГУ им. У. Д. Алиева','https://kchgu.ru/','Главный университет республики: новости, факультеты, научные издания.'],
+    ['Википедия: Карачаево-Черкесия','https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D0%B0%D1%87%D0%B0%D0%B5%D0%B2%D0%BE-%D0%A7%D0%B5%D1%80%D0%BA%D0%B5%D1%81%D0%B8%D1%8F','Подробная статья с историей, экономикой, населением и списками литературы.'],
+    ['Большая российская энциклопедия: Черкесск','https://bigenc.ru/c/cherkessk-13e081','Научно выверенная статья о столице республики.'],
+    ['«Литературная газета»: поэтический портрет КЧР','https://lgz.ru/article/bez-rodiny-ne-mozhet-chelovek','Обзор карачаевской, черкесской, абазинской, ногайской и русской поэзии республики.']]]];
+const resGov=[['Портал Главы и Правительства КЧР','https://kchr.ru/'],['Специальная астрофизическая обсерватория РАН','https://www.sao.ru/'],['Росстат: статистика по КЧР (Северо-Кавказстат)','https://26.rosstat.gov.ru/'],['Культура.РФ: музеи Карачаево-Черкесии','https://www.culture.ru/museums/institutes/location-karachaevo-cherkesskaya-respublika']];
+const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
+document.getElementById('res').innerHTML=res.map(([g,items])=>`<div class="rg"><h3>${esc(g)}</h3><div class="grid">${items.map(([n,u,d])=>`<div class="card res"><a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><p class="meta">${esc(host(u))}<span class="ok">✓ открывается</span></p><p>${esc(d)}</p></div>`).join('')}</div></div>`).join('');
+document.getElementById('resGov').innerHTML=resGov.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ');
+
+const guides={
+  cherkessk:{name:'Черкесск',sub:'Столица на Кубани',
+    lead:'Спокойный зелёный город на берегах Кубани, где удобно начать знакомство с республикой: музеи, театры, храмы и мечети, рынок с местными сырами. Отсюда около двух часов до Домбая и Архыза, поэтому многие используют Черкесск как базу для поездок по республике.',
+    facts:[['≈123 тыс.','жителей (2021)'],['1825','официальный год основания'],['≈100 км','от аэропорта Минводы'],['≈2 ч','до Домбая и Архыза']],
+    history:['Город вырос из военного укрепления: в 1804 году на правом берегу Кубани, на тогдашней границе с Черкесией, поставили Баталпашинский редут. Название напоминало о победе русских войск над турецким военачальником Батал-пашой в 1790 году. Официальным годом основания считается 1825-й, когда здесь появилась казачья станица Баталпашинская; первые поселенцы прибыли весной 1826 года.',
+      'С 1860 года станица была административным центром, с 1888 года центром одного из отделов Кубанской области. В 1922 году она стала центром Карачаево-Черкесской автономной области, в 1931 году получила статус города и имя Баталпашинск. Затем город успел побывать Сулимовым (1934–1937) и Ежово-Черкесском (1937–1939), а с 1939 года называется Черкесском.',
+      'С августа 1942 по январь 1943 года город был оккупирован. С 1957 года Черкесск столица восстановленной автономной области, с 1991 года столица республики.'],
+    see:[
+      ['Парк «Зелёный остров»','Парк на острове посреди Кубани, главное место прогулок горожан, особенно летними вечерами.'],
+      ['Соборная мечеть','Новая мечеть с четырьмя минаретами, построенная в 2010–2018 годах.'],
+      ['Никольский собор','Воссоздан в 1998–2012 годах на месте храма, снесённого в 1934 году.'],
+      ['Музей-заповедник КЧР','Историко-культурный и природный музей-заповедник, проспект Ленина, 14. Ведёт историю от музея при краеведческом обществе станицы Баталпашинской (1916); собрание пришлось восстанавливать после оккупации 1942 года.'],
+      ['Картинная галерея','Ул. Красноармейская, 56: искусство разных народов республики, открыта с 1996 года.'],
+      ['Театры и филармония','Карачаевский драматический театр им. Ш. Алиева (проспект Ленина, 42, основан в 1937 году) и Карачаево-Черкесская филармония (ул. Первомайская, 26).'],
+      ['Аллея Славы в парке Победы','Мемориал жителям республики, погибшим в Великой Отечественной войне.'],
+      ['Памятники писателям','В городе стоят памятники Менделееву, Есенину и Тургеневу.']],
+    days:[
+      ['День 1. Центр города','Утро в музее-заповеднике на проспекте Ленина, затем Никольский собор и Соборная мечеть. После обеда прогулка по «Зелёному острову», вечером спектакль в драмтеатре или концерт филармонии.'],
+      ['День 2. Окрестности','Поездка на Кубань к Шоанинскому храму у Карачаевска (около часа езды), на обратном пути термальные источники у Черкесска.'],
+      ['День 3. Дальше в горы','Ранний выезд в Домбай или Архыз (около 2 часов) с ночёвкой там.']],
+    routes:[],
+    get:['Самолёт до Минеральных Вод, далее около 100 км на такси, трансфере или автобусе.','Поезда дальнего следования приходят в Невинномысск, оттуда около часа на автобусе или такси; вокзал Черкесска сейчас принимает только пригородные рельсовые автобусы.','Автобусы с автовокзала Минеральных Вод.'],
+    stay:['Гостиницы и апартаменты в центре, вдоль проспекта Ленина: к музеям и парку можно ходить пешком.','Термальные комплексы в окрестностях города работают круглый год: хороший вариант на вечер после гор.'],
+    eat:['Хычины с сыром, картофелем или мясом в местных кафе.','Свежий и копчёный черкесский сыр, айран и горный мёд на рынке.','Шашлык из баранины и гедлибже в ресторанах кавказской кухни.'],
+    seasons:[['Весна','Цветущие сады и тёплые дни, удобно совмещать с поездками в предгорья.'],['Лето','Жарко, вечерами оживает «Зелёный остров».'],['Осень','Мягкая погода, рынок полон местных фруктов, мёда и сыров.'],['Зима','Мягко, снег бывает редко; базовый город для поездок на курорты.']],
+    tips:['Черкесск удобен как база для однодневных поездок к Шоанинскому храму и в аулы Хабезского района.','Зимой здесь заметно теплее, чем на курортах: берите одежду на обе погоды.']},
+  arkhyz:{name:'Архыз',sub:'Курорт, аланская древность и звёзды',
+    lead:'Долина Большого Зеленчука объединяет два мира: всесезонный курорт «Романтик» с современными канатками и древний Нижний Архыз с аланскими храмами X века, наскальным Ликом Христа и крупнейшим оптическим телескопом России.',
+    facts:[['16 трасс','≈27 км, сезон декабрь–апрель'],['1650–3014 м','высоты курорта'],['≈210 км','от аэропорта Минводы'],['≈126 км','от Черкесска']],
+    history:['В X веке в долине Большого Зеленчука лежал крупный центр Алании. Остатки города с тремя храмами сегодня называют Нижне-Архызским городищем; Южный храм действует до сих пор.',
+      'Во второй половине 1960-х годов на склоне горы Пастухова начала строиться Специальная астрофизическая обсерватория РАН. Её Большой телескоп азимутальный с зеркалом 6 м увидел первый свет в 1975 году и долгие годы был крупнейшим в мире, а в низовьях долины, у станицы Зеленчукской, работает радиотелескоп РАТАН-600.',
+      'В 1999 году на скале над рекой обнаружили изображение, названное Ликом Христа. Горнолыжный курорт «Архыз» работает с 2013 года.'],
+    see:[
+      ['Курорт «Романтик»','Трассы на южном и северном склонах, подсветка для вечернего катания, тюбинг, каток на высоте 1600 м, смотровая площадка 2240 м. Летом работают канатки, байк-парк, качели на 2550 м, парапланы.'],
+      ['Нижне-Архызское городище','Аланский город X века: три храма, менгир, каменный круг, руины. Работает с 9:00 до 18:00, понедельник выходной; на входе выдают брошюру.'],
+      ['Лик Христа','Наскальное изображение, обнаруженное в 1999 году. Металлическая лестница от Нижнего Архыза, подъём 10–15 минут, наверху площадка со скамейкой.'],
+      ['Обсерватория САО РАН','БТА на высоте около 2100 м. Дневные экскурсии к телескопам с 9:00 до 15:00, планетарий, ночные экскурсии по предварительной записи.'],
+      ['Лесо-Кяфарское городище','Около 15 км от Зеленчукской: остатки 19 дольменов возрастом около четырёх тысяч лет, на некоторых узоры и изображения.'],
+      ['Село Архыз','Посёлок в 10 км ниже курорта; отсюда начинаются тропы к Казачьему водопаду, Мёртвому озеру и Озеру Любви.'],
+      ['Софийские водопады','Водопад высотой около 70 м на склонах горы София, полноводнее всего в начале лета.'],
+      ['Дуккинские озёра','Группа озёр в верховьях Малой Дукки: Аркасарское, Рыбка, Сказка Кавказа.']],
+    routes:[
+      ['Пик Смирнова','2 км','+170 м','1–1,5 ч','От нижней станции канатки «Союз», несложно'],
+      ['Пик Динника','2 км','+120 м','≈2 ч','От верхней станции «Орбита», вершина около 3200 м'],
+      ['Казачий водопад','2 км','+200 м','1,5–2 ч','Простая тропа нацпарка от села Архыз'],
+      ['Мёртвое озеро','≈1 км','—','≈1 ч','Болотистая поляна, красива в начале лета'],
+      ['Озеро Любви','7 км','+1000 м','день','От села Архыз, вход через КПП нацпарка'],
+      ['Дуккинские озёра','≈3 км пешком','—','день','Заброска на внедорожнике, лучше с гидом'],
+      ['Софийские водопады','5,5 км туда-обратно','+300 м','полдня','От Софийской поляны'],
+      ['Софийские озёра','12 км кольцо','+900 м','день или 2','Камни и перевал Иркиз, лучше с гидом'],
+      ['Озеро Семицветное','≈7 км пешком','до 2450 м','день','Часть пути на внедорожнике, с гидом']],
+    days:[
+      ['День 1. Древний Архыз','Нижне-Архызское городище утром, подъём к Лику Христа, днём экскурсия в обсерваторию САО РАН. Ночная экскурсия к телескопам, если записались.'],
+      ['День 2. Над облаками','Канатки «Романтика»: летом пик Динника от станции «Орбита» или пик Смирнова, зимой катание на южном склоне.'],
+      ['День 3. Озёра и водопады','Летом Софийские водопады от Софийской поляны или Дуккинские озёра с гидом; зимой северный склон и вечернее катание.'],
+      ['День 4. Тропы нацпарка','Казачий водопад и Мёртвое озеро от села Архыз: лёгкий день перед дорогой домой.']],
+    get:['Самолёт до Минеральных Вод, далее около 210 км: такси около 3,5 ч, автобус с автовокзала около 4,5 ч.','Поезд до Невинномысска, далее около 2,5–3 ч на машине через Черкесск.','На машине: через Черкесск и станицу Зеленчукскую.'],
+    stay:['Посёлок «Романтик» на курорте: отели у подъёмников, прокат, спа.','Село Архыз: гостевые дома и небольшие отели дешевле, до склонов 10 км.','Район Таулу: отели и шале у второй зоны курорта.'],
+    eat:['Хычины и шорпа в кафе у подъёмников и в селе Архыз.','Форель из местных форелевых хозяйств.','Сыр, айран и мёд у местных жителей в Нижнем Архызе.'],
+    seasons:[['Зима (декабрь–апрель)','Горнолыжный сезон, мягкие морозы: температура редко опускается ниже −6 °C.'],['Весна','Межсезонье: снег уходит, водопады набирают силу.'],['Лето (июнь–сентябрь)','Сезон троп и озёр, канатки работают как прогулочные.'],['Осень','Золотые леса, тропы открыты до октября, мало туристов.']],
+    tips:['Подъёмники работают с 8:30, последний подъём около 16:00: рассчитывайте время на высокогорных тропах.','Вход на тропы нацпарка платный, КПП открыты с 9:00 до 17:00, берите паспорт.','Для части маршрутов у Главного хребта может понадобиться пропуск в пограничную зону: уточняйте заранее.']},
+  dombay:{name:'Домбай',sub:'Легенда советского альпинизма и горных лыж',
+    lead:'Горный посёлок на высоте около 1650 м в окружении пиков Домбай-Ульген, Белалакая и Софруджу. Зимой это классический горнолыжный курорт, летом отправная точка к ледникам, водопадам и высокогорным озёрам Тебердинского национального парка.',
+    facts:[['13 трасс','более 25 км, перепад до 1400 м'],['3146 м','верхняя станция гондолы'],['≈200 км','от аэропорта Минводы'],['22 км','до Теберды']],
+    history:['Домбайская поляна лежит внутри Тебердинского заповедника, основанного в 1936 году; туристы приезжают сюда с тех же лет. В советское время долина стала одним из центров альпинизма: здесь работали альплагеря, а пики вокруг поляны входили в классические маршруты.',
+      'Посёлок как курорт построили в 1971 году на 112 гектарах, выведенных из заповедника. В 1980-е заработала маятниковая канатная дорога, затем кресельные очереди, а в 2008 году новая гондольная дорога Doppelmayr подняла катание до 3146 м.',
+      'Символом курорта стала гостиница-модуль «Футуро», которую все называют «Тарелкой». В 2021 году заповедник получил статус национального парка, а Домбай остался его рекреационной зоной.'],
+    see:[
+      ['Гондольная канатка','Три очереди от 1590 до 3146 м примерно за 30 минут; летом работает как прогулочная.'],
+      ['Гора Мусса-Ачитара','Главная смотровая точка курорта: панорама Главного Кавказского хребта и в ясную погоду Эльбруса.'],
+      ['Маятниковая канатка','Дорога 1980-х годов до 2260 м: вагоны на 40 человек, 8 минут в одну сторону.'],
+      ['Гостиница «Тарелка»','Модуль «Футуро» на высоте около 2250 м, символ Домбая.'],
+      ['Ледник Алибек и Турье озеро','Ущелье с альплагерем и озеро у языка ледника длиной более 4 км.'],
+      ['Чучхурские водопады','Каскад водопадов у подножия Домбай-Ульгена.'],
+      ['Суфруджинские водопады','Каскад в лесу над поляной, хороший маршрут на первый день.'],
+      ['Параплан','Полёты стартуют с высоты около 3008 м, вся процедура занимает от 30 минут до 1,5 часа.']],
+    routes:[
+      ['Алибекское ущелье','8 км','+490 м','день','От КПП Алибек, дальше к Турьему озеру'],
+      ['Кругозор Семёнов-Баши','3 км','+800 м','полдня','Крутой подъём, панорама Домбая'],
+      ['Чучхурские водопады','4,7 км','+350 м','полдня','От кордона Домбай-Ульген'],
+      ['Ущелье Аманауз','3,4 км','+500 м','полдня','От КПП Аманауз'],
+      ['Муруджинские озёра','долгий день','до 2800 м','день','Для подготовленных']],
+    days:[
+      ['День 1. Знакомство','Подъём на гондоле на Мусса-Ачитару (зимой первый день катания на синих трассах), вечером прогулка по посёлку.'],
+      ['День 2. Ледники','Летом Алибекское ущелье и Турье озеро; зимой красные трассы и маятниковая канатка.'],
+      ['День 3. Водопады','Чучхурские водопады у Домбай-Ульгена или Аманауз; зимой полёт на параплане.'],
+      ['День 4. Вниз по долине','Переезд в Теберду: вольерный комплекс, Бадукские озёра, Сентинский храм по дороге к Карачаевску.']],
+    get:['Самолёт до Минеральных Вод, далее около 200 км: трансфер или такси 3–4 часа.','Из Кисловодска около 160 км: частные автобусы и такси.','На машине: через Черкесск, Карачаевск и Теберду по долине Теберды.'],
+    stay:['Отели и гостевые дома прямо на Домбайской поляне, у нижних станций канаток.','Бюджетнее и тише в Теберде, в 22 км ниже по долине.'],
+    eat:['Кафе у подъёмников и на склонах: хычины, шашлык, травяной чай и глинтвейн.','Вечером в посёлке работают рестораны кавказской кухни и бары.'],
+    seasons:[['Зима (декабрь–апрель)','Снег до 2 м, обычно не холоднее −3 °C; лучшие месяцы для катания февраль и март.'],['Май','Начало пешего сезона внизу, высокогорье ещё в снегу.'],['Лето','Около +18 °C в июле, сезон ледников, озёр и водопадов.'],['Сентябрь','Бархатный сезон: ясная погода и меньше туристов.']],
+    tips:['Канатки Домбая работают с 9:00; последний подъём на Домбай-1 в 16:30, на верхние очереди раньше. Цены сезона 2026/27 смотрите в справочнике ниже.','На склонах есть веб-камеры: смотрите погоду перед подъёмом.','Для маршрутов у границы с Абхазией (Чучхур, Алибек, Аманауз, Птыш) нужен специальный пропуск «Турпродукт»: по данным нацпарка, его оформляют и оплачивают на КПП маршрута по оригиналу паспорта.']},
+  teberda:{name:'Теберда',sub:'Нацпарк, озёра и нарзаны',
+    lead:'Старый горноклиматический курорт на высоте около 1280 м в долине реки Теберда. Здесь центральная усадьба национального парка с вольерами и музеем природы, а рядом лесные озёра, нарзаны и древний Сентинский храм.',
+    facts:[['1280 м','высота города'],['1936','основан заповедник'],['22 км','до Домбая'],['≈185 км','от аэропорта Минводы']],
+    history:['Долина Теберды заселена давно: у посёлка Нижняя Теберда стоит аланский Сентинский храм, который обычно датируют 965 годом; его фрески относятся к XI веку.',
+      'Теберда известна как лечебный курорт с высокогорным климатом: здесь много солнечных дней, чистый ионизированный воздух и нарзанные источники. В 1936 году вокруг города создали Тебердинский заповедник, который в 2021 году стал национальным парком без изменения границ.',
+      'В городе работает дом-музей Ислама Крымшамхалова, видного карачаевского общественного деятеля начала XX века.'],
+    see:[
+      ['Вольерный комплекс и музей природы','Центральная усадьба нацпарка, Бадукский пер., 1: медведи, волки, зубры, туры, рысь, гриф; коллекции растений и минералов. Работает с 9:00 до 18:00.'],
+      ['Озеро Кара-Кёль','Озеро в центре города с пляжем и катамаранами, единственное место для купания в округе.'],
+      ['Сентинский храм','Аланский храм X века на скале у посёлка Нижняя Теберда, в 30 км от Домбая. Фрески сохранились фрагментарно, последний участок пешком в гору.'],
+      ['Дом-музей Крымшамхалова','Ул. Домбайская, 3: открыт с 10:00 до 17:00, понедельник выходной.'],
+      ['Бадукские озёра','Три озера на высоте около 1980 м, появившиеся около 200 лет назад после обвала, в реликтовом пихтовом лесу.'],
+      ['Водопад Шумка','В километре от города, короткая тропа около 500 м.'],
+      ['Джамагатские нарзаны','Ущелье с минеральными источниками примерно в 8 км от Теберды.'],
+      ['Форелевые хозяйства','Вдоль долины можно поймать или купить форель, которую тут же приготовят.']],
+    routes:[
+      ['Бадукские озёра','3,5–3,8 км','+600 м','день','Старт от КПП в 9 км от Теберды'],
+      ['Водопад Шумка','0,5 км','+90 м','≈1 ч','Для всех, рядом с городом'],
+      ['Джамагатские нарзаны','≈8 км','—','≈3 ч в одну сторону','Минеральные источники в ущелье'],
+      ['Мухинское ущелье','12 км','+1400 м','2 дня','Перевал Муху 2764 м, ночёвка в палатке']],
+    days:[
+      ['День 1. Город и нацпарк','Вольерный комплекс и музей природы, дом-музей Крымшамхалова, вечер у озера Кара-Кёль.'],
+      ['День 2. Бадукские озёра','Полный день на тропе через пихтовый лес к трём озёрам.'],
+      ['День 3. Нарзаны и Шумка','Утром водопад Шумка, днём Джамагатское ущелье с нарзанами, обед с форелью.'],
+      ['День 4. Аланская древность','Сентинский храм у Нижней Теберды и Шоанинский храм у Карачаевска по дороге в Черкесск.']],
+    get:['Самолёт до Минеральных Вод, далее около 185 км: такси или машина 3–4 часа.','Рейсовый автобус от автовокзала Минвод идёт около 6 часов и ходит редко: проверяйте расписание.','Зимой туристические автобусы в Домбай идут через Теберду.'],
+    stay:['Санатории и пансионаты с лечением, питанием и нарзанными ваннами: бронируйте заранее.','Гостевые дома и апартаменты: недорогая база для поездок в Домбай.'],
+    eat:['Форель из местных хозяйств: её готовят прямо на месте.','Домашние хычины и айран в гостевых домах и кафе.'],
+    seasons:[['Зима','Мягко, около −2…0 °C; база для катания в Домбае.'],['Май','Открываются нижние тропы, полноводные водопады.'],['Конец июня – начало сентября','Лучшее время для троп нацпарка.'],['Ноябрь – май','Большинство высокогорных троп закрыто из-за снега и лавин.']],
+    tips:['На тропах нацпарка проверяют паспорт, вход на каждый маршрут оплачивается отдельно.','Отмечайтесь у инспектора на выходе с маршрута.']}};
+const ymap=q=>'https://yandex.ru/maps/?text='+encodeURIComponent(q);
+const yorg=p=>'https://yandex.ru/maps/org/'+p+'/';
+// [name, where, note, mapSearch|null, site|null, rating|null, count|null, yandexOrg|null]
+const dirs={
+  cherkessk:[
+    ['Кафе и рестораны',[
+      ['Ресторан Gufo','проспект Ленина, 50к2','Ресторан в центре города.',null,null,'4,9',557,'gufo/187912240842'],
+      ['Green park','Парк «Зелёный остров»','Ресторан и кафе в парке на Кубани.',null,null,'4,7',963,'green_park/102588460887'],
+      ['Кафе Kazan Khaus','ул. Ставропольская, 80','Кафе, открывается в 10:00.',null,null,'4,6',772,'kazan_khaus/93212896954'],
+      ['Кафе Richi','проспект Ленина, 63','Кафе и суши-бар в центре.',null,null,'4,6',434,'richi/9252486309']]],
+    ['Магазины',[
+      ['Супермаркет «Перекрёсток»','проспект Ленина, 25','Сетевой супермаркет в центре.',null,null,'4,6',781,'perekrestok/218610288109']]],
+    ['Транспорт',[
+      ['Железнодорожный вокзал','Привокзальная пл., 1','Сейчас обслуживает пригородные рельсовые автобусы; касса билетов на поезда дальнего следования.','Черкесск, Привокзальная площадь, 1'],
+      ['Автовокзал Черкесск','Остановка «Автовокзал»','Междугородние и пригородные автобусы.','Черкесск автовокзал']]],
+    ['Культура и отдых',[
+      ['Музей-заповедник КЧР','проспект Ленина, 14','Краеведческие, исторические и природные коллекции.','Черкесск, проспект Ленина, 14'],
+      ['Карачаевский драмтеатр им. Ш. Алиева','проспект Ленина, 42','Спектакли на карачаевском и русском языках.','Черкесск, проспект Ленина, 42'],
+      ['Карачаево-Черкесская филармония','ул. Первомайская, 26','Концерты, национальные ансамбли.','Черкесск, Первомайская улица, 26'],
+      ['Картинная галерея','ул. Красноармейская, 56','Искусство народов республики.','Черкесск, Красноармейская улица, 56'],
+      ['Термальные источники','Окрестности Черкесска','СОК «Горки» и «Жемчужина Кавказа»: открытые бассейны круглый год.','термальные источники Черкесск']]]],
+  arkhyz:[
+    ['Кафе и рестораны',[
+      ['Ресторан «Пихта»','Романтик, ул. Горная, 13','Ресторан и банкетный зал, завтрак-буфет с 8:00 до 11:00.',null,null,'5,0',480,'pihta/3304278408'],
+      ['Ресторан Richi','Романтик, ул. Ленина, 32','Кавказская и европейская кухня, при отеле Azimut.',null,null,'4,7',104,'richi/227702924825'],
+      ['Ski coffee bar','Село Архыз, ул. Ленина, 6А','Кофейня по дороге к курорту.',null,null,'5,0',216,'ski_coffee_bar/21338872391'],
+      ['Кафе «Форелевое»','с. Нижняя Ермоловка, ул. Алычёвая, 1Б','Рыбное кафе с форелью по дороге в Архыз.',null,null,'5,0',321,'forelevoye/36162358756'],
+      ['Кафе «Насыб»','Посёлок Нижний Архыз, 22','Рядом с городищем и Ликом Христа, работает до 19:00.',null,null,'4,7',252,'nasyb/132408383091'],
+      ['Ullu','Лунная поляна','Панорамный ресторан; салаты около 1000 ₽, шашлык около 1500 ₽.','Архыз Лунная поляна ресторан Ullu']]],
+    ['Магазины',[
+      ['Mountain Meat','Село Архыз, ул. Ленина, 35','Мясной магазин, открывается в 9:00.',null,null,'5,0',190,'mountain_meat/18009707349'],
+      ['Продуктовый магазин курорта','Посёлок Романтик','Единственный продуктовый на самом курорте; крупных сетей в посёлках нет.','Архыз Романтик продукты']]],
+    ['Жильё',[
+      ['Отель «Вертикаль»','Село Архыз, ул. Горная, 2','Спа-отель у курорта, работает круглосуточно.',null,null,'5,0',3728,'vertical/1788841807'],
+      ['Мини-отель Amra','Село Архыз, ул. Ленина, 30В','Небольшой отель в селе.',null,null,'5,0',1065,'amra/100223901918'],
+      ['Гостевой дом Admiral','Село Архыз, ул. Курджиева, 25Е','Работает круглосуточно.',null,null,'4,9',64,'admiral/53134251957'],
+      ['Moon House','Окрестности села Архыз, в лесу','Гостевые домики.',null,null,'5,0',103,'moon_house/87290129850']]],
+    ['Прокат и билеты',[
+      ['Прокат и школа «Три вершины»','На курорте','Комплект на день около 2200 ₽, занятие с инструктором от 4200 ₽ в час.','Архыз прокат Три вершины'],
+      ['Прокат No bad days','Село Архыз','От 900 ₽ в сутки.','Архыз No bad days прокат'],
+      ['Билеты на канатные дороги','tickets.resort-a.com','Официальная касса: 1 день для взрослого от 2800 ₽ в стартовый сезон 2026/27.',null,'https://tickets.resort-a.com/']]],
+    ['Экстренные',[
+      ['Медпомощь на курорте','+7 938 038-94-49','С 8:00 до 17:00.',null],
+      ['Поисково-спасательный отряд МЧС КЧР','+7 8782 23-90-60','Регистрация групп и помощь в горах.',null]]]],
+  dombay:[
+    ['Кафе и рестораны',[
+      ['Кафе «Кристалл»','ул. Карачаевская, 103','Одно из самых популярных кафе посёлка, кавказская кухня, терраса.',null,null,'5,0',6760,'crystal/68258908371'],
+      ['Кафе Dream','ул. Пихтовый Мыс, 1','Кафе у Пихтового мыса.',null,null,'5,0',2675,'dream/136192067191'],
+      ['Dali Khinkali','ул. Карачаевская, 72','Грузинская кухня.',null,null,'5,0',923,'dali_khinkali/88340827694'],
+      ['Кафе «Привал»','У станции Домбай-3','Кафе на склоне, удобно для перерыва в катании.',null,null,'4,9',246,'prival/13107776044'],
+      ['A cafe','Территория горнолыжного комплекса','Кафе у подъёмников.',null,null,'4,1',70,'a_cafe/209969475891'],
+      ['Кафе «Алибек»','ул. Карачаевская, 107','Кафе в центре посёлка.',null,null,'3,9',516,'alibek/10144213435'],
+      ['«У Мадины»','У станции канатки, 3008 м','Веранда с видом на хребет: хычины, чай, супы.','Домбай кафе У Мадины']]],
+    ['Магазины и деньги',[
+      ['«Пятёрочка»','Посёлок Домбай','Сетевой продуктовый магазин.','Домбай Пятёрочка'],
+      ['Банкоматы Сбербанка и ВТБ','Посёлок Домбай','Наличные пригодятся в небольших кафе и у водителей УАЗов.','Домбай банкомат'],
+      ['Сувенирные лавки','Центр посёлка и станции гондолы','Вязаные вещи, сыр, мёд, войлок.','Домбай сувениры']]],
+    ['Канатные дороги и нацпарк',[
+      ['Канатные дороги Домбая','ул. Карачаевская, 99','Сезон 2026/27: ски-пасс на день 3700 ₽ (+200 ₽ экосбор), детский 2250 ₽. Домбай-1 работает с 9:00 до 17:00.','Домбай, Карачаевская улица, 99','https://dombai-kd.ru/'],
+      ['Тебердинский национальный парк','tgpbz.ru','Правила, тарифы и закрытие маршрутов; пропуска на пограничные тропы на КПП по паспорту.',null,'https://tgpbz.ru/']]],
+    ['Экстренные',[
+      ['Травмпункт Домбая','+7 918 710-56-80','Помощь при травмах.','Домбай травмпункт'],
+      ['Спасатели склонов','+7 928 028-64-63','Если что-то случилось на трассе.',null],
+      ['Поисково-спасательный отряд МЧС КЧР','+7 8782 23-90-60','Регистрация групп и помощь в горах.',null]]]],
+  teberda:[
+    ['Кафе',[
+      ['Кафе «Озёрный»','Теберда','Кафе-ресторан, открывается в 10:00.',null,null,'5,0',1249,'ozernyi/241534088145'],
+      ['Кафе «Теберда»','ул. Ленина, 34Г','Кафе в центре города.',null,null,'4,6',419,'teberda/182840242415']]],
+    ['Жильё',[
+      ['Гостевой дом Pearl','ул. Карачаевская, 4Г','Работает круглосуточно.',null,null,'4,9',331,'pearl/168887433321'],
+      ['Санаторий Ozon','ул. Берёзовая, 15Д','Санаторий с лечением.',null,null,'4,5',246,'ozon/19413155193'],
+      ['Турлагерь Wolf','ул. Лермонтова, 25','Туристический лагерь.',null,null,'5,0',126,'wolf/86710854211']]],
+    ['Нацпарк и музеи',[
+      ['Усадьба нацпарка: вольеры и музей природы','Бадукский пер., 1','С 9:00 до 18:00; приёмная парка +7 (87879) 5-12-61.','Теберда, Бадукский переулок, 1','https://tgpbz.ru/'],
+      ['Дом-музей И. П. Крымшамхалова','ул. Домбайская, 3','С 10:00 до 17:00, понедельник выходной.','Теберда, Домбайская улица, 3'],
+      ['Пляж на озере Кара-Кёль','Центр города','Бесплатный вход и парковка, катамараны.','Теберда озеро Кара-Кёль']]]]};
+const catLinks={cherkessk:'Черкесск',arkhyz:'Архыз',dombay:'Домбай',teberda:'Теберда'};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const dirHtml=id=>{const city=catLinks[id];
+  return `<h3 class="gsec">Справочник: кафе, магазины, полезные места</h3>
+  <p class="meta">Рейтинги взяты с Яндекс Карт 3 декабря 2026 года; где рейтинга нет, мы его не нашли. Заведения, цены и часы работы могут меняться: перед визитом откройте место на карте.</p>
+  ${(()=>{const all=dirs[id].flatMap(([cat,items])=>items.map(it=>[cat,it])).filter(([,it])=>it[5]&&parseFloat(it[5].replace(',','.'))>=4.5);all.sort((a,b)=>parseFloat(b[1][5].replace(',','.'))-parseFloat(a[1][5].replace(',','.'))||b[1][6]-a[1][6]);return `<h4 class="dcat">Лучшие по рейтингу</h4><ol class="toprate">${all.slice(0,6).map(([cat,[n,w,,, ,r,c,org]])=>`<li><a href="${esc(yorg(org))}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><span class="rate">★ ${esc(r)}</span><span class="meta">${fmt(c)} оценок · ${esc(cat.toLowerCase())} · ${esc(w)}</span></li>`).join('')}</ol>`})()}
+  ${dirs[id].map(([cat,items])=>`<h4 class="dcat">${esc(cat)}</h4><div class="dir">${items.map(([n,w,note,q,url,r,c,org])=>{const map=org?yorg(org):ymap(q||(n+' '+city));return `<div class="ditem"><b>${esc(n)}</b><span class="dw">${esc(w)}</span>${r?`<span class="rate">★ ${esc(r)} <small>· ${fmt(c)} оценок · Яндекс Карты, 03.12.2026</small></span>`:`<span class="norate">Рейтинг не найден</span>`}<span>${esc(note)}</span><span class="dl"><a href="${esc(map)}" target="_blank" rel="noopener">📍 Открыть на карте</a>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Сайт</a>`:''}</span></div>`}).join('')}</div>`).join('')}
+  <h4 class="dcat">Найти рядом</h4><div class="pills">${['аптека','банкомат','продукты','общественный туалет','заправка','больница'].map(c=>`<a class="pill" href="${esc(ymap(c+' '+city))}" target="_blank" rel="noopener">${esc(c[0].toUpperCase()+c.slice(1))}: ${esc(city)}</a>`).join('')}</div>`;};
+
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+const scales={
+  dombay:{t:'Высотная шкала Домбая: канатные дороги и точки',a:[[1590,'Нижняя станция гондолы'],[1650,'Посёлок Домбай'],[2250,'Гостиница «Тарелка»'],[2260,'Верх маятниковой дороги'],[3002,'Верх старой кресельной дороги'],[3008,'Старт парапланов, кафе «У Мадины»'],[3146,'Верх гондолы Doppelmayr (3 очереди, ≈30 мин)']]},
+  arkhyz:{t:'Высотная шкала курорта «Архыз»',a:[[1650,'Нижняя точка курорта'],[2240,'Смотровая площадка'],[2250,'Верх южной канатки'],[2519,'Пик Смирнова'],[2550,'Качели на северном склоне'],[2840,'Старт трассы «Гравитация»'],[3014,'Верхняя точка курорта'],[3200,'Пик Динника (≈)']]}};
+const scaleSvg=id=>{const s=scales[id];if(!s)return '';const lo=s.a[0][0]-100,hi=s.a[s.a.length-1][0]+80,H=460,y=h=>(H-30-(h-lo)/(hi-lo)*(H-60)).toFixed(0);
+  const n=s.a.length;const lab=s.a.map(([h,nm],i)=>[h,nm,Math.round(H-40-i*(H-80)/(n-1))]);
+  return `<h3 class="gsec">${esc(s.t)}</h3><div class="schemebox"><svg viewBox="0 0 900 ${H}" role="img" aria-label="${esc(s.t)}">
+  <defs><linearGradient id="mt-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe0ec"/><stop offset="1" stop-color="#5d8fb3"/></linearGradient></defs>
+  <path d="M0 ${H} L120 ${y(lo+200)} L230 ${y(s.a[s.a.length-1][0])} L330 ${y(lo+600)} L380 ${H} Z" fill="url(#mt-${id})"/>
+  <line x1="420" y1="20" x2="420" y2="${H-20}" stroke="var(--line)" stroke-width="2"/>
+  ${s.a.map(([h])=>`<circle cx="420" cy="${y(h)}" r="7" fill="#c9a24a" stroke="var(--card)" stroke-width="3"/>`).join('')}
+  ${lab.map(([h,n,yy])=>`<line x1="427" y1="${y(h)}" x2="470" y2="${yy}" stroke="#c9a24a" stroke-width="1.5"/><text x="478" y="${yy+5}" class="sclab"><tspan class="sch">${h} м</tspan>  ${esc(n)}</text>`).join('')}
+  </svg></div>`;};
+const ill={
+  cherkessk:`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M0 70 Q50 60 100 68 T200 64 V90 H0Z" fill="#5aa9dd" opacity=".6"/><rect x="70" y="30" width="60" height="36" fill="#f4ecdc"/><path d="M80 30 Q100 6 120 30Z" fill="#c9a24a"/><rect x="60" y="12" width="6" height="54" fill="#f4ecdc"/><rect x="134" y="12" width="6" height="54" fill="#f4ecdc"/><path d="M60 12 L63 2 L66 12Z M134 12 L137 2 L140 12Z" fill="#c9a24a"/></svg>`,
+  arkhyz:`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M0 90 L60 30 L95 60 L140 20 L200 80 V90Z" fill="#cfe0ec"/><path d="M60 30 L72 42 L50 42Z M140 20 L154 34 L128 36Z" fill="#fff"/><circle cx="160" cy="60" r="14" fill="#f4ecdc"/><rect x="146" y="60" width="28" height="22" fill="#f4ecdc"/><path d="M160 46 L176 30" stroke="#c9a24a" stroke-width="3"/><circle cx="40" cy="16" r="2" fill="#fff"/><circle cx="110" cy="10" r="1.6" fill="#fff"/><circle cx="185" cy="14" r="2" fill="#fff"/></svg>`,
+  dombay:`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M0 90 L40 40 L70 60 L105 8 L135 50 L160 30 L200 75 V90Z" fill="#cfe0ec"/><path d="M105 8 L118 28 L92 30Z" fill="#fff"/><path d="M20 70 L190 22" stroke="#f4ecdc" stroke-width="1.5"/><rect x="88" y="44" width="12" height="10" rx="2" fill="#a3242a"/><line x1="94" y1="44" x2="94" y2="40" stroke="#f4ecdc"/></svg>`,
+  teberda:`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M0 90 L50 30 L90 70 L130 25 L200 80 V90Z" fill="#cfe0ec"/><ellipse cx="100" cy="78" rx="60" ry="8" fill="#5aa9dd"/>${[20,36,160,176].map(x=>`<path d="M${x} 82 L${x+8} 58 L${x+16} 82Z" fill="#2e7d4f"/>`).join('')}</svg>`};
+
+const gorder=['cherkessk','arkhyz','dombay','teberda'];
+gorder.forEach(id=>{
+  const g=guides[id],box=document.getElementById('g-'+id);
+  const others=gorder.filter(x=>x!==id).map(x=>`<a class="pill" href="#${x}">${esc(guides[x].name)}</a>`).join('');
+  box.innerHTML=`<div class="ghero band"><div class="gill">${ill[id]}</div><div class="wrap gh"><div><p class="crumb"><a href="#home">Главная</a> / <a href="#guides">Путеводители</a></p><h2 style="font-size:clamp(34px,5vw,54px)">${esc(g.name)}</h2><p class="kicker">${esc(g.sub)}</p><p>${esc(g.lead)}</p></div><div class="gfacts">${g.facts.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div></div>
+  <div class="orn" aria-hidden="true"></div><div class="band"><div class="wrap">
+  <div class="two"><div><h3 class="gsec">История</h3>${g.history.map(p=>`<p>${esc(p)}</p>`).join('')}
+  </div><div><h3 class="gsec">На схеме</h3><div class="mapbox mini"><svg id="mini-${id}" role="img" aria-label="Схема окрестностей: ${esc(g.name)}"></svg></div><div class="legend"></div></div></div>
+  <h3 class="gsec">Что посмотреть</h3><div class="grid">${g.see.map(([n,t])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('')}</div>
+  ${g.routes.length?`<h3 class="gsec">Пешие маршруты</h3><table class="stack"><thead><tr><th>Маршрут</th><th>Длина</th><th>Набор</th><th>Время</th><th>Заметки</th></tr></thead><tbody>${g.routes.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+  <div id="climb-${id}"></div>${scaleSvg(id)}
+  <h3 class="gsec">План по дням</h3><ol class="tl">${g.days.map(([d,t])=>`<li><b>${esc(d)}</b>${esc(t)}</li>`).join('')}</ol>
+  <div class="gcols"><div class="card"><h3>Как добраться</h3><ul>${li(g.get)}</ul></div><div class="card"><h3>Где жить</h3><ul>${li(g.stay)}</ul></div><div class="card"><h3>Что попробовать</h3><ul>${li(g.eat)}</ul></div><div class="card"><h3>Советы</h3><ul>${li(g.tips)}</ul></div></div>
+  ${dirHtml(id)}
+  <h3 class="gsec">Когда ехать</h3><table class="stack"><thead><tr><th>Сезон</th><th>Что ждать</th></tr></thead><tbody>${g.seasons.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</tbody></table>
+  <p class="meta" style="margin-top:16px">Цены и часы работы взяты из путеводителей конца 2026 года и могут меняться.</p>
+  <h3 class="gsec">Другие путеводители</h3><div class="pills">${others}</div>
+  </div></div>`;
+});
+document.getElementById('guideCards').innerHTML=gorder.map(id=>{const g=guides[id];return `<a class="gcard" href="#${id}">${ill[id]}<b>${esc(g.name)}</b><span class="sub">${esc(g.sub)}</span><span>${esc(g.lead.split('. ')[0])}.</span><span class="go">Открыть путеводитель →</span></a>`}).join('');
+
+const govs=[
+  ['Органы власти',[
+    ['Глава и Правительство КЧР','Черкесск, Комсомольская ул., 23','','Портал: kchr.ru (из-за рубежа может не открываться)'],
+    ['Министерство культуры КЧР','Черкесск, Комсомольская ул., 23','',''],
+    ['Министерство здравоохранения КЧР','Черкесск, Красноармейская ул., 54','','']]],
+  ['Госуслуги и документы',[
+    ['МФЦ «Мои документы» (главный офис)','Черкесск, ул. Космонавтов, 102','',''],
+    ['МФЦ (отделение)','Черкесск, проспект Ленина, 71','',''],
+    ['МФЦ Усть-Джегуты','Усть-Джегута, ул. Щекута, 36в','',''],
+    ['Отделение Социального фонда по КЧР','Черкесск, ул. Горького, 3','8 800 100-00-01','Пн–пт 8:00–17:00, перерыв 12:00–13:00; sfr.gov.ru'],
+    ['Управление по вопросам миграции МВД по КЧР','Черкесск, Октябрьская ул., 360г','','Паспорта, регистрация']]],
+  ['Полиция и безопасность',[
+    ['МВД по Карачаево-Черкесской Республике','Черкесск, ул. Свободы, 62р','102',''],
+    ['Отдел МВД по г. Черкесску','Черкесск, Рябиновая ул., 2','102',''],
+    ['Участковый пункт полиции Теберды','Теберда, ул. Орджоникидзе, 22','102',''],
+    ['Дежурная часть ГИБДД МВД по КЧР','Черкесск','+7 8782 29-72-03','']]],
+  ['МЧС и спасатели',[
+    ['Карачаево-Черкесский поисково-спасательный отряд МЧС им. В. М. Дзераева','Черкесск, ул. Демиденко, 175','+7 8782 23-90-60','Регистрация туристических групп'],
+    ['Центр управления в кризисных ситуациях МЧС','Черкесск, проспект Ленина, 272а','112',''],
+    ['Телефон доверия ГУ МЧС по КЧР','','+7 8782 29-48-01',''],
+    ['Подразделение МЧС в Архызе','Архыз, ул. Ленина, 125','112',''],
+    ['Поисково-спасательный отряд в Домбае','Домбай, Тебердинский национальный парк','112',''],
+    ['Спасатели склонов курорта «Домбай»','Домбай','+7 928 028-64-63','']]],
+  ['Медицина',[
+    ['Карачаево-Черкесская республиканская больница','Черкесск, Гвардейская ул., 1','103',''],
+    ['Детская больница','Черкесск, ул. Грибоедова, 81','103',''],
+    ['Черкесская городская больница','Черкесск, ул. Орджоникидзе, 22','103',''],
+    ['Инфекционная больница','Черкесск, проспект Ленина, 330а','103',''],
+    ['Тебердинская участковая больница','Теберда, ул. Лермонтова, 25Б','103',''],
+    ['Травмпункт Домбая','Домбай','+7 918 710-56-80',''],
+    ['Медпомощь на курорте «Архыз»','Архыз, Романтик','+7 938 038-94-49','8:00–17:00']]],
+  ['Природа, туризм, пропуска',[
+    ['Тебердинский национальный парк, визит-центр','Теберда, Бадукский пер., 1','+7 (87879) 5-12-61','9:00–18:00; tgpbz.ru. Пропуска «Турпродукт» на пограничные маршруты оформляют на КПП по паспорту'],
+    ['Канатные дороги Домбая','Домбай, ул. Карачаевская, 99','','dombai-kd.ru'],
+    ['Курорт «Архыз», продажа ски-пассов','Архыз, посёлок Романтик','','tickets.resort-a.com'],
+    ['Пропуск в пограничную зону','','','Для маршрутов вне нацпарка оформляется через Госуслуги; офис пограничного управления по КЧР мы не нашли в 2ГИС']]],
+  ['Почта',[
+    ['Почта России, отделение 369000','Черкесск, Первомайская ул., 30','',''],
+    ['Почта России, отделение 369001','Черкесск, проспект Ленина, 154','',''],
+    ['Почта России, отделение 369003','Черкесск, Октябрьская ул., 15','','']]],
+  ['Вокзалы',[
+    ['Железнодорожный вокзал Черкесск','Черкесск, Привокзальная пл., 1','','Пригородные рельсовые автобусы'],
+    ['Автовокзал Черкесск','Черкесск, Привокзальная ул., 1а','',''],
+    ['Автовокзал Зеленчукская','Зеленчукская, ул. Гагарина, 77','',''],
+    ['Автостанция Архыз','Архыз, ул. Ленина, 2','','']]],
+  ['Наука и образование',[
+    ['Карачаево-Черкесский государственный университет им. У. Д. Алиева','Карачаевск','','kchgu.ru'],
+    ['Северо-Кавказская государственная академия','Черкесск, ул. Космонавтов, 100','',''],
+    ['Институт гуманитарных исследований им. Х. Х. Хапсирокова','Черкесск, пл. Кирова, 6','',''],
+    ['Национальная библиотека КЧР им. Х. Б. Байрамуковой','Черкесск','','biblioteka09.ru'],
+    ['Специальная астрофизическая обсерватория РАН','Нижний Архыз','','sao.ru; экскурсии по записи']]]];
+const tel=t=>t?`<a class="tel" href="tel:${esc(t.replace(/[^0-9+]/g,''))}">${esc(t)}</a>`:'';
+document.getElementById('govlist').innerHTML=govs.map(([c,items])=>`<h4 class="dcat">${esc(c)}</h4><div class="dir">${items.map(([n,a,t,note])=>`<div class="ditem"><b>${esc(n)}</b>${a?`<span class="dw">${esc(a)}</span>`:''}${t?`<span>☎ ${tel(t)}</span>`:''}${note?`<span>${esc(note)}</span>`:''}${a?`<span class="dl"><a href="${esc(ymap(n+', '+a))}" target="_blank" rel="noopener">📍 Открыть на карте</a></span>`:''}</div>`).join('')}</div>`).join('')+'<p class="meta" style="margin-top:14px">Источники адресов: 2ГИС (03.12.2026). Телефоны: sfr.gov.ru, tgpbz.ru, путеводители Т—Ж (2026).</p>';
+
+/* ---------- карта республики (схема) ---------- */
+const pts=[
+  ['Черкесск','city',44.226,42.046,'cherkessk'],['Усть-Джегута','city',44.092,41.973],['Карачаевск','city',43.773,41.910],
+  ['Теберда','city',43.444,41.740,'teberda'],['Домбай','ski',43.289,41.624,'dombay'],['Зеленчукская','city',43.858,41.589],
+  ['Архыз (село)','ski',43.561,41.284,'arkhyz'],['Хабез','city',44.041,41.770],['Учкулан','city',43.452,42.079],['Хурзук','city',43.428,42.160],
+  ['Эльбрус','nature',43.349,42.440],['Бадукские озёра','nature',43.400,41.700],['Софийские озёра','nature',43.430,41.290],
+  ['Нижне-Архызское городище','history',43.680,41.456],['Сентинский храм','history',43.640,41.880],['Шоанинский храм','history',43.835,41.915],
+  ['БТА, САО РАН','science',43.647,41.440],['РАТАН-600','science',43.826,41.587]];
+const pcol={city:'#1d3557',ski:'#2f86c6',nature:'#2e7d4f',history:'#a3242a',science:'#c9a24a'};
+const pname={city:'Города и сёла',ski:'Курорты',nature:'Природа',history:'История',science:'Наука'};
+const B={lo0:40.95,lo1:42.65,la0:43.18,la1:44.36};
+const proj=(la,lo,W,H,b)=>[(lo-b.lo0)/(b.lo1-b.lo0)*W,(b.la1-la)/(b.la1-b.la0)*H];
+const rivers=[[[43.35,42.40],[43.45,42.08],[43.77,41.91],[44.09,41.97],[44.23,42.05],[44.36,42.05]],
+  [[43.29,41.62],[43.44,41.74],[43.64,41.87],[43.77,41.91]],
+  [[43.53,41.18],[43.56,41.28],[43.68,41.456],[43.86,41.59],[44.10,41.70],[44.36,41.72]]];
+const ridge=[[43.42,40.95],[43.42,41.25],[43.30,41.55],[43.25,41.80],[43.28,42.10],[43.33,42.45],[43.30,42.65]];
+const drawMap=(svg,b,hl)=>{
+  const W=1000,H=Math.round(1000*(b.la1-b.la0)/((b.lo1-b.lo0)*0.72));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const P=(la,lo)=>proj(la,lo,W,H,b).map(v=>v.toFixed(1)).join(',');
+  const line=a=>a.map(([la,lo])=>P(la,lo)).join(' ');
+  const ridgeTeeth=ridge.map(([la,lo])=>{const[x,y]=proj(la,lo,W,H,b);return `M${(x-14).toFixed(0)},${(y+8).toFixed(0)} L${x.toFixed(0)},${(y-14).toFixed(0)} L${(x+14).toFixed(0)},${(y+8).toFixed(0)}`}).join(' ');
+  const ps=pts.filter(p=>p[2]>=b.la0&&p[2]<=b.la1&&p[3]>=b.lo0&&p[3]<=b.lo1);
+  svg.innerHTML=`<rect width="${W}" height="${H}" fill="var(--map)"/>
+   <polyline points="${line(ridge)}" fill="none" stroke="#9fb4c4" stroke-width="22" stroke-linecap="round" opacity=".35"/>
+   <path d="${ridgeTeeth}" fill="#fff" stroke="#7d93a5" stroke-width="2"/>
+   ${rivers.map(r=>`<polyline points="${line(r)}" fill="none" stroke="#5aa9dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+   ${ps.map(([n,t,la,lo,g])=>{const[x,y]=proj(la,lo,W,H,b);const big=hl&&hl.includes(n);return `<a href="${g?'#'+g:esc(ymap(n+' Карачаево-Черкесия'))}" ${g?'':'target="_blank" rel="noopener"'} class="mpt"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${big?16:11}" fill="${pcol[t]}" stroke="#fff" stroke-width="4"/><text x="${(x+18).toFixed(0)}" y="${(y+7).toFixed(0)}" class="mlab${big?' big':''}">${esc(n)}</text></a>`}).join('')}
+   <text x="${W-20}" y="${H-18}" text-anchor="end" class="mnote">схема, положение точек приблизительное</text>`;
+};
+const legend=()=>Object.entries(pname).map(([k,v])=>`<span><i style="background:${pcol[k]}"></i>${v}</span>`).join('');
+document.querySelectorAll('.legend').forEach(e=>e.innerHTML=legend());
+drawMap(document.getElementById('bigmap'),B);
+const gbox2={cherkessk:{lo0:41.55,lo1:42.25,la0:43.70,la1:44.33,hl:['Черкесск','Шоанинский храм','Усть-Джегута','Хабез']},
+  arkhyz:{lo0:41.05,lo1:41.75,la0:43.38,la1:43.92,hl:['Архыз (село)','Нижне-Архызское городище','БТА, САО РАН','Софийские озёра','РАТАН-600','Зеленчукская']},
+  dombay:{lo0:41.35,lo1:42.05,la0:43.22,la1:43.70,hl:['Домбай','Теберда','Бадукские озёра','Сентинский храм']},
+  teberda:{lo0:41.45,lo1:42.10,la0:43.25,la1:43.85,hl:['Теберда','Бадукские озёра','Сентинский храм','Домбай','Карачаевск']}};
+Object.entries(gbox2).forEach(([id,b])=>{const s=document.getElementById('mini-'+id);if(s)drawMap(s,b,b.hl)});
+
+/* ---------- инфографика: набор высоты маршрутов ---------- */
+Object.keys(guides).forEach(id=>{
+  const el=document.getElementById('climb-'+id);if(!el)return;
+  const rs=guides[id].routes.map(r=>[r[0],parseInt(String(r[2]).replace(/[^0-9]/g,''))||0,r[2]]).filter(r=>r[2].startsWith('+'));
+  if(!rs.length){el.remove();return}
+  const mx=Math.max(...rs.map(r=>r[1]));
+  el.innerHTML=`<h3 class="gsec">Набор высоты на маршрутах</h3><div class="bars">${rs.sort((a,b)=>b[1]-a[1]).map(([n,v,t])=>`<div class="bar"><span>${esc(n)}</span><div class="tr"><div class="fl climb" style="width:${(v/mx*100).toFixed(0)}%"></div></div><span class="v">${esc(t)}</span></div>`).join('')}</div>`;
+});
+
+document.getElementById('guideCardsHome').innerHTML=document.getElementById('guideCards').innerHTML;
+const order=[['home','Главная'],['guides','Путеводители'],['cherkessk','Черкесск'],['arkhyz','Архыз'],['dombay','Домбай'],['teberda','Теберда'],['nature','Природа'],['history','История'],['peoples','Народы и культура'],['people','Известные люди'],['cities','Города'],['places','Что посмотреть'],['food','Кухня'],['map','Карта'],['transport','Транспорт'],['gov','Учреждения'],['info','Практическая информация'],['links','Ресурсы']];
+const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn'),pager=document.getElementById('pager');
+mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
+const route=()=>{
+  let v=location.hash.slice(1); if(!order.some(o=>o[0]===v)) v='home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+  menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false');
+  const i=order.findIndex(o=>o[0]===v),pv=order[i-1],nx=order[i+1];
+  pager.innerHTML=(pv?`<a href="#${pv[0]}"><span>← Назад</span><b>${pv[1]}</b></a>`:'')+(nx?`<a class="nx" href="#${nx[0]}"><span>Дальше →</span><b>${nx[1]}</b></a>`:'');
+  document.title=(v==='home'?'':order[i][1]+' · ')+'Карачаево-Черкесия: путеводитель';
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+
+const cities=[
+  ['Черкесск','Столица, ≈123 тыс. жителей (2021)','Основан как станица Баталпашинская (официальный год: 1825) на Кубани. Носил имена Баталпашинск, Сулимов, Ежово-Черкесск, нынешнее название с 1939 года. Парк «Зелёный остров», Соборная мечеть, Никольский собор.'],
+  ['Карачаевск','Город, центр городского округа','Ворота в Тебердинское ущелье и к Домбаю. В округ входят курортные Теберда и Домбай. Рядом Шоанинский храм.'],
+  ['Теберда','Город-курорт','Старый горноклиматический курорт в долине Теберды, рядом с управлением национального парка и вольерным комплексом.'],
+  ['Усть-Джегута','Город на Кубани','Город на Кубани между Черкесском и Карачаевском. Через него проходит главная дорога в горы: к Домбаю, Теберде и верховьям Кубани.'],
+  ['Зеленчукская','Крупная станица','Центр Зеленчукского района, по пути в Архыз. Отсюда недалеко радиотелескоп РАТАН-600.'],
+  ['Архыз','Посёлок и курорт','Посёлок в долине Большого Зеленчука и всесезонный курорт «Романтик»; рядом Нижне-Архызское городище и обсерватория САО РАН.']];
+document.getElementById('cityCards').innerHTML=cities.map(([n,s,t])=>`<div class="card"><h3>${esc(n)}</h3><p class="meta">${esc(s)}</p><p>${esc(t)}</p></div>`).join('');
+
+const places=[
+  ['ski','Домбай','Курорт','13 трасс общей длиной более 25 км, верхняя точка катания около 3200 м на Мусса-Ачитаре, перепад до 1400 м. Летом канатки поднимают к панорамам Главного хребта.'],
+  ['ski','Архыз, «Романтик»','Курорт','16 трасс общей длиной около 27 км и восемь канатных дорог; мягкая зима, сезон с декабря по апрель.'],
+  ['history','Нижне-Архызское городище','Архыз','Остатки средневекового аланского города X века с тремя храмами (Северным, Средним и Южным). Музейный комплекс открыт для посещения.'],
+  ['history','Лик Христа','Архыз','Наскальное изображение лика на скале над Большим Зеленчуком, обнаруженное в 1999 году. К нему ведёт деревянная лестница.'],
+  ['history','Сентинский храм','Тебердинское ущелье','Аланский храм X века на скале над рекой Теберда, с сохранившимися фрагментами росписи.'],
+  ['history','Шоанинский храм','Близ Карачаевска','Храм конца X – начала XI века на горе над Кубанью. К нему поднимаются по каменной лестнице, рядом смотровая площадка.'],
+  ['science','Большой телескоп азимутальный (БТА)','Нижний Архыз','Оптический телескоп с зеркалом 6 м на высоте около 2070 м, первый свет в 1975 году. Проводятся экскурсии.'],
+  ['science','РАТАН-600','Близ Зеленчукской','Радиотелескоп из отражателей, образующих кольцо диаметром 576 м, на высоте около 970 м.'],
+  ['nature','Алибекский ледник и Турье озеро','Домбай','Классический пеший маршрут от Домбайской поляны через альплагерь к озеру у языка ледника.'],
+  ['nature','Муруджинские озёра','Домбай','Высокогорные озёра на высоте около 2800 м: долгий, но не технический маршрут для подготовленных.'],
+  ['nature','Суфруджинские водопады','Домбай','Каскад водопадов в лесу над Домбайской поляной, хороший короткий маршрут в первый день.'],
+  ['nature','Бадукские озёра','Теберда','Три озера в пихтовом лесу на территории национального парка, популярная однодневная прогулка.'],
+  ['nature','Софийские озёра и водопады','Архыз','Три озера под ледниками горы София: круговой маршрут около 12 км с набором 900 м, лучше с гидом. Правила пограничной зоны уточняйте заранее.'],
+  ['nature','Верховья Кубани','Хурзук и Учкулан','Долина, где Кубань рождается из слияния Уллукама и Учкулана; отсюда видны склоны Эльбруса. Исторический центр карачаевских аулов.']];
+const tn={ski:'Курорт',history:'История',science:'Наука',nature:'Природа'};
+let f='all';
+const box=document.getElementById('places'),q=document.getElementById('q'),none=document.getElementById('none');
+const render=()=>{
+  const s=q.value.trim().toLowerCase();
+  const list=places.filter(p=>(f==='all'||p[0]===f)&&(!s||p.join(' ').toLowerCase().includes(s)));
+  box.innerHTML=list.map(([t,n,w,d])=>`<div class="card"><span class="tag t-${t}">${esc(tn[t])}</span><h3>${esc(n)}</h3><p class="meta">${esc(w)}</p><p>${esc(d)}</p></div>`).join('');
+  none.hidden=list.length>0;
+};
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  f=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+q.addEventListener('input',render);
+render();
+
+const dishes=[
+  ['Хычины','Тонкие лепёшки с начинкой из картофеля с сыром, мяса или зелени. Визитная карточка карачаевской кухни, их подают горкой, смазав маслом.'],
+  ['Айран','Кисломолочный напиток на особой закваске, который пьют за каждой трапезой.'],
+  ['Черкесский сыр','Мягкий рассольный сыр, свежий или копчёный; его едят с лепёшками, добавляют в начинки и жарят.'],
+  ['Гедлибже','Курица, тушёная в сметанном соусе с луком и паприкой: праздничное адыгское блюдо.'],
+  ['Лакумы','Пышные жареные пончики из дрожжевого теста, подаются к чаю и на праздниках.'],
+  ['Шорпа','Наваристый мясной суп из баранины с овощами, общий для тюркских народов республики.'],
+  ['Калмыцкий чай','Чай с молоком, солью и маслом, особенно любимый ногайцами и в горных кошах.'],
+  ['Баранина','Шашлык, варёное мясо с бульоном и соусом из чеснока: основа праздничного стола у всех народов республики.']];
+document.getElementById('dishes').innerHTML=dishes.map(([n,t])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
