@@ -277,6 +277,7 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
 .gphoto figcaption{font-size:12.5px;color:var(--mute);font-style:italic;margin-top:4px;text-align:right}
 .gcimg{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:4px;border:1px solid rgba(201,162,74,.5)}
 .phrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:1240px;margin:0 auto 18px}.phrow figure{margin:0}.phrow .gimg{aspect-ratio:4/3;max-height:none}
+.gphoto figcaption a{color:inherit}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -364,7 +365,7 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
   </div>
 </div></section>
 </div>
-<section class="view band" data-v="nature"><figure class="gphoto" data-ph="p803"></figure><div class="phrow"><figure data-ph="p801"></figure><figure data-ph="p800"></figure><figure data-ph="elbrus"></figure></div><div class="wrap two">
+<section class="view band" data-v="nature"><figure class="gphoto" data-ph="p803" data-slot="nature"></figure><div class="phrow"><figure data-ph="p801"></figure><figure data-ph="p800"></figure><figure data-ph="elbrus"></figure></div><div class="wrap two">
   <div>
     <h2>Природа: от степи до ледников</h2>
     <p>Республика занимает северные склоны Большого Кавказа в верховьях Кубани. На юге проходит Главный Кавказский хребет с ледниками и пиками выше 4000 м, к северу горы сменяются Скалистым и Пастбищным хребтами, а затем предгорной равниной вокруг Черкесска.</p>
@@ -378,7 +379,7 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
   </div>
 </div></section>
 
-<section class="view band" data-v="history"><figure class="gphoto" data-ph="temple"></figure><div class="wrap two">
+<section class="view band" data-v="history"><figure class="gphoto" data-ph="temple" data-slot="history"></figure><div class="wrap two">
   <div>
     <h2>История: Алания, Кавказская война, автономия</h2>
     <p>Земли республики населены с глубокой древности. В раннем Средневековье здесь лежало ядро Алании; в долине Большого Зеленчука находился крупный городской и церковный центр, остатки которого сегодня называют Нижне-Архызским городищем.</p>
@@ -948,7 +949,7 @@ const gorder=['cherkessk','arkhyz','dombay','teberda'];
 gorder.forEach(id=>{
   const g=guides[id],box=document.getElementById('g-'+id);
   const others=gorder.filter(x=>x!==id).map(x=>`<a class="pill" href="#${x}">${esc(guides[x].name)}</a>`).join('');
-  box.innerHTML=`<div class="ghero band"><figure class="gphoto">${phImg(banner[id]||id,"gimg")}<figcaption>${capOf(banner[id]||id)}</figcaption></figure><div class="wrap gh"><div><p class="crumb"><a href="#home">Главная</a> / <a href="#guides">Путеводители</a></p><h2 style="font-size:clamp(34px,5vw,54px)">${esc(g.name)}</h2><p class="kicker">${esc(g.sub)}</p><p>${esc(g.lead)}</p></div><div class="gfacts">${g.facts.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div></div>
+  box.innerHTML=`<div class="ghero band"><figure class="gphoto" data-slot="${id}">${phImg(banner[id]||id,"gimg")}<figcaption>${capOf(banner[id]||id)}</figcaption></figure><div class="wrap gh"><div><p class="crumb"><a href="#home">Главная</a> / <a href="#guides">Путеводители</a></p><h2 style="font-size:clamp(34px,5vw,54px)">${esc(g.name)}</h2><p class="kicker">${esc(g.sub)}</p><p>${esc(g.lead)}</p></div><div class="gfacts">${g.facts.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div></div>
   <div class="orn" aria-hidden="true"></div><div class="band"><div class="wrap">
   <div class="two"><div><h3 class="gsec">История</h3>${g.history.map(p=>`<p>${esc(p)}</p>`).join('')}
   </div><div><h3 class="gsec">На схеме</h3><div class="mapbox mini"><svg id="mini-${id}" role="img" aria-label="Схема окрестностей: ${esc(g.name)}"></svg></div><div class="legend"></div></div></div>
@@ -1019,6 +1020,30 @@ const govs=[
 const tel=t=>t?`<a class="tel" href="tel:${esc(t.replace(/[^0-9+]/g,''))}">${esc(t)}</a>`:'';
 document.getElementById('govlist').innerHTML=govs.map(([c,items])=>`<h4 class="dcat">${esc(c)}</h4><div class="dir">${items.map(([n,a,t,note])=>`<div class="ditem"><b>${esc(n)}</b>${a?`<span class="dw">${esc(a)}</span>`:`<span class="norate">адрес не указан: это телефонная линия или услуга</span>`}${t?`<span>☎ ${tel(t)}</span>`:`<span class="norate">☎ телефон не найден</span>`}${note?`<span>${esc(note)}</span>`:''}${a?`<span class="dl"><a href="${esc(ymap(n+', '+a))}" target="_blank" rel="noopener">📍 Открыть на карте</a></span>`:''}</div>`).join('')}</div>`).join('')+'<p class="meta" style="margin-top:14px">Источники адресов: 2ГИС (03.12.2026). Телефоны: sfr.gov.ru, tgpbz.ru, tickets.resort-a.com, путеводители Т—Ж (2026). Где телефона нет, мы не нашли его в проверенных источниках.</p>';
 
+
+/* ---------- свободные фото с Wikimedia Commons ----------
+   1) photos/credits.json и photos/<slot>.jpg из репозитория (их обновляет GitHub Action);
+   2) иначе живой запрос к API Commons из браузера посетителя;
+   3) если ничего не загрузилось (например, внутри просмотрщика Claude), остаются рисунки и присланные фото. */
+const commonsQ={dombay:'Dombay mountains',arkhyz:'Arkhyz',teberda:'Teberda',cherkessk:'Cherkessk',nature:'Elbrus north',history:'Sentinsky temple'};
+const freeLic=/^(CC0|Public domain|PD|CC BY(-SA)? \d)/i;
+const plainTxt=h=>{const d=new DOMParser().parseFromString(String(h||''),'text/html');return (d.body.textContent||'').trim()};
+const setFig=(fig,src,c)=>{const im=new Image();im.className='gimg';im.alt=fig.querySelector('img')?.alt||'Фото';im.decoding='async';
+  im.onload=()=>{const old=fig.querySelector('img');old?old.replaceWith(im):fig.prepend(im);const cap=fig.querySelector('figcaption')||fig.appendChild(document.createElement('figcaption'));cap.textContent='Фото: '+c.author+' · ';
+    const a=document.createElement('a');a.href=c.licenseUrl||c.page;a.target='_blank';a.rel='noopener';a.textContent=c.license;cap.append(a,' · ');
+    const b=document.createElement('a');b.href=c.page;b.target='_blank';b.rel='noopener';b.textContent='Wikimedia Commons';cap.append(b)};
+  im.src=src};
+const liveCommons=async slot=>{const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrsearch:'filetype:bitmap '+commonsQ[slot],gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|extmetadata|size',iiurlwidth:'1280'});
+  const j=await (await fetch(u)).json();const ps=Object.values(j?.query?.pages||{}).sort((a,b)=>(a.index||99)-(b.index||99));
+  for(const p of ps){const ii=(p.imageinfo||[])[0]||{},md=ii.extmetadata||{},lic=plainTxt(md.LicenseShortName?.value);
+    if(freeLic.test(lic)&&(ii.width||0)>=1000)return {src:ii.thumburl||ii.url,c:{author:plainTxt(md.Artist?.value)||'автор не указан',license:lic,licenseUrl:md.LicenseUrl?.value||'',page:ii.descriptionurl||''}}}
+  return null};
+(async()=>{const figs=[...document.querySelectorAll('figure[data-slot]')];if(!figs.length)return;
+  let credits=null;try{const r=await fetch('photos/credits.json',{cache:'no-cache'});if(r.ok)credits=await r.json()}catch(e){}
+  for(const f of figs){const slot=f.dataset.slot;
+    try{if(credits&&credits[slot]){const c=credits[slot];if(freeLic.test(c.license||''))setFig(f,'photos/'+slot+'.jpg',c);continue}
+      if(!commonsQ[slot])continue;const r=await liveCommons(slot);if(r)setFig(f,r.src,r.c)}catch(e){/* оставляем запасное изображение */}}
+})();
 /* ---------- карта республики (схема) ---------- */
 const pts=[
   ['Черкесск','city',44.226,42.046,'cherkessk','Столица республики на Кубани.'],['Усть-Джегута','city',44.092,41.973,'','Город на Кубани по пути в горы.'],['Карачаевск','city',43.773,41.910,'','Ворота в Тебердинское ущелье.'],
