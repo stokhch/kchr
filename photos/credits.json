@@ -14,18 +14,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Arkhyz,_mountains_P5090146_2350.jpg"
  },
  "teberda": {
-  "title": "File:Exoplanet Comparison HAT-P-3 b.png",
-  "author": "Aldaron, a.k.a. Aldaron",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Exoplanet_Comparison_HAT-P-3_b.png"
+  "title": "File:Dombay, Dzhuguturlyuchat massif and glacier, Caucasus Mountains, Karachay-Cherkessia.jpg",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dombay,_Dzhuguturlyuchat_massif_and_glacier,_Caucasus_Mountains,_Karachay-Cherkessia.jpg"
  },
  "cherkessk": {
-  "title": "File:Coat of Arms of Cherkessk (Karachay-Cherkessia).png",
-  "author": "Unknown authorUnknown author",
-  "license": "Public domain",
-  "licenseUrl": "",
-  "page": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Cherkessk_(Karachay-Cherkessia).png"
+  "title": "File:Cherkessk academy.jpg",
+  "author": "Pepushkarnaya",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cherkessk_academy.jpg"
  },
  "nature": {
   "title": "File:Elbrus North 195.jpg",
@@ -61,5 +61,12 @@
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:RATAN_600.jpg"
+ },
+ "history": {
+  "title": "File:Руины церкви (Сентинский храм).JPG",
+  "author": "Schtamara",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%83%D0%B8%D0%BD%D1%8B_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_(%D0%A1%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC).JPG"
  }
 }
