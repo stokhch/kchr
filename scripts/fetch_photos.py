@@ -10,7 +10,7 @@ import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 SLOTS = {
     "dombay": ["Dombay mountains", "Dombay Karachay-Cherkessia"],
     "arkhyz": ["Arkhyz", "Arkhyz Karachay-Cherkessia"],
-    "teberda": ["Teberda Karachay-Cherkessia", "Teberda river", "Теберда"],
+    "teberda": ["Teberda town", "Teberda river", "Теберда", "Teberda Karachay-Cherkessia"],
     "cherkessk": ["Cherkessk street", "Черкесск", "Cherkessk city"],
     "nature": ["Elbrus north"],
     "history": ["Sentinsky church", "Sentinsky temple", "Сентинский храм", "Senty church"],
@@ -45,7 +45,7 @@ def plain(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
-def pick(query):
+def pick(query, used=()):
     q = urllib.parse.urlencode({
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 20,
@@ -56,7 +56,7 @@ def pick(query):
         ii = (p.get("imageinfo") or [{}])[0]
         md = ii.get("extmetadata", {})
         lic = plain(md.get("LicenseShortName", {}).get("value"))
-        if ii.get("mime") != "image/jpeg" or not OK.match(lic) or ii.get("width", 0) < 1000:
+        if p["title"] in used or ii.get("mime") != "image/jpeg" or not OK.match(lic) or ii.get("width", 0) < 1000:
             continue
         return {
             "thumb": ii.get("thumburl") or ii["url"],
@@ -78,11 +78,12 @@ def main():
     except (OSError, ValueError):
         credits = {}
     fetched = 0
+    used = set()  # одно фото не ставим в два слота
     for slot, queries in SLOTS.items():
         c = None
         try:
             for q in queries:
-                c = pick(q)
+                c = pick(q, used)
                 if c:
                     break
                 time.sleep(1)
@@ -107,6 +108,7 @@ def main():
         with open(os.path.join(OUT, f"{slot}.jpg"), "wb") as f:
             f.write(data)
         credits[slot] = c
+        used.add(c["title"])
         fetched += 1
         print(slot, c["title"], c["license"])
     with open(path, "w", encoding="utf-8") as f:
