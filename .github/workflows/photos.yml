@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 3 1 * *"
+concurrency:
+  group: photos
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -11,14 +14,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/fetch_photos.py
+      - run: python -B scripts/fetch_photos.py
       - name: Коммит фото
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add photos
           git diff --cached --quiet || git commit -m "Обновить фото с Wikimedia Commons"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
