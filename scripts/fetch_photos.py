@@ -11,7 +11,7 @@ SLOTS = {
     "dombay": ["Dombay mountains", "Dombay Karachay-Cherkessia"],
     "arkhyz": ["Arkhyz", "Arkhyz Karachay-Cherkessia"],
     "teberda": ["Teberda town", "Teberda river", "Теберда", "Teberda Karachay-Cherkessia"],
-    "cherkessk": ["Cherkessk street", "Черкесск", "Cherkessk city"],
+    "cherkessk": ["Cherkessk mosque", "Cherkessk Kuban river", "Черкесск Зелёный остров", "Черкесск"],
     "nature": ["Elbrus north"],
     "history": ["Sentinsky church", "Sentinsky temple", "Сентинский храм", "Senty church"],
     "falls": ["Sofia waterfall Arkhyz", "Софийские водопады"],
