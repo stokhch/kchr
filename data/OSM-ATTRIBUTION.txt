@@ -1,0 +1,3 @@
+© участники OpenStreetMap, ODbL
+https://www.openstreetmap.org/copyright
+Данные: data/kchr-osm.geojson, выгрузка через Overpass API, геометрия упрощена.
