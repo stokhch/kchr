@@ -26,14 +26,15 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "data")
 HEAD = "[out:json][timeout:300];"
 # В OSM республика надёжнее всего находится по коду ISO 3166-2.
 REL = 'rel["boundary"="administrative"]["ISO3166-2"="RU-KC"]'
-AREA = f"{REL};map_to_area->.a;"
-# Запросы по частям: один большой запрос публичные серверы Overpass отбивают.
+# Поиск по area() на публичных серверах упирается в таймаут, поэтому берём
+# рамку вокруг республики, а лишнее обрезаем по границе уже в Python.
+BBOX = "(43.0,40.7,44.6,42.8)"
 QUERIES = [
     f"{HEAD}{REL};out geom;",
-    f'{HEAD}{AREA}way["waterway"="river"](area.a);out geom;',
-    f'{HEAD}{AREA}way["highway"~"^(trunk|primary|secondary)$"](area.a);out geom;',
-    f'{HEAD}{AREA}node["place"~"^(city|town|village)$"](area.a);out;',
-    f'{HEAD}{AREA}way["natural"="water"](area.a);out geom;',
+    f'{HEAD}way["waterway"="river"]{BBOX};out geom;',
+    f'{HEAD}way["highway"~"^(trunk|primary|secondary)$"]{BBOX};out geom;',
+    f'{HEAD}node["place"~"^(city|town|village)$"]{BBOX};out;',
+    f'{HEAD}way["natural"="water"]{BBOX};out geom;',
 ]
 
 
@@ -122,7 +123,7 @@ def main():
     for e in els:
         t = e.get("tags", {})
         if e["type"] == "node":
-            if e.get("lat") is not None and t.get("name"):
+            if e.get("lat") is not None and t.get("name") and border.contains(Point(e["lon"], e["lat"])):
                 places.append(feature(Point(e["lon"], e["lat"]), kind="place",
                                       name=t.get("name"), place=t.get("place")))
             continue
@@ -136,7 +137,7 @@ def main():
             pts = [(p["lon"], p["lat"]) for p in e["geometry"]]
             if len(pts) >= 4 and pts[0] == pts[-1]:
                 poly = Polygon(pts)
-                if poly.is_valid and km2(poly) >= MIN_LAKE_KM2:
+                if poly.is_valid and km2(poly) >= MIN_LAKE_KM2 and border.intersects(poly):
                     lakes.append(feature(poly.simplify(TOL / 4), kind="water", name=t.get("name")))
 
     for name, ls in rivers.items():
