@@ -128,5 +128,33 @@ def main(place):
         sys.exit("Кандидатов не найдено")
 
 
+GEOCODE = ["Николаевское, Прикубанский район, Карачаево-Черкесия",
+           "Новая Джегута, Карачаево-Черкесия", "Старая Джегута, Карачаево-Черкесия",
+           "Исправная, Зеленчукский район, Карачаево-Черкесия",
+           "Учкулан, Карачаево-Черкесия", "Хурзук, Карачаево-Черкесия"]
+
+
+def geocode():
+    """Координаты сёл из Nominatim (OSM) в photos/candidates/coords.json."""
+    import urllib.request
+    out = {}
+    for q in GEOCODE:
+        url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+            {"q": q, "format": "jsonv2", "limit": 3, "accept-language": "ru"})
+        req = urllib.request.Request(url, headers={"User-Agent": "kchr-portal/1.0 (github.com/stokhch/kchr)"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out[q] = [{k: x.get(k) for k in ("lat", "lon", "display_name", "type", "osm_type", "osm_id")}
+                          for x in json.loads(r.read())]
+        except Exception as e:
+            out[q] = str(e)
+        print(q, out[q])
+        time.sleep(1.5)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "coords.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "cherkessk")
+    arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
+    geocode() if arg == "coords" else main(arg)
