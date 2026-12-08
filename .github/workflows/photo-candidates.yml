@@ -1,0 +1,32 @@
+name: Кандидаты фото (разовый запуск)
+on:
+  workflow_dispatch:
+    inputs:
+      place:
+        description: "Место (ключ в scripts/fetch_candidates.py)"
+        default: cherkessk
+concurrency:
+  group: photos
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B scripts/fetch_candidates.py "${{ inputs.place }}"
+      - name: Коммит кандидатов
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add photos/candidates
+          git diff --cached --quiet || git commit -m "Кандидаты фото: ${{ inputs.place }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push

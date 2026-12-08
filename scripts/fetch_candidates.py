@@ -1,0 +1,100 @@
+"""Разово скачивает кандидатов фото для одного места в photos/candidates/.
+
+Берёт только свободные JPEG шириной от 1000 px, пропускает транспорт,
+портреты, гербы и т. п. Основные слоты в photos/ не трогает.
+Запуск: python scripts/fetch_candidates.py cherkessk
+"""
+import json, os, re, sys, time
+sys.path.insert(0, os.path.dirname(__file__))
+from fetch_photos import API, OK, get, plain  # noqa: E402
+import urllib.parse
+
+QUERIES = {
+    "cherkessk": [
+        'incategory:"Cherkessk"',
+        'incategory:"Buildings_in_Cherkessk"',
+        'incategory:"Mosques_in_Cherkessk"',
+        'incategory:"Churches_in_Cherkessk"',
+        "Cherkessk panorama",
+        "Cherkessk Kuban",
+        "Черкесск проспект Ленина",
+        "Cherkessk mosque",
+        "Черкесск",
+    ],
+}
+SKIP = re.compile(
+    r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
+    r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
+    r"map|карта|logo|stamp|марка|coin|монет",
+    re.I,
+)
+LIMIT = 8
+OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
+
+
+def search(query):
+    q = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 50,
+        "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280,
+    })
+    pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
+    return sorted(pages.values(), key=lambda p: p.get("index", 999))
+
+
+def main(place):
+    os.makedirs(OUT, exist_ok=True)
+    found, seen = [], set()
+    for query in QUERIES[place]:
+        try:
+            pages = search(query)
+        except Exception as e:
+            print(query, "ошибка:", e)
+            continue
+        print(query, "→", len(pages), "файлов")
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            md = ii.get("extmetadata", {})
+            lic = plain(md.get("LicenseShortName", {}).get("value"))
+            t = p["title"]
+            if t in seen or SKIP.search(t) or ii.get("mime") != "image/jpeg" \
+                    or not OK.match(lic) or ii.get("width", 0) < 1000:
+                continue
+            seen.add(t)
+            found.append({
+                "thumb": ii.get("thumburl") or ii["url"],
+                "title": t,
+                "author": plain(md.get("Artist", {}).get("value")) or "автор не указан",
+                "license": lic,
+                "licenseUrl": md.get("LicenseUrl", {}).get("value", ""),
+                "page": ii.get("descriptionurl", ""),
+                "width": ii.get("width"),
+                "height": ii.get("height"),
+                "query": query,
+            })
+            if len(found) >= LIMIT:
+                break
+        if len(found) >= LIMIT:
+            break
+        time.sleep(1)
+    credits = {}
+    for i, c in enumerate(found, 1):
+        name = f"{place}-{i}"
+        time.sleep(2)
+        try:
+            data = get(c.pop("thumb"))
+        except Exception as e:
+            print(name, "ошибка загрузки:", e)
+            continue
+        with open(os.path.join(OUT, name + ".jpg"), "wb") as f:
+            f.write(data)
+        credits[name] = c
+        print(name, c["title"], c["license"], c["width"])
+    with open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8") as f:
+        json.dump(credits, f, ensure_ascii=False, indent=1)
+    if not credits:
+        sys.exit("Кандидатов не найдено")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "cherkessk")
