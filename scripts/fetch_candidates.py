@@ -156,6 +156,8 @@ def geocode():
 
 ROUTES = {"ustdzheguta-kyzylkala": ((44.092, 41.973), (43.9125, 42.024)),
           "kyzylkala-bermamyt": ((43.9125, 42.024), (43.75, 42.47)),
+          "foot:kyzylkala-bermamyt": ((43.9125, 42.024), (43.7048, 42.4412)),
+          "bike:kyzylkala-bermamyt": ((43.9125, 42.024), (43.7048, 42.4412)),
           "cherkessk-kislovodsk": ((44.226, 42.046), (43.905, 42.716)),
           "cherkessk-essentuki": ((44.226, 42.046), (44.044, 42.860)),
           "cherkessk-pyatigorsk": ((44.226, 42.046), (44.049, 43.059)),
@@ -169,7 +171,10 @@ def route():
     import urllib.request
     out = {}
     for name, ((la0, lo0), (la1, lo1)) in ROUTES.items():
-        url = (f"https://router.project-osrm.org/route/v1/driving/{lo0},{la0};{lo1},{la1}"
+        prof = name.split(":")[0] if ":" in name else ""
+        base = (f"https://routing.openstreetmap.de/routed-{prof}/route/v1/driving/" if prof
+                else "https://router.project-osrm.org/route/v1/driving/")
+        url = (f"{base}{lo0},{la0};{lo1},{la1}"
                "?overview=full&geometries=geojson&steps=true")
         req = urllib.request.Request(url, headers={"User-Agent": "kchr-portal/1.0 (github.com/stokhch/kchr)"})
         try:
