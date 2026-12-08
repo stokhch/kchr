@@ -22,19 +22,16 @@ ENDPOINTS = [
 UA = {"User-Agent": "kchr-portal-osm-fetcher/1.0 (github.com/stokhch/kchr)"}
 ROOT = os.path.join(os.path.dirname(__file__), "..", "data")
 
-QUERY = f"""
-[out:json][timeout:900][maxsize:1073741824];
-rel["boundary"="administrative"]["admin_level"="4"]["name"="{NAME}"]->.r;
-.r out geom;
-.r map_to_area->.a;
-(
-  way["waterway"="river"](area.a);
-  way["highway"~"^(trunk|primary|secondary)$"](area.a);
-  node["place"~"^(city|town|village)$"](area.a);
-  way["natural"="water"](area.a);
-);
-out geom;
-"""
+HEAD = "[out:json][timeout:300];"
+AREA = f'area["boundary"="administrative"]["admin_level"="4"]["name"="{NAME}"]->.a;'
+# Запросы по частям: один большой запрос публичные серверы Overpass отбивают.
+QUERIES = [
+    f'{HEAD}rel["boundary"="administrative"]["admin_level"="4"]["name"="{NAME}"];out geom;',
+    f'{HEAD}{AREA}way["waterway"="river"](area.a);out geom;',
+    f'{HEAD}{AREA}way["highway"~"^(trunk|primary|secondary)$"](area.a);out geom;',
+    f'{HEAD}{AREA}node["place"~"^(city|town|village)$"](area.a);out;',
+    f'{HEAD}{AREA}way["natural"="water"](area.a);out geom;',
+]
 
 
 def overpass(query):
@@ -44,10 +41,16 @@ def overpass(query):
         for url in ENDPOINTS:
             try:
                 req = urllib.request.Request(url, data=data, headers=UA)
-                with urllib.request.urlopen(req, timeout=1000) as r:
-                    return json.loads(r.read())
+                with urllib.request.urlopen(req, timeout=400) as r:
+                    body = r.read()
+                try:
+                    return json.loads(body)
+                except ValueError:
+                    raise ValueError("не JSON: " + body[:300].decode("utf-8", "replace"))
             except (urllib.error.URLError, TimeoutError, ValueError) as e:
                 last = e
+                if isinstance(e, urllib.error.HTTPError):
+                    e = f"{e} {e.read()[:300].decode('utf-8', 'replace')}"
                 print(url, "ошибка:", e)
         time.sleep(30 * (attempt + 1))
     sys.exit(f"Overpass недоступен: {last}")
@@ -83,7 +86,12 @@ def merged(lines):
 
 
 def main():
-    els = overpass(QUERY)["elements"]
+    els = []
+    for q in QUERIES:
+        part = overpass(q)["elements"]
+        print(len(part), "объектов:", q[len(HEAD):][:80])
+        els += part
+        time.sleep(5)
     feats = []
 
     # 1) граница
