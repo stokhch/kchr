@@ -23,19 +23,22 @@ QUERIES = {
     ],
     # Сначала геопоиск в радиусе 10 км от аула, затем текстовые запросы.
     "kyzylkala": [
-        ("geo", "43.9125|42.024"),
-        "Кызыл-Кала", "Kyzyl-Kala", "Гошаях", "Gošajah tower", "Gosayakh tower",
-        "Красногорская", "Krasnogorskaya Karachay-Cherkessia",
-        "Джегута", "Dzheguta", "Белая Гора Карачаево-Черкесия",
-        "Усть-Джегута", "Ust-Dzheguta", "Kuban river Ust-Dzheguta",
-        'incategory:"Ust-Dzhegutinsky_District"', 'incategory:"Kuban_River"',
+        # Сначала геопоиск (10 км) вокруг аула, Усть-Джегуты и Красногорской.
+        ("geo", "43.9125|42.024"), ("geo", "44.085|41.97"), ("geo", "43.95|41.98"),
+        "Kyzyl-Kala Karachay-Cherkessia", "Кызыл-Кала Карачаево-Черкесия",
+        "Гошаях", "Gošajah tower", "Gosayakh tower",
+        "Krasnogorskaya Karachay-Cherkessia", "Красногорская Карачаево-Черкесия",
+        "Dzheguta river", "Белая Гора Карачаево-Черкесия",
+        "Ust-Dzheguta", "Усть-Джегута", "Kuban river Ust-Dzheguta",
+        'incategory:"Ust-Dzhegutinsky_District"',
     ],
 }
 LIMITS = {"kyzylkala": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
-    r"map|карта|logo|stamp|марка|marka|coin|монет",
+    r"map|карта|logo|stamp|марка|marka|coin|монет|"
+    r"Karakalpak|Uzbek|Kyzyl Qala|Kyzyk|Tuva|Тыва|Кызыл с",
     re.I,
 )
 LIMIT = 8
@@ -47,7 +50,8 @@ def search(query):
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
     if isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
         base.update({"generator": "geosearch", "ggscoord": query[1],
-                     "ggsradius": 10000, "ggsnamespace": 6, "ggslimit": 100})
+                     "ggsradius": 10000, "ggsnamespace": 6, "ggslimit": 100,
+                     "ggsprimary": "all"})
     else:
         base.update({"generator": "search", "gsrsearch": f"filetype:bitmap {query}",
                      "gsrnamespace": 6, "gsrlimit": 50})
@@ -58,6 +62,9 @@ def search(query):
 
 def main(place):
     os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):  # прежние кандидаты этого места заменяются
+        if re.fullmatch(rf"{place}-\d+\.jpg", f):
+            os.remove(os.path.join(OUT, f))
     limit = LIMITS.get(place, LIMIT)
     found, seen = [], set()
     for query in QUERIES[place]:
