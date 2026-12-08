@@ -21,12 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -B scripts/fetch_candidates.py "${{ inputs.place }}"
+      - run: python -B scripts/fetch_candidates.py "$PLACE"
+        env:
+          PLACE: ${{ inputs.place }}
       - name: Коммит кандидатов
+        env:
+          PLACE: ${{ inputs.place }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add photos/candidates
-          git diff --cached --quiet || git commit -m "Кандидаты фото: ${{ inputs.place }}"
+          git diff --cached --quiet || git commit -m "Кандидаты фото: $PLACE"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push

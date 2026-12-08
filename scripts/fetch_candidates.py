@@ -21,11 +21,21 @@ QUERIES = {
         "Cherkessk mosque",
         "Черкесск",
     ],
+    # Сначала геопоиск в радиусе 10 км от аула, затем текстовые запросы.
+    "kyzylkala": [
+        ("geo", "43.9125|42.024"),
+        "Кызыл-Кала", "Kyzyl-Kala", "Гошаях", "Gošajah tower", "Gosayakh tower",
+        "Красногорская", "Krasnogorskaya Karachay-Cherkessia",
+        "Джегута", "Dzheguta", "Белая Гора Карачаево-Черкесия",
+        "Усть-Джегута", "Ust-Dzheguta", "Kuban river Ust-Dzheguta",
+        'incategory:"Ust-Dzhegutinsky_District"', 'incategory:"Kuban_River"',
+    ],
 }
+LIMITS = {"kyzylkala": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
-    r"map|карта|logo|stamp|марка|coin|монет",
+    r"map|карта|logo|stamp|марка|marka|coin|монет",
     re.I,
 )
 LIMIT = 8
@@ -33,17 +43,22 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 
 
 def search(query):
-    q = urllib.parse.urlencode({
-        "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": f"filetype:bitmap {query}", "gsrnamespace": 6, "gsrlimit": 50,
-        "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280,
-    })
+    base = {"action": "query", "format": "json", "prop": "imageinfo",
+            "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
+    if isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
+        base.update({"generator": "geosearch", "ggscoord": query[1],
+                     "ggsradius": 10000, "ggsnamespace": 6, "ggslimit": 100})
+    else:
+        base.update({"generator": "search", "gsrsearch": f"filetype:bitmap {query}",
+                     "gsrnamespace": 6, "gsrlimit": 50})
+    q = urllib.parse.urlencode(base)
     pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
     return sorted(pages.values(), key=lambda p: p.get("index", 999))
 
 
 def main(place):
     os.makedirs(OUT, exist_ok=True)
+    limit = LIMITS.get(place, LIMIT)
     found, seen = [], set()
     for query in QUERIES[place]:
         try:
@@ -70,11 +85,11 @@ def main(place):
                 "page": ii.get("descriptionurl", ""),
                 "width": ii.get("width"),
                 "height": ii.get("height"),
-                "query": query,
+                "query": query if isinstance(query, str) else "geosearch " + query[1],
             })
-            if len(found) >= LIMIT:
+            if len(found) >= limit:
                 break
-        if len(found) >= LIMIT:
+        if len(found) >= limit:
             break
         time.sleep(1)
     credits = {}
@@ -90,7 +105,9 @@ def main(place):
             f.write(data)
         credits[name] = c
         print(name, c["title"], c["license"], c["width"])
-    with open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8") as f:
+    # cherkessk исторически пишет credits.json, остальные места — <место>-credits.json
+    cname = "credits.json" if place == "cherkessk" else f"{place}-credits.json"
+    with open(os.path.join(OUT, cname), "w", encoding="utf-8") as f:
         json.dump(credits, f, ensure_ascii=False, indent=1)
     if not credits:
         sys.exit("Кандидатов не найдено")
