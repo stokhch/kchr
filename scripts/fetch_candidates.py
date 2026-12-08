@@ -152,16 +152,9 @@ def geocode():
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 
-ROUTES = {"ustdzheguta-kyzylkala": ((44.092, 41.973), (43.9125, 42.024)),
-          "kyzylkala-bermamyt": ((43.9125, 42.024), (43.75, 42.47)),
-          "foot:kyzylkala-bermamyt": ((43.9125, 42.024), (43.7048, 42.4412)),
-          "bike:kyzylkala-bermamyt": ((43.9125, 42.024), (43.7048, 42.4412)),
-          "cherkessk-kislovodsk": ((44.226, 42.046), (43.905, 42.716)),
-          "cherkessk-essentuki": ((44.226, 42.046), (44.044, 42.860)),
-          "cherkessk-pyatigorsk": ((44.226, 42.046), (44.049, 43.059)),
-          "cherkessk-zheleznovodsk": ((44.226, 42.046), (44.140, 43.020)),
-          "cherkessk-lermontov": ((44.226, 42.046), (44.105, 42.973)),
-          "cherkessk-minvody": ((44.226, 42.046), (44.210, 43.135))}
+ROUTES = {"kumysh-zelenchukskaya": ((43.8808, 41.8974), (43.855, 41.5854)),
+          "bike:kumysh-zelenchukskaya": ((43.8808, 41.8974), (43.855, 41.5854)),
+          "foot:kumysh-zelenchukskaya": ((43.8808, 41.8974), (43.855, 41.5854))}
 
 
 def route():
