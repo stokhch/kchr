@@ -23,10 +23,12 @@ UA = {"User-Agent": "kchr-portal-osm-fetcher/1.0 (github.com/stokhch/kchr)"}
 ROOT = os.path.join(os.path.dirname(__file__), "..", "data")
 
 HEAD = "[out:json][timeout:300];"
-AREA = f'area["boundary"="administrative"]["admin_level"="4"]["name"="{NAME}"]->.a;'
+# В OSM республика надёжнее всего находится по коду ISO 3166-2.
+REL = 'rel["boundary"="administrative"]["ISO3166-2"="RU-KC"]'
+AREA = f"{REL};map_to_area->.a;"
 # Запросы по частям: один большой запрос публичные серверы Overpass отбивают.
 QUERIES = [
-    f'{HEAD}rel["boundary"="administrative"]["admin_level"="4"]["name"="{NAME}"];out geom;',
+    f"{HEAD}{REL};out geom;",
     f'{HEAD}{AREA}way["waterway"="river"](area.a);out geom;',
     f'{HEAD}{AREA}way["highway"~"^(trunk|primary|secondary)$"](area.a);out geom;',
     f'{HEAD}{AREA}node["place"~"^(city|town|village)$"](area.a);out;',
@@ -87,8 +89,10 @@ def merged(lines):
 
 def main():
     els = []
-    for q in QUERIES:
+    for i, q in enumerate(QUERIES):
         part = overpass(q)["elements"]
+        if i == 0 and not part:
+            sys.exit("Граница республики не найдена (RU-KC)")
         print(len(part), "объектов:", q[len(HEAD):][:80])
         els += part
         time.sleep(5)
