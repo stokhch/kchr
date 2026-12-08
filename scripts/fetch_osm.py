@@ -46,7 +46,7 @@ def overpass(query):
                 try:
                     return json.loads(body)
                 except ValueError:
-                    raise ValueError("не JSON: " + body[:300].decode("utf-8", "replace"))
+                    raise ValueError("не JSON: " + " ".join(body[:1500].decode("utf-8", "replace").split()))
             except (urllib.error.URLError, TimeoutError, ValueError) as e:
                 last = e
                 if isinstance(e, urllib.error.HTTPError):
