@@ -32,8 +32,16 @@ QUERIES = {
         "Ust-Dzheguta", "Усть-Джегута", "Kuban river Ust-Dzheguta",
         'incategory:"Ust-Dzhegutinsky_District"',
     ],
+    "uchkulan": [
+        ("geo", "43.455|42.087"),
+        "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
+    ],
+    "khurzuk": [
+        ("geo", "43.43|42.17"),
+        "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
+    ],
 }
-LIMITS = {"kyzylkala": 10}
+LIMITS = {"kyzylkala": 10, "uchkulan": 10, "khurzuk": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
