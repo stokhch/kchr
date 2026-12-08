@@ -156,6 +156,37 @@ def geocode():
         json.dump(out, f, ensure_ascii=False, indent=1)
 
 
+ROUTES = {"ustdzheguta-kyzylkala": ((44.092, 41.973), (43.9125, 42.024))}
+
+
+def route():
+    """Маршрут по дорогам OSM (OSRM) в photos/candidates/routes.json."""
+    import urllib.request
+    out = {}
+    for name, ((la0, lo0), (la1, lo1)) in ROUTES.items():
+        url = (f"https://router.project-osrm.org/route/v1/driving/{lo0},{la0};{lo1},{la1}"
+               "?overview=full&geometries=geojson&steps=true")
+        req = urllib.request.Request(url, headers={"User-Agent": "kchr-portal/1.0 (github.com/stokhch/kchr)"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read())
+            rt = d["routes"][0]
+            roads = []
+            for leg in rt["legs"]:
+                for st in leg["steps"]:
+                    n = (st.get("ref") or "") + " " + (st.get("name") or "")
+                    if n.strip() and (not roads or roads[-1][0] != n.strip()):
+                        roads.append([n.strip(), round(st["distance"])])
+            out[name] = {"distance_m": rt["distance"], "duration_s": rt["duration"],
+                         "coords": rt["geometry"]["coordinates"], "roads": roads}
+        except Exception as e:
+            out[name] = str(e)
+        print(name, str(out[name])[:300])
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, "routes.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
-    geocode() if arg == "coords" else main(arg)
+    geocode() if arg == "coords" else route() if arg == "route" else main(arg)
