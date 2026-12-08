@@ -15,6 +15,7 @@ TOL = 0.002
 MIN_LAKE_KM2 = 0.05
 MAX_BYTES = 1_500_000
 ENDPOINTS = [
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -36,7 +37,7 @@ QUERIES = [
 ]
 
 
-def overpass(query):
+def overpass(query, nonempty=False):
     data = urllib.parse.urlencode({"data": query}).encode()
     last = None
     for attempt in range(3):
@@ -46,9 +47,14 @@ def overpass(query):
                 with urllib.request.urlopen(req, timeout=400) as r:
                     body = r.read()
                 try:
-                    return json.loads(body)
+                    j = json.loads(body)
                 except ValueError:
                     raise ValueError("не JSON: " + " ".join(body[:1500].decode("utf-8", "replace").split()))
+                if j.get("remark"):
+                    raise ValueError("remark: " + j["remark"])
+                if nonempty and not j.get("elements"):
+                    raise ValueError("пустой ответ")
+                return j
             except (urllib.error.URLError, TimeoutError, ValueError) as e:
                 last = e
                 if isinstance(e, urllib.error.HTTPError):
@@ -90,7 +96,7 @@ def merged(lines):
 def main():
     els = []
     for i, q in enumerate(QUERIES):
-        part = overpass(q)["elements"]
+        part = overpass(q, nonempty=(i == 0))["elements"]
         if i == 0 and not part:
             sys.exit("Граница республики не найдена (RU-KC)")
         print(len(part), "объектов:", q[len(HEAD):][:80])
