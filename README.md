@@ -22,7 +22,7 @@
 
 Вход в раздел: `karachays.html`. На каждой странице есть список источников.
 
-- **История:** `karachay-history.html` (от верхней Кубани до наших дней), `chronicle.html` (хронология), `repression.html` (1930-е годы), `alania.html` (аланы и греки), `central-asia.html`, `kavkasion.html`.
+- **История:** `karachay-history.html` (от верхней Кубани до наших дней), `chronicle.html` (хронология), `repression.html` (1930-е годы), `soviet.html` (что дала советская эпоха), `alania.html` (аланы и греки), `central-asia.html`, `kavkasion.html`.
 - **Аулы, роды, верования, песни:** `places.html`, `clans.html`, `beliefs.html`, `songs.html`.
 - **Диаспора:** `routes.html`, `acik.html` (переселение в Анатолию), `jordan.html`, `hungary.html`.
 - **Каталоги с поиском:** `names.html` (поимённый архив, 97 записей), `kamatur.html` (368 публикаций KAMATUR), `karachay-research.html` (исследования на пяти языках, 30 записей; таблица источников в `karachay-sources.csv`).
