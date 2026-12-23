@@ -40,4 +40,12 @@ let was;addEventListener('beforeprint',()=>{was=all.map(d=>d.open);all.forEach(d
 addEventListener('afterprint',()=>all.forEach((d,i)=>d.open=was[i]));
 const bar=document.querySelector('.ctl i');
 if(bar){const draw=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))})`};addEventListener('scroll',draw,{passive:true});draw()}
+// Длинные каталоги показываются частями. Сам поиск на странице скрывает карточки через hidden, здесь считаются только оставшиеся.
+for(const list of document.querySelectorAll('[data-limit]')){
+ const step=+list.dataset.limit,rows=[...list.querySelectorAll('article')],more=document.createElement('button');let limit=step;
+ more.type='button';more.className='btn all';more.textContent='Показать ещё';list.after(more);
+ const draw=()=>{let n=0;for(const r of rows)if(!r.hidden)r.classList.toggle('over',++n>limit);more.hidden=n<=limit};
+ new MutationObserver(m=>{if(m.length){limit=step;draw()}}).observe(list,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ more.addEventListener('click',()=>{const next=rows.filter(r=>!r.hidden)[limit];limit+=step;draw();const a=next?.querySelector('a');a?.focus()});draw();
+}
 }
