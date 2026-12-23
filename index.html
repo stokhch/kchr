@@ -255,6 +255,15 @@ h2::after{content:"";display:block;width:140px;height:14px;margin-top:6px;backgr
 .menu a.on{background:transparent!important;color:var(--gold)!important;border-bottom-color:var(--gold)}
 .mg+.mg{border-left:1px solid rgba(201,162,74,.3)}
 .menubtn{border-width:1px;border-color:var(--hair)}
+.topsearch{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--hair);border-radius:22px;color:#fff;text-decoration:none;font-weight:500}
+.topsearch:hover,.topsearch:focus-visible{border-color:var(--gold);color:var(--gold)}
+.menu .menusearch{display:none}
+@media(max-width:900px){.topsearch{display:none}.menu .menusearch{display:inline-flex;font-weight:600;text-decoration:underline;text-underline-offset:.25em}}
+.herosearch{display:flex;gap:8px;max-width:520px}
+.herosearch input,.herosearch button{min-height:48px;border-radius:24px;font:500 16.5px "Golos Text",system-ui,sans-serif;padding:0 20px;border:1px solid var(--gold)}
+.herosearch input{flex:1;min-width:0;background:#fff;color:#1d2a4a}.herosearch input::placeholder{color:#5b6680}
+.herosearch button{background:var(--gold);color:#1d2a4a;font-weight:600;cursor:pointer}
+.herosearch :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .quick a{border:1px solid var(--hair);background:transparent;color:#f3eadb;font-weight:500;border-radius:22px}
 .quick a:hover,.quick a:focus-visible{background:rgba(201,162,74,.14);color:#fff;outline:1px solid var(--gold)}
 .facts{gap:0;background:transparent;border-block:1px solid var(--hair)}
@@ -315,13 +324,27 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
 .kar-history a{text-decoration:underline;text-underline-offset:.18em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- site-meta -->
+<link rel="canonical" href="https://stokhch.github.io/kchr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:description" content="Путеводитель по Карачаево-Черкесии. Маршруты по Архызу, Домбаю и Теберде, достопримечательности Черкесска, карта республики и расписания транспорта.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/dombay.jpg">
+<meta property="og:image:alt" content="Горы над Домбаем">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /site-meta -->
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="#home">Карачаево-Черкесия</a>
+  <a class="topsearch" href="search.html">Поиск</a>
   <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Меню</button>
   <nav id="menu" class="menu" aria-label="Разделы портала">
+    <a class="menusearch" href="search.html">Поиск по порталу</a>
     <div class="mg"><span>Путеводители</span><a href="#guides">Путеводители</a><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a><a href="#kyzylkala">Кызыл-Кала</a><a href="#uchkulan">Учкулан и Хурзук</a></div>
     <div class="mg"><span>О республике</span><a href="#nature">Природа</a><a href="#history">История</a><a href="alania.html">Аланы и греки</a><a href="kavkasion.html">Кавкасионский тип</a><a href="#peoples">Народы и культура</a><a href="karachays.html">Карачаевцы</a><a href="#people">Известные люди</a><a href="#cities">Города</a></div>
     <div class="mg"><span>Путешествие</span><a href="#places">Что посмотреть</a><a href="#food">Кухня</a><a href="#map">Карта</a><a href="#transport">Транспорт</a><a href="#airport">Аэропорт «Архыз»</a><a href="#gov">Учреждения</a><a href="#info">Практическая информация</a><a href="#links">Ресурсы</a></div>
@@ -335,6 +358,7 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
     <div class="kicker">Независимый информационный путеводитель</div>
     <h1>Карачаево-Черкесия: горы, народы и дороги к ним</h1>
     <div class="quick" aria-label="Путеводители по городам и курортам"><span>Путеводители:</span><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a></div>
+    <form class="herosearch" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form>
     <p>Республика на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса. Здесь рядом живут карачаевцы, русские, черкесы, абазины и ногайцы, стоят храмы аланской эпохи и работает крупнейший телескоп России.</p>
   </div>
   <figure class="herophoto" id="heroPh"></figure>
@@ -517,8 +541,9 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
       <div class="bars" id="bars" aria-label="Национальный состав по переписи 2021 года"></div>
       <p class="meta" style="margin-top:12px">Доля от указавших национальность, Всероссийская перепись 2020 года (проведена в 2021-м).</p>
     </div>
-    <div class="grid" id="peopleCards"></div>
+    <div id="karCard"></div>
   </div>
+  <div class="grid" id="peopleCards" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"></div>
 </div>
 <article class="wrap kar-history">
 <h2>Нартские сказания карачаевцев и балкарцев</h2>
@@ -889,11 +914,20 @@ document.getElementById('bars').innerHTML=peoples.map(([n,v,c])=>`<div class="ba
 
 const pc=[
   ['Карачаевцы','Самоназвание — къарачайлыла. Карачаевцы обращаются друг к другу «а́лан». Карачаевцы и балкарцы говорят на карачаево-балкарском языке кыпчакской группы. Среди старых аулов Большого Карачая — Карт-Джурт, Учкулан и Хурзук. В устной традиции сохранились сказания о нартах.'],
-  ['Черкесы','Часть адыгского народа, говорят на кабардино-черкесском языке. Хранят свод неписаных правил поведения «адыгэ хабзэ», традиции танца, джигитовки и черкесского костюма.'],
-  ['Абазины','Близкие родственники абхазов, живут главным образом в Абазинском районе и в окрестностях Черкесска. Абазинский язык отличается богатейшей системой согласных.'],
-  ['Ногайцы','Потомки кочевников степей Северного Кавказа, тюркский язык. Компактно живут в Ногайском районе на севере республики.'],
-  ['Русские','В основном потомки кубанских казаков и переселенцев. Живут в Черкесске, Зеленчукской, Сторожевой и других станицах.']];
-document.getElementById('peopleCards').innerHTML=pc.map(([n,t])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('');
+  ['Черкесы','Часть адыгского народа, говорят на кабардино-черкесском языке. Хранят свод неписаных правил поведения «адыгэ хабзэ», традиции танца, джигитовки и черкесского костюма.',
+   'В 1799–1822 годах на верхнюю Кубань уходили кабардинцы, не принявшие российских порядков в Кабарде. Вместе с бесленеевцами они жили в аулах на Зеленчуках и Кубани. После Кавказской войны многие адыги уехали в Османскую империю, а оставшиеся аулы власти не раз переносили на новые места. Черкесская автономная область существовала с 1928 года и в 1957 году вошла в объединённую Карачаево-Черкесию.',
+   [['Т. Алоев о «беглых» кабардинцах','https://www.dissercat.com/content/beglye-kabardintsy-formirovanie-v-zakubane-massiva-kabardinskogo-naseleniya-i-ego-uchastie-v'],['Аул Бесленей','https://dic.academic.ru/dic.nsf/ruwiki/1365169']]],
+  ['Абазины','Близкие родственники абхазов, живут главным образом в Абазинском районе и в окрестностях Черкесска. Абазинский язык отличается богатейшей системой согласных.',
+   'Предки абазин переходили через Кавказский хребет несколькими волнами. Тапанта переселились раньше, шкарауа (ашхарцы) намного позже. После Кавказской войны большинство ашхарцев уехало в Османскую империю. Первый абазинский алфавит появился в 1932 году на латинской основе, с 1938 года используется кириллица. Абазинский район создан в 2006 году после референдума.',
+   [['История абазинского языка','https://abaza.org/en/221'],['Абазины, Википедия','https://en.wikipedia.org/wiki/Abazins'],['Кавказский узел о районе','https://www.kavkaz-uzel.eu/articles/321636/']]],
+  ['Ногайцы','Потомки кочевников степей Северного Кавказа, тюркский язык. Компактно живут в Ногайском районе на севере республики.',
+   'Название народа связывают с именем золотоордынского военачальника Ногая, умершего около 1300 года. Позже в степях возникла Ногайская Орда. В 1783 году войска Суворова подавили восстание кубанских ногайцев, погибли тысячи людей. Около 1860 года большинство ногайцев Кубани и соседнего Ставрополья уехало в Османскую империю. Ногайский район в республике создан в 2007 году.',
+   [['Ногайцы, Википедия','https://en.wikipedia.org/wiki/Nogais'],['Ногайский район','https://en.wikipedia.org/wiki/Nogaysky_District,_Karachay-Cherkess_Republic']]],
+  ['Русские','В основном потомки кубанских казаков и переселенцев. Живут в Черкесске, Зеленчукской, Сторожевой и других станицах.',
+   'Постоянное русское население появилось здесь вместе с Кавказской укреплённой линией. В 1803–1804 годах на Кубани возник Баталпашинский редут, в 1825 году он стал казачьей станицей, а позже городом Черкесском. Зеленчукскую основали 1 мая 1859 года 85 семей с Дона, из Полтавской, Харьковской и Воронежской губерний.',
+   [['Черкесск, БРЭ','https://bigenc.ru/c/cherkessk-13e081'],['История Зеленчукского района','https://zelenchukadminis.ru/node/25']]]];
+const pcHtml=pc.map(([n,t,h,src])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p>${h?`<p><b>Краткая история.</b> ${esc(h)}</p><p class="meta">Источники: ${src.map(([a,u])=>`<a href="${u}">${esc(a)}</a>`).join(' · ')}</p>`:n==='Карачаевцы'?'<p><a href="karachays.html">История, культура и исследователи →</a></p>':''}</div>`);
+document.getElementById('karCard').innerHTML=pcHtml[0];document.getElementById('peopleCards').innerHTML=pcHtml.slice(1).join('');
 
 const pplPast=[
   ['Умар Алиев','1895–1937','Аул Карт-Джурт','Просветитель и учёный, создатель первого карачаево-балкарского алфавита (1921) и букваря «Элибле» (1923), один из основателей карачаево-балкароведения. Репрессирован, посмертно реабилитирован; его имя носит Карачаево-Черкесский государственный университет.'],
