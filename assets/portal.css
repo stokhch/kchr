@@ -232,3 +232,6 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 @media(min-width:1000px){.kp .poems:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.kp .poems:has(>:nth-child(3):last-child) blockquote{font-size:clamp(23px,2.2vw,30px)}}
 /* в шрифте заголовков для неизвестного языка включаются болгарские начертания д, т, и; нужны обычные */
 .kp [lang=krc]{-webkit-locale:"ru";font-language-override:"RUS"}
+/* песни: рассказ о событии рядом с пересказом */
+.kp .ch .ev>aside{margin-top:0}.kp .ch .ev>.refs{margin:0}
+.kp .ev .st:not(.q){background:var(--pasture);color:#fff}.kp .ev .st{margin-top:8px}
