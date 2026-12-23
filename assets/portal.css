@@ -230,6 +230,7 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .say-list.wise dt{font:800 clamp(25px,2.6vw,31px)/1.08 var(--display)}
 .kp .say-list.cols{columns:4 200px;column-gap:28px}.kp .group{margin-top:30px}.kp h3.lead{margin-bottom:16px}.kp .pairs+.cap{margin-top:12px}
 .kp .lang p:not(.crumb) span[lang=krc]{font-weight:600}
+.kp .letters span span{color:inherit!important}
 .kp .nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.kp .nums li{background:var(--f);color:var(--on);border-radius:6px;padding:14px 16px;font-size:18px;font-weight:600}.kp .nums b{display:block;font:800 clamp(40px,6vw,76px)/.9 var(--display)}
 @media(max-width:560px){.kp .letters div{grid-template-columns:5.8em minmax(0,1fr);gap:0 10px}.kp .letters b{grid-row:span 2}.kp .letters span:last-child{color:var(--ink)}.kp .nums{gap:8px}.kp .nums li{padding:10px 6px;font-size:15px;text-align:center}.kp .say-list.cols{columns:2 130px;column-gap:18px}}
 /* отрывки из книг: оригинал, перевод, издание */
