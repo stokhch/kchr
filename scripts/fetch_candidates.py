@@ -47,8 +47,17 @@ QUERIES = {
         ("geo", "43.43|42.17"),
         "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
     ],
+    # Блюда карачаевской и балкарской кухни.
+    "food": [
+        "Хычин", "Хычины", "Khychin", "Khichin", "Hychyn", "Khychiny Caucasus", "Hıçın",
+        "Karachay cuisine", "Balkar cuisine", "карачаевская кухня", "балкарская кухня",
+        "Айран Кавказ", "Ayran glass", "kefir grains", "Шорпа", "Shorpa", "Шашлык Домбай",
+        "шашлык баранина", "Lokum fried dough", "Баурсак", "Boortsog", "Калмыцкий чай",
+        "Caucasus cheese market", "Адыгейский сыр", "Boza drink", "cornbread mchadi",
+    ],
 }
-LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+LIMITS = {"food": 60, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+PER_QUERY = {"food": 5}  # чтобы один запрос не занял все места
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
@@ -98,6 +107,7 @@ def main(place):
             print(query, "ошибка:", e)
             continue
         print(query, "→", len(pages), "файлов")
+        per_query = 0
         for p in pages:
             ii = (p.get("imageinfo") or [{}])[0]
             md = ii.get("extmetadata", {})
@@ -118,7 +128,8 @@ def main(place):
                 "height": ii.get("height"),
                 "query": query if isinstance(query, str) else "geosearch " + query[1],
             })
-            if len(found) >= limit:
+            per_query += 1
+            if len(found) >= limit or per_query >= PER_QUERY.get(place, limit):
                 break
         if len(found) >= limit:
             break
