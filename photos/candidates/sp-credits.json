@@ -422,5 +422,29 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Abies_nordmanniana_female_cone_(Karachay-Cherkessia,_Russia)_1.jpg",
   "description": "Caucasian fir (Abies nordmanniana) in Russia, Caucasus, Karachay-Cherkessia, Zelenchukskiy"
+ },
+ "sp-birch-1": {
+  "title": "File:Acronicta auricoma - Betula pubescens - Niitvälja bog.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Acronicta_auricoma_-_Betula_pubescens_-_Niitv%C3%A4lja_bog.jpg",
+  "description": "Scarce dagger (Acronicta auricoma) larva, feeding on the moor birch (Betula pubescens). Niitvälja bog, Northwestern Estonia."
+ },
+ "sp-birch-2": {
+  "title": "File:Betula litwinowii cf. - Hillier Gardens - Romsey, Hampshire, England - DSC04373.jpg",
+  "author": "Daderot",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Betula_litwinowii_cf._-_Hillier_Gardens_-_Romsey,_Hampshire,_England_-_DSC04373.jpg",
+  "description": "Horticultural specimen in Sir Harold Hillier Gardens - Romsey, Hampshire, England."
+ },
+ "sp-birch-3": {
+  "title": "File:Betula pubescens var. litwinowii kz02.jpg",
+  "author": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Betula_pubescens_var._litwinowii_kz02.jpg",
+  "description": "Betula pubescens var. litwinowii in the Botanischer Garten, Berlin-Dahlem"
  }
 }
