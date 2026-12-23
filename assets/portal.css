@@ -266,3 +266,11 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .riddles details{background:var(--soft);border-radius:6px}.kp .riddles summary{padding:16px;min-height:132px;display:flex;flex-direction:column;gap:8px}
 .kp .riddles b{font:800 clamp(24px,2.8vw,34px)/1 var(--display)}@media(max-width:400px){.kp .riddles summary{padding:14px 12px}}.kp .riddles span{font-size:16px}.kp .riddles p{margin:0;padding:0 16px 16px;font-weight:600;color:var(--link)}
 .kp .riddles summary::after{content:"Показать ответ";margin-top:auto;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em}.kp .riddles [open]>summary::after{content:none}.kp .riddles [open]>summary{min-height:0}
+/* тамги и миниатюры со старого сайта */
+.kp .tamgas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kp .tamgas li{background:var(--soft);border-radius:6px;padding:10px 10px 14px;text-align:center}
+.kp .tamgas i{display:grid;place-items:center;height:112px;background:#fff;border-radius:4px;margin-bottom:10px;padding:6px}
+.kp .tamgas img{width:auto;height:auto;max-width:100%;max-height:100px}
+.kp .tamgas b{display:block;font:800 25px/1.05 var(--display)}.kp .tamgas span{font-size:15px;color:var(--mute)}
+.kp .thumbs{display:flex;flex-wrap:wrap;gap:8px}.kp .thumbs img{width:auto;height:92px;border-radius:4px}
+.kp .full>summary>span{flex:none}
