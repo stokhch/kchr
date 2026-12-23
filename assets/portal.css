@@ -235,3 +235,23 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 /* песни: рассказ о событии рядом с пересказом */
 .kp .ch .ev>aside{margin-top:0}.kp .ch .ev>.refs{margin:0}
 .kp .ev .st:not(.q){background:var(--pasture);color:#fff}.kp .ev .st{margin-top:8px}
+/* природа Карачая: имена на карте, высотные пояса, карточки видов, загадки */
+.kp .toponyms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 clamp(24px,4vw,56px);margin:0}
+.kp .toponyms>div{border-top:2px solid var(--ink);padding:12px 0 18px}
+.kp .toponyms dt{font:800 clamp(28px,2.8vw,34px)/1.02 var(--display);color:var(--link)}
+.kp .toponyms dd{margin:6px 0 0;font-size:16px;line-height:1.45}
+.kp .full .txt:has(>.toponyms){max-width:none}.kp .full:has(.toponyms)>summary span{white-space:nowrap}
+.kp .belts{list-style:none;margin:0;padding:0}
+.kp .belts li{background:var(--f);color:var(--on);display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 28px;padding:20px clamp(16px,3vw,32px);align-items:start}
+.kp .belts li>b{font:800 clamp(28px,3.4vw,40px)/1 var(--display)}
+.kp .belts h3{margin:0 0 6px}.kp .belts p{margin:0}
+@media(max-width:700px){.kp .belts li{grid-template-columns:minmax(0,1fr);margin-inline:-20px;padding-inline:20px}}
+.kp .kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,4vw,48px) 28px}
+.kp .kind{border-top:2px solid var(--ink);padding-top:14px}
+.kp .kind figure{margin:0 0 16px}.kp .kind img{aspect-ratio:3/2;object-fit:cover;border-radius:6px}.kp .kind figcaption{font-size:13px;color:var(--mute);margin-top:6px}.kp .kind figcaption a{color:inherit}
+.kp .kind h3{font-size:clamp(34px,3.6vw,44px)}.kp .kind small{display:block;font-size:16px;color:var(--mute);margin-top:4px}.kp .kind p{margin:10px 0 0;font-size:16px;line-height:1.55}
+.kp .riddles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.kp .riddles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.kp .riddles details{background:var(--soft);border-radius:6px}.kp .riddles summary{padding:16px;min-height:132px;display:flex;flex-direction:column;gap:8px}
+.kp .riddles b{font:800 clamp(24px,2.8vw,34px)/1 var(--display)}@media(max-width:400px){.kp .riddles summary{padding:14px 12px}}.kp .riddles span{font-size:16px}.kp .riddles p{margin:0;padding:0 16px 16px;font-weight:600;color:var(--link)}
+.kp .riddles summary::after{content:"Показать ответ";margin-top:auto;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em}.kp .riddles [open]>summary::after{content:none}.kp .riddles [open]>summary{min-height:0}
