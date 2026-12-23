@@ -1517,7 +1517,7 @@ const order=[['home','Главная'],['guides','Путеводители'],['c
 const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn'),pager=document.getElementById('pager');
 mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
 const route=()=>{
-  let v=decodeURIComponent(location.hash.slice(1)),to=null; if(!order.some(o=>o[0]===v)){to=v&&document.getElementById(v);v=to?.closest('.view')?.dataset.v||'home'}
+  let v=location.hash.slice(1),to=null; if(!order.some(o=>o[0]===v)){to=v?document.getElementById(v):null;v=to?.closest('.view')?.dataset.v||'home'}
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
   loadPhotos();
   menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
