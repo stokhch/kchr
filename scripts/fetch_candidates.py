@@ -32,6 +32,16 @@ QUERIES = {
         "Ust-Dzheguta", "Усть-Джегута", "Kuban river Ust-Dzheguta",
         'incategory:"Ust-Dzhegutinsky_District"',
     ],
+    # Башня у Кызыл-Калы: под разными названиями и по номеру памятника.
+    "goshayakh": [
+        ("geo", "43.8945|42.024"), ("geo", "43.9707|42.0718"),
+        "Кызыл-Калинская башня", "Кызыл-Калинское городище", "Кызыл-Калинская",
+        "Гошаях-Кала", "Гошаях-Къала", "Goshayakh", "Goshayah", "Goshajakh",
+        "091610599100005", "Джегута-Кестане",
+        "Джегута башня", "река Джегута", "Dzheguta tower",
+        'incategory:"Cultural_heritage_monuments_in_Ust-Dzhegutinsky_District"',
+        'incategory:"Towers_in_Karachay-Cherkessia"',
+    ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
         "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
@@ -41,7 +51,7 @@ QUERIES = {
         "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
     ],
 }
-LIMITS = {"kyzylkala": 10, "uchkulan": 10, "khurzuk": 10}
+LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
