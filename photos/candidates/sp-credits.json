@@ -302,5 +302,125 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fagus_orientalis_(Lviv,_St._George%27s_square)_(1).JPG",
   "description": "Fagus orientalis (Lviv, St. George's square)"
+ },
+ "sp-deer-1": {
+  "title": "File:Red deer (Cervus elaphus) hind.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_deer_(Cervus_elaphus)_hind.jpg",
+  "description": "Red deer (Cervus elaphus) hind, Glen Garry, Highland"
+ },
+ "sp-deer-2": {
+  "title": "File:Maral.JPG",
+  "author": "Mariomassone",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maral.JPG",
+  "description": "Stuffed maral (Cervus elaphus maral) in The Museum of Zoology, St. Petersburg"
+ },
+ "sp-deer-3": {
+  "title": "File:Red deer (Cervus elaphus) 51.jpg",
+  "author": "Beko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_deer_(Cervus_elaphus)_51.jpg",
+  "description": "This is a photo of a natural site in Armenia identified by the ID"
+ },
+ "sp-ular-1": {
+  "title": "File:Tetraogallus caucasicus MHNT.ZOO.2010.11.10.3.jpg",
+  "author": "Roger Culos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tetraogallus_caucasicus_MHNT.ZOO.2010.11.10.3.jpg",
+  "description": "Egg of Caucasian snowcock Collection of Jacques Perrin de Brichambaut."
+ },
+ "sp-ular-2": {
+  "title": "File:Tetraogallus caucasicus.jpg",
+  "author": "Martinov A.N.",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Tetraogallus_caucasicus.jpg",
+  "description": "Кавказский улар, Мензбир М.А. Охотничьи и промысловыя птицы Европейской России и Кавказа. 2 тома и атлас. М., типо-литография Т-ва И. Н. Кушнерев и Ко., 1900-1902."
+ },
+ "sp-ular-3": {
+  "title": "File:Caucasian Snowcock Tetraogallus caucasicus in Mtskheta-Mtianeti, Georgia.jpg",
+  "author": "Friedemann Arndt",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Caucasian_Snowcock_Tetraogallus_caucasicus_in_Mtskheta-Mtianeti,_Georgia.jpg",
+  "description": "Caucasian Snowcock Tetraogallus caucasicus in Mtskheta-Mtianeti, Georgia"
+ },
+ "sp-bearded-1": {
+  "title": "File:010e Wild Bearded Vulture in flight at Pfyn-Finges (Switzerland) Photo by Giles Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:010e_Wild_Bearded_Vulture_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+  "description": "Wild bearded vulture (Gypaetus barbatus) in flight searching for food and finding a piece of carcass. Completely eradicated from the Alps at the beginning of the 20th century, this large predator has gradually been reintroduced in Europe. The bearded vulture feeds on the bones of dead animals, helpi"
+ },
+ "sp-bearded-2": {
+  "title": "File:010d Wild Bearded Vulture in flight at Pfyn-Finges (Switzerland) Photo by Giles Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:010d_Wild_Bearded_Vulture_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+  "description": "Wild bearded vulture (Gypaetus barbatus) in flight searching for food and finding a piece of carcass. Completely eradicated from the Alps at the beginning of the 20th century, this large predator has gradually been reintroduced in Europe. The bearded vulture feeds on the bones of dead animals, helpi"
+ },
+ "sp-bearded-3": {
+  "title": "File:Lammergeier (Gypaetus barbatus) (38450063712).jpg",
+  "author": "Imran Shah from Islamabad, Pakistan",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lammergeier_(Gypaetus_barbatus)_(38450063712).jpg",
+  "description": "Lammergeier (Gypaetus barbatus) captured at Khunjarab, Gojal, Gilgit-Baltistan, Pakistan with Canon EOS 7D Mark II"
+ },
+ "sp-trout-1": {
+  "title": "File:Salmo trutta fario.jpg",
+  "author": "Robermix",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Salmo_trutta_fario.jpg",
+  "description": "Foto tomada en León (España)"
+ },
+ "sp-trout-2": {
+  "title": "File:Albertacce Truite macrostigma du ruisseau de Sambuchellu.jpg",
+  "author": "Pierre Bona",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Albertacce_Truite_macrostigma_du_ruisseau_de_Sambuchellu.jpg",
+  "description": "Salmo cettii or Salmo trutta macrostigma. The taxonomy of genus Salmo is not exactly clear, Kottelat and Freyhof[1] treat them as conspecific, fishbase recognizes both (sub)species[2]. Both Salmo cettii and Salmo trutta macrostigma are not identical to Salmo macrostigma, a species endemic to Algeria"
+ },
+ "sp-trout-3": {
+  "title": "File:Salmo trutta fario - Truite fario - Brown trout.jpg",
+  "author": "Gilles San Martin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salmo_trutta_fario_-_Truite_fario_-_Brown_trout.jpg",
+  "description": "Salmo trutta fario - Truite fario - Brown trout"
+ },
+ "sp-fir-1": {
+  "title": "File:Abies nordmanniana apical buds.jpg",
+  "author": "Юлия Захаренко",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abies_nordmanniana_apical_buds.jpg",
+  "description": "Caucasian fir (Abies nordmanniana) in Russia, Caucasus, Adygea, Maykopskiy"
+ },
+ "sp-fir-2": {
+  "title": "File:Abies nordmanniana female cone (Karachay-Cherkessia, Russia) 2.jpg",
+  "author": "Anastasiia Merkulova",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abies_nordmanniana_female_cone_(Karachay-Cherkessia,_Russia)_2.jpg",
+  "description": "Caucasian fir (Abies nordmanniana) in Russia, Caucasus, Karachay-Cherkessia, Zelenchukskiy"
+ },
+ "sp-fir-3": {
+  "title": "File:Abies nordmanniana female cone (Karachay-Cherkessia, Russia) 1.jpg",
+  "author": "Anastasiia Merkulova",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abies_nordmanniana_female_cone_(Karachay-Cherkessia,_Russia)_1.jpg",
+  "description": "Caucasian fir (Abies nordmanniana) in Russia, Caucasus, Karachay-Cherkessia, Zelenchukskiy"
  }
 }
