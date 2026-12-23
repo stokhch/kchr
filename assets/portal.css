@@ -223,3 +223,12 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .found{padding:26px 0 60px}.kp .found ol{list-style:none;margin:0;padding:0}.kp .found li{border-top:2px solid var(--ink);padding:16px 0}.kp .found li small{display:block;font-size:15px;color:var(--mute)}.kp .found li a{font:800 29px/1.05 var(--display)}.kp .found li p{margin:6px 0 0;font-size:16px}
 .kp mark{background:var(--sun);color:#1f1512}
 @media(max-width:360px){.kp .keys{gap:18px 12px}.kp .keys>*{min-width:0}.kp .keys b{font-size:34px}.kp .cover h1{font-size:54px}}
+/* отрывки из книг: оригинал, перевод, издание */
+.kp .poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(30px,4vw,52px) clamp(24px,4vw,60px)}
+.kp .poem{border-top:2px solid var(--ink);padding-top:14px}.kp .poem small{font-size:15px;color:var(--mute)}
+.kp .poem blockquote{margin:16px 0 12px;font-size:clamp(28px,3vw,38px);line-height:1.06}
+.kp .poem .tr{font-size:18px;line-height:1.5;margin:0}.kp .poem .from{font-size:15px;color:var(--mute);margin:6px 0 14px}.kp .poem p:last-child{margin:0}
+.kp .latin{font-size:20px}.kp .cover>aside blockquote{margin:0;color:inherit}
+@media(min-width:1000px){.kp .poems:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.kp .poems:has(>:nth-child(3):last-child) blockquote{font-size:clamp(23px,2.2vw,30px)}}
+/* в шрифте заголовков для неизвестного языка включаются болгарские начертания д, т, и; нужны обычные */
+.kp [lang=krc]{-webkit-locale:"ru";font-language-override:"RUS"}
