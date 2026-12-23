@@ -48,10 +48,7 @@ QUERIES = {
         "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
     ],
 }
-QUERIES["artists"] = ["Dima Bilan concert", "Dima Bilan Eurovision 2008", 'incategory:"Dima Bilan in 2008"',
-                      "Тимур Шаов", "Timur Shaov", "Карачаевский драматический театр", "Черкесск театр",
-                      "Arslanbek Sultanbekov", "Арсланбек Султанбеков", "Султан Лагучев", "Карачаево-Черкесия концерт"]
-LIMITS = {"artists": 30, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
