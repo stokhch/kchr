@@ -60,18 +60,27 @@ LIMIT = 8
 OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 
 
-def search(query):
+def search(query, limit=50):
     base = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
-    if isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
+    if isinstance(query, tuple) and query[0] == "cat":  # ("cat", "имя"): файлы категории, без поиска
+        base.update({"generator": "categorymembers", "gcmtitle": f"Category:{query[1]}",
+                     "gcmtype": "file", "gcmlimit": limit})
+    elif isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
         base.update({"generator": "geosearch", "ggscoord": query[1],
                      "ggsradius": 10000, "ggsnamespace": 6, "ggslimit": 100,
                      "ggsprimary": "all"})
     else:
         base.update({"generator": "search", "gsrsearch": f"filetype:bitmap {query}",
-                     "gsrnamespace": 6, "gsrlimit": 50})
+                     "gsrnamespace": 6, "gsrlimit": limit})
     q = urllib.parse.urlencode(base)
-    pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
+    for wait in (5, 15, 30, 0):  # перегруженный поиск отвечает кодом 200 с полем error
+        d = json.loads(get(f"{API}?{q}"))
+        if "error" not in d or not wait:
+            break
+        print("  API:", d["error"].get("code"), f"повтор через {wait} с")
+        time.sleep(wait)
+    pages = d.get("query", {}).get("pages", {})
     return sorted(pages.values(), key=lambda p: p.get("index", 999))
 
 
@@ -133,6 +142,87 @@ def main(place):
         json.dump(credits, f, ensure_ascii=False, indent=1)
     if not credits:
         sys.exit("Кандидатов не найдено")
+
+
+# Животные и растения: для каждого вида до трёх кандидатов. Латинские названия дают самый точный поиск.
+SPECIES = {
+    "tur": ["Capra caucasica", "West Caucasian tur"],
+    "zubr": [("cat", "Bison bonasus"), "Bison bonasus"],
+    "serna": ["Rupicapra rupicapra caucasica", "Серна Домбай", "Rupicapra rupicapra"],
+    "bear": ["Ursus arctos meridionalis", "Ursus arctos Caucasus", "Ursus arctos"],
+    "deer": ["Cervus elaphus maral", "Cervus elaphus Caucasus"],
+    "wolf": ["Canis lupus lupus", "Eurasian wolf"],
+    "ular": ["Tetraogallus caucasicus", "Caucasian snowcock"],
+    "grouse": ["Lyrurus mlokosiewiczi", "Tetrao mlokosiewiczi"],
+    "eagle": ["Aquila chrysaetos flight", "Aquila chrysaetos"],
+    "bearded": ["Gypaetus barbatus flight", "Gypaetus barbatus"],
+    "trout": ["Salmo trutta fario", "Bachforelle", "brown trout river"],
+    "viper": ["Vipera dinniki", "Vipera kaznakovi"],
+    "rhodo": ["Rhododendron caucasicum", "Рододендрон кавказский"],
+    "azalea": ["Rhododendron luteum Caucasus", "Rhododendron luteum"],
+    "fir": ["Abies nordmanniana Caucasus", "Abies nordmanniana Dombay", "Abies nordmanniana"],
+    "pine": ["Сосна Теберда", "Pinus sylvestris hamata", "Teberda pine forest"],
+    "birch": ["Betula litwinowii", "Береза Домбай", "Березы Теберда"],
+    "beech": ["Fagus orientalis"],
+    "seabuck": ["Hippophae rhamnoides Caucasus", "Hippophae rhamnoides"],
+    "garlic": ["Allium victorialis", "Allium ursinum"],
+    "meadow": ["Teberda reserve flowers", "Архыз цветы", "Dombay alpine meadow"],
+}
+
+
+def species():
+    """Кандидаты фото животных и растений: photos/candidates/sp-<вид>-N.jpg."""
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "sp-credits.json")
+    credits = {}
+    if os.path.exists(path):  # уже найденные виды не скачиваются заново
+        with open(path, encoding="utf-8") as f:
+            credits = json.load(f)
+    for sp, queries in SPECIES.items():
+        if f"sp-{sp}-1" in credits:
+            continue
+        n = 0
+        seen = set()
+        for query in queries:
+            try:
+                # Короткая выдача: на длинную API отдаёт сведения не о всех файлах.
+                pages = search(query, 15)
+            except Exception as e:
+                print(query, "ошибка:", e)
+                continue
+            print(query, "→", len(pages), "файлов")
+            for p in pages:
+                ii = (p.get("imageinfo") or [{}])[0]
+                md = ii.get("extmetadata", {})
+                lic = plain(md.get("LicenseShortName", {}).get("value"))
+                if n >= (8 if isinstance(query, tuple) else 3) or p["title"] in seen or ii.get("mime") != "image/jpeg" \
+                        or not OK.match(lic) or ii.get("width", 0) < 1000:
+                    continue
+                seen.add(p["title"])
+                time.sleep(1.5)
+                try:
+                    data = get(ii.get("thumburl") or ii["url"])
+                except Exception as e:
+                    print(sp, "ошибка загрузки:", e)
+                    continue
+                n += 1
+                name = f"sp-{sp}-{n}"
+                with open(os.path.join(OUT, name + ".jpg"), "wb") as f:
+                    f.write(data)
+                credits[name] = {
+                    "title": p["title"],
+                    "author": plain(md.get("Artist", {}).get("value")) or "автор не указан",
+                    "license": lic,
+                    "licenseUrl": md.get("LicenseUrl", {}).get("value", ""),
+                    "page": ii.get("descriptionurl", ""),
+                    "description": plain(md.get("ImageDescription", {}).get("value"))[:300],
+                }
+                print(name, p["title"], lic)
+            if n >= 3:
+                break
+            time.sleep(1)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(credits, f, ensure_ascii=False, indent=1)
 
 
 GEOCODE = ["Кумыш, Карачаево-Черкесия", "Кумыш"]
@@ -197,4 +287,4 @@ def route():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
-    geocode() if arg == "coords" else route() if arg == "route" else main(arg)
+    species() if arg == "species" else geocode() if arg == "coords" else route() if arg == "route" else main(arg)
