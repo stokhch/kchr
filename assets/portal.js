@@ -2,11 +2,11 @@
 // Без скрипта страница остаётся рабочей: главы открываются нажатием, сноски ведут к списку источников.
 {
 const all=[...document.querySelectorAll('.ch details,.refs')],toggle=document.querySelector('#openall'),toc=document.querySelector('.toc');
-const reveal=hash=>{
+const reveal=(hash,behavior)=>{
  let el;try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){}
  if(!el)return;
  for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
- requestAnimationFrame(()=>el.scrollIntoView());
+ requestAnimationFrame(()=>el.scrollIntoView({behavior}));
 };
 const label=()=>{if(toggle)toggle.textContent=all.every(d=>d.open)?'Свернуть всё':'Открыть всё'};
 toggle?.addEventListener('click',()=>{
@@ -29,7 +29,13 @@ const box=document.createElement('dialog');box.className='note-box';box.setAttri
 box.innerHTML='<p></p><div><a class="all" href="#sources">Все источники</a><button>Закрыть</button></div>';
 document.body.append(box);
 box.addEventListener('click',e=>{if(e.target===box||e.target.closest('button,a.all'))box.close()});
-addEventListener('hashchange',()=>reveal(location.hash));if(location.hash)reveal(location.hash);
+addEventListener('hashchange',()=>reveal(location.hash));
+if(location.hash){
+ // Шрифты и стили меняют высоту страницы, поэтому после загрузки место уточняется, если читатель ещё не листал сам.
+ let moved=false;for(const t of['wheel','touchmove','keydown'])addEventListener(t,()=>moved=true,{once:true,passive:true});
+ const go=()=>moved||reveal(location.hash,'instant');
+ go();addEventListener('load',()=>{go();document.fonts?.ready.then(go)});
+}
 let was;addEventListener('beforeprint',()=>{was=all.map(d=>d.open);all.forEach(d=>d.open=true)});
 addEventListener('afterprint',()=>all.forEach((d,i)=>d.open=was[i]));
 const bar=document.querySelector('.ctl i');

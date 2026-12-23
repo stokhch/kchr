@@ -9,7 +9,8 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEp0lEQVR42u3dTU5TYRSH8XvfsA9GLkDZACOmaGLYBjswxB24DWOiThmxAXQBjtiHCY6aGLDSj/txznl/z5BgW26fPvxvaes4BOD07OJxQHoe7m/HtW/DSGBUEnwkMSrJPZIYleQeiYxKYjcyo9KTASORUanWjcyoVOuRyKhU60ZmVKp1IzMqSd3IjEpSNzKjktSNzKgkdSMzKkndyIxKUjeHCZVo6oxKlW5kRiWpTQ7UnxzqjKyVbmRGJalNDtSdHOqM7JVWaNQ/KQTSC21uoMLsUGiYHEBooc0NVJkdCg2TAyA0sACj/QyFBggNzM+JQ4DP19s1uPr024ZGbokzy21ykHn2f6fQCCVyplorNJlL1ZrQZC4lNaFRCkKrc6lKE5rMpaQmNEwOgNAoOTeizQ5CQ6EBQgOEBggNQgOERmCWfnlnlJeTEhoKjXm5ufngIBC6lsxTSL3UDIj07hVCFy/13LJFeysWoYMLbH4QulyNj5V6ropGfKMsoTthV/levfuSVuZh8DEGqbbyzc3HSa5v20s9NzL/+vo+ncgK3elJ4jYp/y7ztkpn+OQkhU4o6VSl3vDz7tuzr20q7bPtsEhxp5L6XzJveH3+Nt0xNTk6nh//kzkrhE4s5DGXsYvMGYUndOKTu0Mvq2KZCd3pA6SyzIROXud9L/cQmbM9AAhdQGZlJnRXD5hjZc70YCB0sTo/vZ5eyrzBH1YSCn15/ubZ177f/XhyfR8nlznDH1r8t25F6vxM8k5fR03oFWT+W76nZT2kzsd8n5NCHFXRY0RbW9IMe1yhZ67zSxJenr/ZqdK9FlehgxW52jyIXmlCJ7jj1ZnQ6WTeJi2ZCV1mokSVOfLsIHSHzwQoNMEWr3T0qRH1uLYeZF7q4E91PXYzoVcvSo9TI+LP3Ho62PatQpcrxxxSe6AQetVfg1MK2LvM0X7+5o6AQheRtKe3JvUSh9b7QSWlQpcrRA9v7++l0v70fcAdQmaFTlEGohK63K+5ly6T9LGPjcmxxx1DZoVOWwPy5jxuzUHb7XoIrtAlCkDkXMfMhia1QhMLhCaz32qEJjNsaHQcouagQKHJDELD7OhYaHVGGaHJrNJlhCYzbGiodESh1RllhCYzTA6YHRGFVmeUEZrMKl1GaDLDhoZKRxRanVFGaDKjjNBkxpwe2NBQaHVGVB8amaHQQNDQtYw3GlhNaDKjjNBkxtKe2NBQaHVGVF8amaHQZEaPJ4XA0jFs0W4QEEJoMiOCRyYHFFqdEbXSjcxQaDKj+kkhEGF2tKWvEJiT8fTs4nHXb/58feKIYXGuPv02OWBDA4QGQgn9cH87OgyowMP97ajQMDmAqOz1PNw+T58AqxXajkaF/WxywIYGUghtdiD73FBomBxAGqHNDmSeGwqN+pNDpZG1zlsLTWpklNnkQP3JodLIWucXC01qZJLZ5EA/k0Olka3OOxea1Mgg816Tg9SILvPeG5rUiCzzQSeFpEZUmQ8SmtSIKvPBQpMaEWUehmGYRMp9PvARmDOSLcoNAZmnuJzJRVRrrBnDFv0GgsyrFlqtsWb0FqspuUm8xPWsMg/ITeJSQhOcwHPxByqFUT+lAjjrAAAAAElFTkSuQmCC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portal.css">
 <style>
 /* VOICE: ясный путеводитель, тёплый к людям и точный в фактах
    IDEA: развёрнутая туристская карта-буклет горной республики
@@ -322,6 +323,18 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
 .kar-history h3{margin:1.6em 0 .6em}
 .kar-history p,.kar-history li{line-height:1.7;margin-bottom:1em}
 .kar-history a{text-decoration:underline;text-underline-offset:.18em}
+/* новый вид главной: шапка светлая, пока открыта только она */
+body:has(.view.kp.on){--deep:light-dark(#fff,#17110f)}
+body:has(.view.kp.on) .top{padding-inline:max(20px,calc((100vw - 1240px)/2));color:light-dark(#1f1512,#f6efec);box-shadow:none}
+body:has(.view.kp.on){background:light-dark(#fff,#17110f)}
+body:has(.view.kp.on) .top :is(a,button){color:inherit}
+body:has(.view.kp.on) :is(.menubtn,.topsearch){border-color:currentColor}
+body:has(.view.kp.on) main~.orn,body:has(.view.kp.on) #pager{display:none}
+body:has(.view.kp.on) .brand{font:800 25px/1 "Sofia Sans Extra Condensed",sans-serif!important}
+body:has(.view.kp.on) .brand::before,body:has(.view.kp.on) .zig{display:none}
+body:has(.view.kp.on) .menubtn,body:has(.view.kp.on) .topsearch{border-width:2px;border-radius:4px}
+body:has(.view.kp.on) .mg span{color:light-dark(#a3201a,#ff9d8f)}
+body:has(.view.kp.on) footer{background:#241a17;box-shadow:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <!-- site-meta -->
@@ -352,81 +365,51 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
 </header>
 <div class="zig" aria-hidden="true" style="background-color:var(--deep)"></div>
 <main>
-<div class="view" data-v="home">
-<section class="hero">
-  <div class="wrap">
-    <div class="kicker">Независимый информационный путеводитель</div>
-    <h1>Карачаево-Черкесия: горы, народы и дороги к ним</h1>
-    <div class="quick" aria-label="Путеводители по городам и курортам"><span>Путеводители:</span><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a></div>
-    <form class="herosearch" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form>
-    <p>Республика на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса. Здесь рядом живут карачаевцы, русские, черкесы, абазины и ногайцы, стоят храмы аланской эпохи и работает крупнейший телескоп России.</p>
-  </div>
-  <figure class="herophoto" id="heroPh"></figure>
-  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Горный пейзаж: двуглавый Эльбрус, пики Домбая и долина Кубани">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a5c"/><stop offset="1" stop-color="#3f8fc9"/></linearGradient>
-      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4fb"/><stop offset=".45" stop-color="#a9cbe3"/><stop offset="1" stop-color="#5d8fb3"/></linearGradient>
-      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c9dcea"/><stop offset=".55" stop-color="#4f7a96"/><stop offset="1" stop-color="#2a5470"/></linearGradient>
-      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a63"/><stop offset="1" stop-color="#1f5e3a"/></linearGradient>
-      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d4f"/><stop offset="1" stop-color="#174a2e"/></linearGradient>
-      <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc3ee"/><stop offset="1" stop-color="#bfe3f8"/></linearGradient>
-      <path id="fir" d="M0 0 L-9 22 L-4 22 L-12 40 L12 40 L4 22 L9 22 Z"/>
-    </defs>
-    <rect width="1200" height="440" fill="url(#sky)"/>
-    <g class="sun"><circle cx="905" cy="120" r="54" fill="#ffffff" opacity=".95"/><circle cx="905" cy="120" r="78" fill="#ffffff" opacity=".12"/></g>
-    <!-- Elbrus, two summits, far plane -->
-    <path d="M560 300 L700 175 Q735 140 760 128 Q778 120 792 132 L810 150 Q830 132 850 138 Q868 142 885 165 L1010 300 Z" fill="url(#far)"/>
-    <path d="M760 128 Q778 120 792 132 L810 150 Q830 132 850 138 Q868 142 885 165 L860 175 L840 158 L820 172 L800 152 L780 168 L760 150 L735 160 Z" fill="#fff"/>
-    <!-- Dombay peaks, middle plane -->
-    <path d="M-20 330 L120 210 L170 240 L250 120 L285 150 L315 95 L360 170 L420 140 L520 250 L600 215 L720 330 Z" fill="url(#mid)"/>
-    <path d="M250 120 L285 150 L315 95 L345 145 L320 160 L300 140 L280 168 L262 150 L232 160 Z" fill="#fff"/>
-    <path d="M315 95 L360 170 L340 175 Z" fill="#0f3a5c" opacity=".25"/>
-    <path d="M700 340 L880 230 L960 270 L1040 210 L1220 330 Z" fill="#3c6b8a"/>
-    <!-- foothills -->
-    <path d="M-20 360 Q150 280 320 330 T640 320 T980 300 T1220 320 L1220 440 L-20 440 Z" fill="url(#hill)"/>
-    <path d="M-20 400 Q220 340 460 380 T900 370 T1220 380 L1220 440 L-20 440 Z" fill="url(#hill2)"/>
-    <!-- Kuban river -->
-    <path d="M620 330 Q560 360 600 385 T540 440 L600 440 Q640 400 655 380 T660 330 Z" fill="url(#river)" opacity=".9"/>
-    <g fill="#123d26">
-      <use href="#fir" x="120" y="345"/><use href="#fir" x="150" y="352" transform="scale(1)"/><use href="#fir" x="185" y="344"/>
-      <use href="#fir" x="760" y="338"/><use href="#fir" x="795" y="346"/><use href="#fir" x="830" y="340"/><use href="#fir" x="1080" y="335"/><use href="#fir" x="1110" y="342"/>
-      <use href="#fir" x="420" y="368"/><use href="#fir" x="455" y="372"/>
-    </g>
-    <text x="772" y="110" fill="#ffffff" font-family="Golos Text,sans-serif" font-size="17" font-weight="600" text-anchor="middle">Эльбрус</text>
-    <text x="315" y="80" fill="#ffffff" font-family="Golos Text,sans-serif" font-size="17" font-weight="600" text-anchor="middle">Домбай-Ульген</text>
-  </svg>
-  <div class="facts">
-    <div><b>14 277 км²</b><span>площадь</span></div>
-    <div><b>469 865</b><span>жителей, перепись 2021</span></div>
-    <div><b>5642 м</b><span>Эльбрус, высшая точка</span></div>
-    <div><b>Черкесск</b><span>столица на Кубани</span></div>
-    <div><b>5 языков</b><span>государственных: абазинский, карачаевский, ногайский, русский, черкесский</span></div>
-  </div>
+<div class="view kp" data-v="home">
+<section class="poster">
+  <div class="in"><h1>Карачаево-<br>Черкесия</h1>
+  <div class="row"><p>Горы, народы и дороги к ним. Независимый путеводитель по республике на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса.</p>
+  <form class="ask" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form></div></div>
+  <figure id="heroPh"></figure>
 </section>
-<section class="band"><div class="wrap"><h2>Республика в фотографиях</h2><p class="meta">Свободные фото с Wikimedia Commons; автор и лицензия под каждым снимком. Листайте вбок.</p>
-<div class="gal" id="homeGal" tabindex="0" aria-label="Фотолента"></div><div class="galnav"><button type="button" data-d="-1" aria-label="Назад">←</button><button type="button" data-d="1" aria-label="Вперёд">→</button></div></div></section>
-<div class="orn" aria-hidden="true"></div>
-<section class="band"><div class="wrap">
-  <h2>Путеводители</h2>
-  <p>Подробно о четырёх главных точках республики: история, достопримечательности, маршруты, план по дням, транспорт, жильё, еда и сезоны.</p>
-  <div class="gcards" id="guideCardsHome"></div>
-  <h2 style="margin-top:40px">Разделы портала</h2>
-  <div class="tiles">
-    <a href="#nature"><b>Природа</b><span>Горы, реки, климат, нацпарк</span></a>
-    <a href="#history"><b>История</b><span>От Алании до республики</span></a>
-    <a href="karachays.html"><b>Карачаевцы</b><span>История, культура и исследователи</span></a>
-    <a href="#peoples"><b>Народы и культура</b><span>Пять народов и их языки</span></a>
-    <a href="#people"><b>Известные люди</b><span>Уроженцы республики</span></a>
-    <a href="#cities"><b>Города</b><span>Черкесск, Карачаевск и другие</span></a>
-    <a href="#places"><b>Что посмотреть</b><span>14 мест с фильтром и поиском</span></a>
-    <a href="#food"><b>Кухня</b><span>Хычины, айран, сыр</span></a>
-    <a href="#map"><b>Карта</b><span>Схема республики с точками</span></a>
-    <a href="#transport"><b>Транспорт</b><span>Автобусы, поезда, схема</span></a>
-    <a href="#gov"><b>Учреждения</b><span>Адреса и телефоны ведомств</span></a>
-    <a href="#info"><b>Практическая информация</b><span>Дорога, сезоны, безопасность</span></a>
-    <a href="#links"><b>Ресурсы</b><span>Каталог проверенных сайтов</span></a>
-  </div>
+<section class="block"><div class="in"><h2>Куда поехать</h2>
+  <div class="mosaic">
+    <a class="tile pic w8 tall" href="#dombay"><img src="assets/images/p800.webp" alt="" loading="lazy"><b>Домбай</b><span>Легенда советского альпинизма и горных лыж</span></a>
+    <a class="tile pic tall full" href="#arkhyz"><img src="assets/images/u_temple.webp" alt="" loading="lazy"><b>Архыз</b><span>Курорт, аланская древность и звёзды</span></a>
+    <a class="tile pic w6" href="#teberda"><img src="assets/images/c_teberda.webp" alt="" loading="lazy"><b>Теберда</b><span>Нацпарк, озёра и нарзаны</span></a>
+    <a class="tile pic w6" href="#cherkessk"><img src="assets/images/u_air.webp" alt="" loading="lazy"><b>Черкесск</b><span>Столица на Кубани</span></a>
+    <a class="tile c-pasture felt w6" href="#uchkulan"><b>Учкулан и Хурзук</b><span>Старые аулы Большого Карачая</span></a>
+    <a class="tile c-clay felt w6" href="#kyzylkala"><b>Кызыл-Кала</b><span>Аул в долине Кубани</span></a>
+  </div><p class="cred" id="guideCred"></p>
 </div></section>
+<section class="cover field c-madder felt"><div><h2>Карачаевцы</h2><p>Аулы Большого Карачая, родовые кварталы, нартские сказания, изгнание и возвращение. История народа в коротких главах, с источниками.</p>
+  <div class="btns"><a class="btn" href="karachays.html">Открыть раздел</a><a class="btn line" href="karachay-history.html">История Карачая</a><a class="btn line" href="finds.html">Новые находки</a></div></div>
+  <figure><img src="assets/images/c_mamiya2.webp" alt="Башня Мамия-Кала над ущельем в верховьях Кубани" loading="lazy"><figcaption id="towerCred"></figcaption></figure></section>
+<section class="block"><div class="in">
+  <div class="keys"><div><b>5642 м</b>Эльбрус, высшая точка</div><div><b>14 277</b>км², площадь</div><div><b>469 865</b>жителей, перепись 2021</div><div><b>5 языков</b>государственных: абазинский, карачаевский, ногайский, русский, черкесский</div></div>
+  <h2>Кто здесь живёт</h2>
+  <div class="share" id="share" aria-hidden="true"></div><ul class="names" id="shareNames"></ul>
+  <p style="margin-top:22px"><a href="#peoples">Народы, языки и культура республики</a></p>
+</div></section>
+<section class="block" style="padding-top:0"><div class="in"><h2>О республике</h2>
+  <div class="mosaic">
+    <a class="tile pic w6 tall" href="#nature"><img src="assets/images/c_arkhyz.webp" alt="" loading="lazy"><b>Природа</b><span>Горы, реки, климат, нацпарк</span></a>
+    <a class="tile c-night felt w6 tall" href="#history"><b>История</b><span>От Алании до республики</span></a>
+    <a class="tile c-sun" href="#food"><b>Кухня</b><span>Хычины, айран, сыр</span></a>
+    <a class="tile c-wool" href="#people"><b>Известные люди</b><span>Уроженцы республики</span></a>
+    <a class="tile c-sky full" href="#cities"><b>Города</b><span>Черкесск, Карачаевск и другие</span></a>
+  </div>
+  <h2 class="next">В дорогу</h2>
+  <div class="mosaic">
+    <a class="tile pic w8" href="#places"><img src="assets/images/c_falls.webp" alt="" loading="lazy"><b>Что посмотреть</b><span>14 мест с фильтром и поиском</span></a>
+    <a class="tile c-pasture full" href="#map"><b>Карта</b><span>Схема республики с точками</span></a>
+    <a class="tile c-madder w6" href="#transport"><b>Транспорт</b><span>Автобусы, поезда, схема</span></a>
+    <a class="tile c-clay w6" href="#info"><b>Практическая информация</b><span>Дорога, сезоны, безопасность</span></a>
+    <a class="tile c-sky w6" href="#gov"><b>Учреждения</b><span>Адреса и телефоны ведомств</span></a>
+    <a class="tile c-wool w6" href="#links"><b>Ресурсы</b><span>Каталог проверенных сайтов</span></a>
+  </div></div></section>
+<section class="block field c-sky"><div class="in"><h2>Республика в фотографиях</h2>
+<div class="gal" id="homeGal" tabindex="0" aria-label="Фотолента"></div><div class="galnav"><button type="button" data-d="-1" aria-label="Назад">←</button><button type="button" data-d="1" aria-label="Вперёд">→</button></div><p class="cred">Свободные фото с Wikimedia Commons, автор и лицензия под каждым снимком.</p></div></section>
 </div>
 <section class="view band" data-v="nature"><figure class="gphoto" data-ph="c_nature" data-slot="nature"></figure><div class="phrow"><figure data-ph="p801"></figure><figure data-ph="p800"></figure><figure data-ph="p803"></figure></div><div class="wrap two">
   <div>
@@ -1494,12 +1477,16 @@ Object.keys(guides).forEach(id=>{
 
 
 /* ---------- главная: настоящие фото ---------- */
-{const hp=document.getElementById('heroPh');if(hp&&photos.c_nature){hp.innerHTML=`<img src="${photos.c_nature}" alt="${esc(photoAlt.c_nature)}"><figcaption>${credHtml('c_nature')}</figcaption>`;document.querySelector('.hero .scene')?.remove()}
+{const hp=document.getElementById('heroPh');if(hp&&photos.c_nature){hp.innerHTML=`<img src="${photos.c_nature}" alt="${esc(photoAlt.c_nature)}"><figcaption>${credHtml('c_nature')}</figcaption>`}
 const gal=[['c_dombay','Домбай','#dombay'],['u_ck','Цветочные часы, Черкесск','#cherkessk'],['u_air','Черкесск с высоты','#cherkessk'],['u_park','Осенний парк, Черкесск','#cherkessk'],['u_mosque','Мечеть, Черкесск','#cherkessk'],['c_cherkessk','Аллея Славы, Черкесск','#cherkessk'],['c_falls','Софийские водопады','#arkhyz'],['c_teberda','Долина Теберды','#teberda'],['c_lakes','Бадукские озёра','#teberda'],['c_arkhyz','Горы над Архызом','#arkhyz'],['u_temple','Северный Зеленчукский храм','#arkhyz'],['c_observatory','Телескоп БТА','#arkhyz'],['c_ratan','РАТАН-600','#places'],['c_history','Сентинский храм','#history']].filter(g=>photos[g[0]]);
 const hg=document.getElementById('homeGal');if(hg){hg.innerHTML=gal.map(([k,n,h])=>`<figure><a href="${h}"><img src="${photos[k]}" alt="${esc(photoAlt[k])}" loading="lazy"></a><figcaption><b>${esc(n)}</b><br><small>${credHtml(k)}</small></figcaption></figure>`).join('');
   document.querySelectorAll('.galnav button').forEach(b=>b.addEventListener('click',()=>hg.scrollBy({left:+b.dataset.d*hg.clientWidth*.8,behavior:'smooth'})));
   hg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hg.scrollBy({left:(e.key==='ArrowRight'?1:-1)*hg.clientWidth*.8,behavior:'smooth'})}})}}
-document.getElementById('guideCardsHome').innerHTML=document.getElementById('guideCards').innerHTML;
+document.getElementById('guideCred').innerHTML=[['p800','Домбай'],['u_temple','Архыз'],['c_teberda','Теберда'],['u_air','Черкесск']].filter(([k])=>photoCred[k]).map(([k,n])=>n+'. '+credHtml(k)).join(' · ');
+document.getElementById('towerCred').innerHTML=credHtml('c_mamiya2');
+{const f=['madder','night','pasture','sun','clay','wool'];
+document.getElementById('share').innerHTML=peoples.map(([,v],i)=>`<i class="c-${f[i]}" style="--v:${v}"></i>`).join('');
+document.getElementById('shareNames').innerHTML=peoples.map(([n,v],i)=>`<li class="c-${f[i]}"><b>${String(v).replace('.',',')} %</b>${esc(n)}</li>`).join('')}
 const order=[['home','Главная'],['guides','Путеводители'],['cherkessk','Черкесск'],['arkhyz','Архыз'],['dombay','Домбай'],['teberda','Теберда'],['kyzylkala','Кызыл-Кала'],['uchkulan','Учкулан и Хурзук'],['nature','Природа'],['history','История'],['peoples','Народы и культура'],['people','Известные люди'],['cities','Города'],['places','Что посмотреть'],['food','Кухня'],['map','Карта'],['transport','Транспорт'],['airport','Аэропорт «Архыз»'],['gov','Учреждения'],['info','Практическая информация'],['links','Ресурсы']];
 const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn'),pager=document.getElementById('pager');
 mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});

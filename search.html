@@ -60,7 +60,7 @@ const stem=w=>w.length<5?w:w.replace(/(иями|ями|ами|ого|его|ом
 function textOf(nodes){
  const out=[];
  for(const node of nodes){
-  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement?.closest('script,style,sup,form,button,select,figcaption,.crumb')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement?.closest('script,style,sup,form,button,summary:not(:has(h3)),select,figcaption,.crumb')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   if(node.nodeType===3)out.push(node.data);else while(walker.nextNode())out.push(walker.currentNode.data);
   out.push(' ');
  }
