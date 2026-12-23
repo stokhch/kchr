@@ -60,7 +60,7 @@ LIMIT = 8
 OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 
 
-def search(query):
+def search(query, limit=50):
     base = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
     if isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
@@ -69,7 +69,7 @@ def search(query):
                      "ggsprimary": "all"})
     else:
         base.update({"generator": "search", "gsrsearch": f"filetype:bitmap {query}",
-                     "gsrnamespace": 6, "gsrlimit": 50})
+                     "gsrnamespace": 6, "gsrlimit": limit})
     q = urllib.parse.urlencode(base)
     pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
     return sorted(pages.values(), key=lambda p: p.get("index", 999))
@@ -138,21 +138,22 @@ def main(place):
 # Животные и растения: для каждого вида до трёх кандидатов. Латинские названия дают самый точный поиск.
 SPECIES = {
     "tur": ["Capra caucasica", "West Caucasian tur"],
-    "zubr": ["Bison bonasus Caucasus", "Зубр Архыз", "Bison bonasus"],
+    "zubr": ["Зубр Архыз", "Bison bonasus Кавказ", "Bison bonasus"],
     "serna": ["Rupicapra rupicapra caucasica", "Серна Домбай", "Rupicapra rupicapra"],
     "bear": ["Ursus arctos meridionalis", "Ursus arctos Caucasus", "Ursus arctos"],
     "deer": ["Cervus elaphus maral", "Cervus elaphus Caucasus"],
-    "wolf": ["Canis lupus Caucasus", "Canis lupus wild"],
-    "ular": ["Tetraogallus caucasicus"],
+    "wolf": ["Canis lupus lupus", "Eurasian wolf"],
+    "ular": ["Tetraogallus caucasicus", "Caucasian snowcock"],
     "grouse": ["Lyrurus mlokosiewiczi", "Tetrao mlokosiewiczi"],
-    "eagle": ["Aquila chrysaetos Caucasus", "Aquila chrysaetos"],
-    "trout": ["Salmo trutta fario", "Salmo trutta brook"],
+    "eagle": ["Aquila chrysaetos flight", "Aquila chrysaetos"],
+    "bearded": ["Gypaetus barbatus flight", "Gypaetus barbatus"],
+    "trout": ["Salmo trutta fario", "Bachforelle", "brown trout river"],
     "viper": ["Vipera dinniki", "Vipera kaznakovi"],
     "rhodo": ["Rhododendron caucasicum", "Рододендрон кавказский"],
     "azalea": ["Rhododendron luteum Caucasus", "Rhododendron luteum"],
     "fir": ["Abies nordmanniana Caucasus", "Abies nordmanniana Dombay", "Abies nordmanniana"],
     "pine": ["Сосна Теберда", "Pinus sylvestris hamata", "Teberda pine forest"],
-    "birch": ["Betula litwinowii", "Betula Caucasus"],
+    "birch": ["Betula litwinowii", "Береза Домбай", "Березы Теберда"],
     "beech": ["Fagus orientalis"],
     "seabuck": ["Hippophae rhamnoides Caucasus", "Hippophae rhamnoides"],
     "garlic": ["Allium victorialis", "Allium ursinum"],
@@ -163,16 +164,24 @@ SPECIES = {
 def species():
     """Кандидаты фото животных и растений: photos/candidates/sp-<вид>-N.jpg."""
     os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "sp-credits.json")
     credits = {}
+    if os.path.exists(path):  # уже найденные виды не скачиваются заново
+        with open(path, encoding="utf-8") as f:
+            credits = json.load(f)
     for sp, queries in SPECIES.items():
+        if f"sp-{sp}-1" in credits:
+            continue
         n = 0
         seen = set()
         for query in queries:
             try:
-                pages = search(query)
+                # Короткая выдача: на длинную API отдаёт сведения не о всех файлах.
+                pages = search(query, 15)
             except Exception as e:
                 print(query, "ошибка:", e)
                 continue
+            print(query, "→", len(pages), "файлов")
             for p in pages:
                 ii = (p.get("imageinfo") or [{}])[0]
                 md = ii.get("extmetadata", {})
@@ -203,7 +212,7 @@ def species():
             if n >= 3:
                 break
             time.sleep(1)
-    with open(os.path.join(OUT, "sp-credits.json"), "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(credits, f, ensure_ascii=False, indent=1)
 
 
