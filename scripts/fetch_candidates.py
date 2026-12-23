@@ -135,6 +135,78 @@ def main(place):
         sys.exit("Кандидатов не найдено")
 
 
+# Животные и растения: для каждого вида до трёх кандидатов. Латинские названия дают самый точный поиск.
+SPECIES = {
+    "tur": ["Capra caucasica", "West Caucasian tur"],
+    "zubr": ["Bison bonasus Caucasus", "Зубр Архыз", "Bison bonasus"],
+    "serna": ["Rupicapra rupicapra caucasica", "Серна Домбай", "Rupicapra rupicapra"],
+    "bear": ["Ursus arctos meridionalis", "Ursus arctos Caucasus", "Ursus arctos"],
+    "deer": ["Cervus elaphus maral", "Cervus elaphus Caucasus"],
+    "wolf": ["Canis lupus Caucasus", "Canis lupus wild"],
+    "ular": ["Tetraogallus caucasicus"],
+    "grouse": ["Lyrurus mlokosiewiczi", "Tetrao mlokosiewiczi"],
+    "eagle": ["Aquila chrysaetos Caucasus", "Aquila chrysaetos"],
+    "trout": ["Salmo trutta fario", "Salmo trutta brook"],
+    "viper": ["Vipera dinniki", "Vipera kaznakovi"],
+    "rhodo": ["Rhododendron caucasicum", "Рододендрон кавказский"],
+    "azalea": ["Rhododendron luteum Caucasus", "Rhododendron luteum"],
+    "fir": ["Abies nordmanniana Caucasus", "Abies nordmanniana Dombay", "Abies nordmanniana"],
+    "pine": ["Сосна Теберда", "Pinus sylvestris hamata", "Teberda pine forest"],
+    "birch": ["Betula litwinowii", "Betula Caucasus"],
+    "beech": ["Fagus orientalis"],
+    "seabuck": ["Hippophae rhamnoides Caucasus", "Hippophae rhamnoides"],
+    "garlic": ["Allium victorialis", "Allium ursinum"],
+    "meadow": ["Teberda reserve flowers", "Архыз цветы", "Dombay alpine meadow"],
+}
+
+
+def species():
+    """Кандидаты фото животных и растений: photos/candidates/sp-<вид>-N.jpg."""
+    os.makedirs(OUT, exist_ok=True)
+    credits = {}
+    for sp, queries in SPECIES.items():
+        n = 0
+        seen = set()
+        for query in queries:
+            try:
+                pages = search(query)
+            except Exception as e:
+                print(query, "ошибка:", e)
+                continue
+            for p in pages:
+                ii = (p.get("imageinfo") or [{}])[0]
+                md = ii.get("extmetadata", {})
+                lic = plain(md.get("LicenseShortName", {}).get("value"))
+                if n >= 3 or p["title"] in seen or ii.get("mime") != "image/jpeg" \
+                        or not OK.match(lic) or ii.get("width", 0) < 1000:
+                    continue
+                seen.add(p["title"])
+                time.sleep(1.5)
+                try:
+                    data = get(ii.get("thumburl") or ii["url"])
+                except Exception as e:
+                    print(sp, "ошибка загрузки:", e)
+                    continue
+                n += 1
+                name = f"sp-{sp}-{n}"
+                with open(os.path.join(OUT, name + ".jpg"), "wb") as f:
+                    f.write(data)
+                credits[name] = {
+                    "title": p["title"],
+                    "author": plain(md.get("Artist", {}).get("value")) or "автор не указан",
+                    "license": lic,
+                    "licenseUrl": md.get("LicenseUrl", {}).get("value", ""),
+                    "page": ii.get("descriptionurl", ""),
+                    "description": plain(md.get("ImageDescription", {}).get("value"))[:300],
+                }
+                print(name, p["title"], lic)
+            if n >= 3:
+                break
+            time.sleep(1)
+    with open(os.path.join(OUT, "sp-credits.json"), "w", encoding="utf-8") as f:
+        json.dump(credits, f, ensure_ascii=False, indent=1)
+
+
 GEOCODE = ["Кумыш, Карачаево-Черкесия", "Кумыш"]
 
 
@@ -197,4 +269,4 @@ def route():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
-    geocode() if arg == "coords" else route() if arg == "route" else main(arg)
+    species() if arg == "species" else geocode() if arg == "coords" else route() if arg == "route" else main(arg)
