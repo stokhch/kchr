@@ -71,7 +71,13 @@ def search(query, limit=50):
         base.update({"generator": "search", "gsrsearch": f"filetype:bitmap {query}",
                      "gsrnamespace": 6, "gsrlimit": limit})
     q = urllib.parse.urlencode(base)
-    pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
+    for wait in (5, 15, 30, 0):  # перегруженный поиск отвечает кодом 200 с полем error
+        d = json.loads(get(f"{API}?{q}"))
+        if "error" not in d or not wait:
+            break
+        print("  API:", d["error"].get("code"), f"повтор через {wait} с")
+        time.sleep(wait)
+    pages = d.get("query", {}).get("pages", {})
     return sorted(pages.values(), key=lambda p: p.get("index", 999))
 
 
