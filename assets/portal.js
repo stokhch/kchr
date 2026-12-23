@@ -1,0 +1,37 @@
+// Поведение длинных статей: раскрытие глав по ссылке, «Открыть всё», сноски во всплывающей карточке.
+// Без скрипта страница остаётся рабочей: главы открываются нажатием, сноски ведут к списку источников.
+{
+const all=[...document.querySelectorAll('.ch details,.refs')],toggle=document.querySelector('#openall'),toc=document.querySelector('.toc');
+const reveal=hash=>{
+ let el;try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){}
+ if(!el)return;
+ for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+ requestAnimationFrame(()=>el.scrollIntoView());
+};
+const label=()=>{if(toggle)toggle.textContent=all.every(d=>d.open)?'Свернуть всё':'Открыть всё'};
+toggle?.addEventListener('click',()=>{
+ // Глава, которую сейчас читают, остаётся на экране после раскрытия.
+ const now=[...document.querySelectorAll('.ch')].filter(c=>c.getBoundingClientRect().top<120).pop();
+ const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);now?.scrollIntoView({behavior:'instant'});label();
+});
+document.addEventListener('toggle',label,true);
+document.addEventListener('click',e=>{
+ const shut=e.target.closest('.shut');
+ if(shut){const ch=shut.closest('.ch');shut.closest('.full').open=false;ch.scrollIntoView({behavior:'instant'});ch.querySelector('.full>summary').focus({preventScroll:true});return}
+ if(toc?.open&&(!toc.contains(e.target)||e.target.closest('nav a')))toc.open=false;
+ const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey)return;
+ const li=a.closest('sup')&&document.getElementById(a.hash.slice(1));
+ if(li&&box.showModal){e.preventDefault();box.querySelector('p').replaceChildren(...li.cloneNode(true).childNodes);box.querySelector('a.all').hash=a.hash;box.showModal();return}
+ if(a.hash===location.hash)reveal(a.hash);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toc?.open){toc.open=false;toc.querySelector('summary').focus()}});
+const box=document.createElement('dialog');box.className='note-box';box.setAttribute('aria-label','Источник');
+box.innerHTML='<p></p><div><a class="all" href="#sources">Все источники</a><button>Закрыть</button></div>';
+document.body.append(box);
+box.addEventListener('click',e=>{if(e.target===box||e.target.closest('button,a.all'))box.close()});
+addEventListener('hashchange',()=>reveal(location.hash));if(location.hash)reveal(location.hash);
+let was;addEventListener('beforeprint',()=>{was=all.map(d=>d.open);all.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>all.forEach((d,i)=>d.open=was[i]));
+const bar=document.querySelector('.ctl i');
+if(bar){const draw=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,h.scrollHeight-innerHeight))})`};addEventListener('scroll',draw,{passive:true});draw()}
+}
