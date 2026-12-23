@@ -144,7 +144,7 @@ def main(place):
 # Животные и растения: для каждого вида до трёх кандидатов. Латинские названия дают самый точный поиск.
 SPECIES = {
     "tur": ["Capra caucasica", "West Caucasian tur"],
-    "zubr": ["Зубр Архыз", "Bison bonasus Кавказ", "Bison bonasus"],
+    "zubr": ["European bison", "Wisent", "Żubr", "зубр"],
     "serna": ["Rupicapra rupicapra caucasica", "Серна Домбай", "Rupicapra rupicapra"],
     "bear": ["Ursus arctos meridionalis", "Ursus arctos Caucasus", "Ursus arctos"],
     "deer": ["Cervus elaphus maral", "Cervus elaphus Caucasus"],
