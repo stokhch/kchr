@@ -63,7 +63,10 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 def search(query, limit=50):
     base = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
-    if isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
+    if isinstance(query, tuple) and query[0] == "cat":  # ("cat", "имя"): файлы категории, без поиска
+        base.update({"generator": "categorymembers", "gcmtitle": f"Category:{query[1]}",
+                     "gcmtype": "file", "gcmlimit": limit})
+    elif isinstance(query, tuple):  # ("geo", "lat|lon"): файлы с координатами рядом
         base.update({"generator": "geosearch", "ggscoord": query[1],
                      "ggsradius": 10000, "ggsnamespace": 6, "ggslimit": 100,
                      "ggsprimary": "all"})
@@ -144,7 +147,7 @@ def main(place):
 # Животные и растения: для каждого вида до трёх кандидатов. Латинские названия дают самый точный поиск.
 SPECIES = {
     "tur": ["Capra caucasica", "West Caucasian tur"],
-    "zubr": ["European bison", "Wisent", "Żubr", "зубр"],
+    "zubr": [("cat", "Bison bonasus"), "Bison bonasus"],
     "serna": ["Rupicapra rupicapra caucasica", "Серна Домбай", "Rupicapra rupicapra"],
     "bear": ["Ursus arctos meridionalis", "Ursus arctos Caucasus", "Ursus arctos"],
     "deer": ["Cervus elaphus maral", "Cervus elaphus Caucasus"],
@@ -192,7 +195,7 @@ def species():
                 ii = (p.get("imageinfo") or [{}])[0]
                 md = ii.get("extmetadata", {})
                 lic = plain(md.get("LicenseShortName", {}).get("value"))
-                if n >= 3 or p["title"] in seen or ii.get("mime") != "image/jpeg" \
+                if n >= (8 if isinstance(query, tuple) else 3) or p["title"] in seen or ii.get("mime") != "image/jpeg" \
                         or not OK.match(lic) or ii.get("width", 0) < 1000:
                     continue
                 seen.add(p["title"])
