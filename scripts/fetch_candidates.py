@@ -32,6 +32,13 @@ QUERIES = {
         "Ust-Dzheguta", "Усть-Джегута", "Kuban river Ust-Dzheguta",
         'incategory:"Ust-Dzhegutinsky_District"',
     ],
+    # Башня у Кызыл-Калы: под разными названиями и по номеру памятника.
+    "goshayakh": [
+        "Гошаях", "Гошаях-Кала", "Гошаях-Къала", "Goshayakh", "Goshayah", "Goshajakh",
+        "Джегута-Кестане", "intitle:Кызыл-Кала", "intitle:Кызыл-Калинская",
+        "intitle:Джегута башня", "intitle:Dzheguta tower", "Каларты-Кулак",
+        'incategory:"Towers_in_Karachay-Cherkessia"',
+    ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
         "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
@@ -41,11 +48,11 @@ QUERIES = {
         "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
     ],
 }
-LIMITS = {"kyzylkala": 10, "uchkulan": 10, "khurzuk": 10}
+LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
-    r"map|карта|logo|stamp|марка|marka|coin|монет|"
+    r"View of Earth|Мамия|Красногорск|Каракалпак|Обелиск|Братская|map|карта|logo|stamp|марка|marka|coin|монет|"
     r"Karakalpak|Uzbek|Kyzyl Qala|Kyzyk|Tuva|Тыва|Кызыл с",
     re.I,
 )
