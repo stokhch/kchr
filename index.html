@@ -541,8 +541,9 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
       <div class="bars" id="bars" aria-label="Национальный состав по переписи 2021 года"></div>
       <p class="meta" style="margin-top:12px">Доля от указавших национальность, Всероссийская перепись 2020 года (проведена в 2021-м).</p>
     </div>
-    <div class="grid" id="peopleCards"></div>
+    <div id="karCard"></div>
   </div>
+  <div class="grid" id="peopleCards" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"></div>
 </div>
 <article class="wrap kar-history">
 <h2>Нартские сказания карачаевцев и балкарцев</h2>
@@ -925,7 +926,8 @@ const pc=[
   ['Русские','В основном потомки кубанских казаков и переселенцев. Живут в Черкесске, Зеленчукской, Сторожевой и других станицах.',
    'Постоянное русское население появилось здесь вместе с Кавказской укреплённой линией. В 1803–1804 годах на Кубани возник Баталпашинский редут, в 1825 году он стал казачьей станицей, а позже городом Черкесском. Зеленчукскую основали 1 мая 1859 года 85 семей с Дона, из Полтавской, Харьковской и Воронежской губерний.',
    [['Черкесск, БРЭ','https://bigenc.ru/c/cherkessk-13e081'],['История Зеленчукского района','https://zelenchukadminis.ru/node/25']]]];
-document.getElementById('peopleCards').innerHTML=pc.map(([n,t,h,src])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p>${h?`<p><b>Краткая история.</b> ${esc(h)}</p><p class="meta">Источники: ${src.map(([a,u])=>`<a href="${u}">${esc(a)}</a>`).join(' · ')}</p>`:n==='Карачаевцы'?'<p><a href="karachays.html">История, культура и исследователи →</a></p>':''}</div>`).join('');
+const pcHtml=pc.map(([n,t,h,src])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(t)}</p>${h?`<p><b>Краткая история.</b> ${esc(h)}</p><p class="meta">Источники: ${src.map(([a,u])=>`<a href="${u}">${esc(a)}</a>`).join(' · ')}</p>`:n==='Карачаевцы'?'<p><a href="karachays.html">История, культура и исследователи →</a></p>':''}</div>`);
+document.getElementById('karCard').innerHTML=pcHtml[0];document.getElementById('peopleCards').innerHTML=pcHtml.slice(1).join('');
 
 const pplPast=[
   ['Умар Алиев','1895–1937','Аул Карт-Джурт','Просветитель и учёный, создатель первого карачаево-балкарского алфавита (1921) и букваря «Элибле» (1923), один из основателей карачаево-балкароведения. Репрессирован, посмертно реабилитирован; его имя носит Карачаево-Черкесский государственный университет.'],
