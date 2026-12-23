@@ -86,7 +86,7 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .full>summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 18px;border:2px solid var(--ink);border-radius:4px;font-weight:600;width:fit-content}
 .kp .full>summary::before,.kp .part>summary::after{content:"";flex:none;width:12px;height:12px;border:solid;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
 .kp .full[open]>summary::before,.kp .part[open]>summary::after{transform:translateY(3px) rotate(225deg)}
-.kp .full>summary span{white-space:nowrap;font-weight:400;color:var(--mute)}
+.kp .full>summary span{flex:none;white-space:nowrap;font-weight:400;color:var(--mute)}
 .kp .full>summary:hover{background:var(--ink);color:var(--bg)}.kp .full>summary:hover span{color:inherit}
 .kp .full .txt{max-width:700px;padding-top:24px}
 .kp .full .txt>p,.kp .part p{line-height:1.7}
