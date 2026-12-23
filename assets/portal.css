@@ -255,6 +255,7 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .belts{list-style:none;margin:0;padding:0}
 .kp .belts li{background:var(--f);color:var(--on);display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 28px;padding:20px clamp(16px,3vw,32px);align-items:start}
 .kp .belts li>b{font:800 clamp(28px,3.4vw,40px)/1 var(--display)}
+.kp .belts sup a{color:inherit}
 .kp .belts h3{margin:0 0 6px}.kp .belts p{margin:0}
 @media(max-width:700px){.kp .belts li{grid-template-columns:minmax(0,1fr);margin-inline:-20px;padding-inline:20px}}
 .kp .kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,4vw,48px) 28px}
