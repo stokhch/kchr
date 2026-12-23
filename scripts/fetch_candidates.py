@@ -47,8 +47,16 @@ QUERIES = {
         ("geo", "43.43|42.17"),
         "Khurzuk", "Хурзук", 'incategory:"Khurzuk"', "Мамия-Кала", "Ullukam", "Уллукам",
     ],
+    # Люди и быт карачаевцев, в том числе снимки XIX — начала XX века.
+    "customs": [
+        ("cat", "Karachays"), ("cat", "Karachay people"), ("cat", "Karachay culture"),
+        ("cat", "History of Karachays"), ("cat", "Karachays in the 19th century"),
+        "Karachay wedding", "Карачаевская свадьба", "Karachay people", "Карачаевцы", "Karatchai", "Karatschai",
+        "Карачаевская семья", "Karachay patriarchs", "Caucasus cradle", "Кавказ колыбель",
+    ],
 }
-LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+LIMITS = {"kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10, "customs": 30}
+MIN_WIDTH = {"customs": 600}  # старые снимки бывают небольшими
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
@@ -104,7 +112,7 @@ def main(place):
             lic = plain(md.get("LicenseShortName", {}).get("value"))
             t = p["title"]
             if t in seen or SKIP.search(t) or ii.get("mime") != "image/jpeg" \
-                    or not OK.match(lic) or ii.get("width", 0) < 1000:
+                    or not OK.match(lic) or ii.get("width", 0) < MIN_WIDTH.get(place, 1000):
                 continue
             seen.add(t)
             found.append({
