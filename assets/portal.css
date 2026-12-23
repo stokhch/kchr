@@ -274,3 +274,5 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .tamgas b{display:block;font:800 25px/1.05 var(--display)}.kp .tamgas span{font-size:15px;color:var(--mute)}
 .kp .thumbs{display:flex;flex-wrap:wrap;gap:8px}.kp .thumbs img{width:auto;height:92px;border-radius:4px}
 .kp .full>summary>span{flex:none}
+/* таблица сравнения: на телефоне строки складываются, пустые ячейки скрыты */
+@media(max-width:700px){.kp .stack thead,.kp .stack .none{display:none}.kp .stack :is(table,tbody,tr,th,td){display:block}.kp .stack tr{border-top:2px solid var(--ink);padding:12px 0}.kp .stack :is(th,td){border:0;padding:2px 0;font-size:16px}.kp .stack th{font:800 26px/1.05 var(--display)}.kp .stack td::before{content:attr(data-at) ": ";font-weight:600}}
