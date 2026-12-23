@@ -255,6 +255,15 @@ h2::after{content:"";display:block;width:140px;height:14px;margin-top:6px;backgr
 .menu a.on{background:transparent!important;color:var(--gold)!important;border-bottom-color:var(--gold)}
 .mg+.mg{border-left:1px solid rgba(201,162,74,.3)}
 .menubtn{border-width:1px;border-color:var(--hair)}
+.topsearch{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--hair);border-radius:22px;color:#fff;text-decoration:none;font-weight:500}
+.topsearch:hover,.topsearch:focus-visible{border-color:var(--gold);color:var(--gold)}
+.menu .menusearch{display:none}
+@media(max-width:900px){.topsearch{display:none}.menu .menusearch{display:inline-flex;font-weight:600;text-decoration:underline;text-underline-offset:.25em}}
+.herosearch{display:flex;gap:8px;max-width:520px}
+.herosearch input,.herosearch button{min-height:48px;border-radius:24px;font:500 16.5px "Golos Text",system-ui,sans-serif;padding:0 20px;border:1px solid var(--gold)}
+.herosearch input{flex:1;min-width:0;background:#fff;color:#1d2a4a}.herosearch input::placeholder{color:#5b6680}
+.herosearch button{background:var(--gold);color:#1d2a4a;font-weight:600;cursor:pointer}
+.herosearch :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .quick a{border:1px solid var(--hair);background:transparent;color:#f3eadb;font-weight:500;border-radius:22px}
 .quick a:hover,.quick a:focus-visible{background:rgba(201,162,74,.14);color:#fff;outline:1px solid var(--gold)}
 .facts{gap:0;background:transparent;border-block:1px solid var(--hair)}
@@ -315,13 +324,27 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
 .kar-history a{text-decoration:underline;text-underline-offset:.18em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- site-meta -->
+<link rel="canonical" href="https://stokhch.github.io/kchr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:description" content="Путеводитель по Карачаево-Черкесии. Маршруты по Архызу, Домбаю и Теберде, достопримечательности Черкесска, карта республики и расписания транспорта.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/dombay.jpg">
+<meta property="og:image:alt" content="Горы над Домбаем">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /site-meta -->
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="#home">Карачаево-Черкесия</a>
+  <a class="topsearch" href="search.html">Поиск</a>
   <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu">Меню</button>
   <nav id="menu" class="menu" aria-label="Разделы портала">
+    <a class="menusearch" href="search.html">Поиск по порталу</a>
     <div class="mg"><span>Путеводители</span><a href="#guides">Путеводители</a><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a><a href="#kyzylkala">Кызыл-Кала</a><a href="#uchkulan">Учкулан и Хурзук</a></div>
     <div class="mg"><span>О республике</span><a href="#nature">Природа</a><a href="#history">История</a><a href="alania.html">Аланы и греки</a><a href="kavkasion.html">Кавкасионский тип</a><a href="#peoples">Народы и культура</a><a href="karachays.html">Карачаевцы</a><a href="#people">Известные люди</a><a href="#cities">Города</a></div>
     <div class="mg"><span>Путешествие</span><a href="#places">Что посмотреть</a><a href="#food">Кухня</a><a href="#map">Карта</a><a href="#transport">Транспорт</a><a href="#airport">Аэропорт «Архыз»</a><a href="#gov">Учреждения</a><a href="#info">Практическая информация</a><a href="#links">Ресурсы</a></div>
@@ -335,6 +358,7 @@ footer{box-shadow:inset 0 1px 0 var(--hair)}
     <div class="kicker">Независимый информационный путеводитель</div>
     <h1>Карачаево-Черкесия: горы, народы и дороги к ним</h1>
     <div class="quick" aria-label="Путеводители по городам и курортам"><span>Путеводители:</span><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a></div>
+    <form class="herosearch" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form>
     <p>Республика на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса. Здесь рядом живут карачаевцы, русские, черкесы, абазины и ногайцы, стоят храмы аланской эпохи и работает крупнейший телескоп России.</p>
   </div>
   <figure class="herophoto" id="heroPh"></figure>
