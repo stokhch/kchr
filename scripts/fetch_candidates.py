@@ -39,6 +39,14 @@ QUERIES = {
         "intitle:Джегута башня", "intitle:Dzheguta tower", "Каларты-Кулак",
         'incategory:"Towers_in_Karachay-Cherkessia"',
     ],
+    # Окрестности Кызыл-Калы; Openverse добавляет снимки с Flickr и других сайтов.
+    "kyzylkala-around": [
+        ("openverse", "Гошаях"), ("openverse", "Goshayakh"), ("openverse", "Кызыл-Кала башня"),
+        ("openverse", "Gumbashi"), ("openverse", "Гумбаши"), ("openverse", "Karachay-Cherkessia tower"),
+        "Гошаях", "Goshayakh", "intitle:Кызыл-Кала",
+        ("geo", "43.8945|42.024"), ("geo", "43.9714|42.0403"), ("geo", "43.8512|42.1438"),
+        "Гумбаши", "Gumbashi pass", "Кумбаши", "Джегута", "Dzheguta", "Скалистый хребет Карачаево-Черкесия",
+    ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
         "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
@@ -56,8 +64,8 @@ QUERIES = {
         "Caucasus cheese market", "Адыгейский сыр", "Boza drink", "cornbread mchadi",
     ],
 }
-LIMITS = {"food": 60, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
-PER_QUERY = {"food": 5}  # чтобы один запрос не занял все места
+LIMITS = {"food": 60, "kyzylkala-around": 60, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+PER_QUERY = {"food": 5, "kyzylkala-around": 12}  # чтобы один запрос не занял все места
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
@@ -69,7 +77,24 @@ LIMIT = 8
 OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 
 
+def openverse(query):
+    """Поиск в Openverse; ответ приведён к виду страниц Commons."""
+    q = urllib.parse.urlencode({"q": query, "license": "by,by-sa,cc0,pdm", "page_size": 20})
+    pages = []
+    for x in json.loads(get(f"https://api.openverse.org/v1/images/?{q}")).get("results", []):
+        code, ver = x["license"], x.get("license_version") or ""
+        lic = {"cc0": "CC0", "pdm": "Public domain"}.get(code, f"CC {code.upper()} {ver}")
+        pages.append({"title": x.get("title") or x["id"], "imageinfo": [{
+            "url": x["url"], "mime": "image/jpeg", "width": x.get("width") or 0, "height": x.get("height"),
+            "descriptionurl": x.get("foreign_landing_url", ""),
+            "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": x.get("creator") or ""},
+                            "LicenseUrl": {"value": x.get("license_url") or ""}}}]})
+    return pages
+
+
 def search(query, limit=50):
+    if isinstance(query, tuple) and query[0] == "openverse":
+        return openverse(query[1])
     base = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1280}
     if isinstance(query, tuple) and query[0] == "cat":  # ("cat", "имя"): файлы категории, без поиска
@@ -126,7 +151,7 @@ def main(place):
                 "page": ii.get("descriptionurl", ""),
                 "width": ii.get("width"),
                 "height": ii.get("height"),
-                "query": query if isinstance(query, str) else "geosearch " + query[1],
+                "query": query if isinstance(query, str) else " ".join(query),
             })
             per_query += 1
             if len(found) >= limit or per_query >= PER_QUERY.get(place, limit):
