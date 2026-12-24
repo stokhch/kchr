@@ -244,6 +244,7 @@ body:has(.view.kp.on) .menu:not(.open){display:none}
 @media(max-width:560px){.kp .letters div{grid-template-columns:5.8em minmax(0,1fr);gap:0 10px}.kp .letters b{grid-row:span 2}.kp .letters span:last-child{color:var(--ink)}.kp .nums{gap:8px}.kp .nums li{padding:10px 6px;font-size:15px;text-align:center}.kp .say-list.cols{columns:2 130px;column-gap:18px}}
 /* отрывки из книг: оригинал, перевод, издание */
 .kp .poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(30px,4vw,52px) clamp(24px,4vw,60px)}
+.kp details.full .txt:has(>.poems){max-width:none}.kp details.full .poem>*{margin-top:0}.kp details.full .poem blockquote{margin-top:16px}.kp details.full .poem small{display:block}
 .kp .poem{border-top:2px solid var(--ink);padding-top:14px}.kp .poem small{font-size:15px;color:var(--mute)}
 .kp .poem blockquote{margin:16px 0 12px;font-size:clamp(28px,3vw,38px);line-height:1.06}
 .kp .poem .tr{font-size:18px;line-height:1.5;margin:0}.kp .poem .from{font-size:15px;color:var(--mute);margin:6px 0 14px}.kp .poem p:last-child{margin:0}
