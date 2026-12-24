@@ -21,10 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -B scripts/fetch_candidates.py "$PLACE"
+      - run: python -uB scripts/fetch_candidates.py "$PLACE"
         env:
           PLACE: ${{ inputs.place }}
       - name: Коммит кандидатов
+        if: always()
         env:
           PLACE: ${{ inputs.place }}
         run: |

@@ -41,11 +41,8 @@ QUERIES = {
     ],
     # Окрестности Кызыл-Калы; Openverse добавляет снимки с Flickr и других сайтов.
     "kyzylkala-around": [
-        ("openverse", "Гошаях"), ("openverse", "Goshayakh"), ("openverse", "Кызыл-Кала башня"),
-        ("openverse", "Gumbashi"), ("openverse", "Гумбаши"), ("openverse", "Karachay-Cherkessia tower"),
-        "Гошаях", "Goshayakh", "intitle:Кызыл-Кала",
-        ("geo", "43.8945|42.024"), ("geo", "43.9714|42.0403"), ("geo", "43.8512|42.1438"),
-        "Гумбаши", "Gumbashi pass", "Кумбаши", "Джегута", "Dzheguta", "Скалистый хребет Карачаево-Черкесия",
+        ("openverse", "Гумбаши"), ("openverse", "Gumbashi"),
+        ("geo", "43.8512|42.1438"), ("geo", "43.9714|42.0403"),
     ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
@@ -64,8 +61,8 @@ QUERIES = {
         "Caucasus cheese market", "Адыгейский сыр", "Boza drink", "cornbread mchadi",
     ],
 }
-LIMITS = {"food": 60, "kyzylkala-around": 60, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
-PER_QUERY = {"food": 5, "kyzylkala-around": 12}  # чтобы один запрос не занял все места
+LIMITS = {"food": 60, "kyzylkala-around": 20, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+PER_QUERY = {"food": 5, "kyzylkala-around": 9}  # чтобы один запрос не занял все места
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
@@ -77,15 +74,22 @@ LIMIT = 8
 OUT = os.path.join(os.path.dirname(__file__), "..", "photos", "candidates")
 
 
+def wikimedia_thumb(url):
+    """Оригиналы Wikimedia отдаёт с жёстким лимитом, поэтому берём уменьшенную копию."""
+    if "upload.wikimedia.org" not in url:
+        return url
+    return f"https://commons.wikimedia.org/wiki/Special:FilePath/{url.rsplit('/', 1)[1]}?width=1280"
+
+
 def openverse(query):
     """Поиск в Openverse; ответ приведён к виду страниц Commons."""
     q = urllib.parse.urlencode({"q": query, "license": "by,by-sa,cc0,pdm", "page_size": 20})
     pages = []
-    for x in json.loads(get(f"https://api.openverse.org/v1/images/?{q}")).get("results", []):
+    for x in json.loads(get(f"https://api.openverse.org/v1/images/?{q}", tries=1)).get("results", []):
         code, ver = x["license"], x.get("license_version") or ""
         lic = {"cc0": "CC0", "pdm": "Public domain"}.get(code, f"CC {code.upper()} {ver}")
         pages.append({"title": x.get("title") or x["id"], "imageinfo": [{
-            "url": x["url"], "mime": "image/jpeg", "width": x.get("width") or 0, "height": x.get("height"),
+            "url": wikimedia_thumb(x["url"]), "mime": "image/jpeg", "width": x.get("width") or 0, "height": x.get("height"),
             "descriptionurl": x.get("foreign_landing_url", ""),
             "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": x.get("creator") or ""},
                             "LicenseUrl": {"value": x.get("license_url") or ""}}}]})
@@ -125,7 +129,11 @@ def main(place):
             os.remove(os.path.join(OUT, f))
     limit = LIMITS.get(place, LIMIT)
     found, seen = [], set()
+    start = time.time()
     for query in QUERIES[place]:
+        if time.time() - start > 360:  # сервер лимитирует запросы: оставляем время на скачивание
+            print("Поиск остановлен по времени на запросе", query)
+            break
         try:
             pages = search(query)
         except Exception as e:
@@ -159,12 +167,13 @@ def main(place):
         if len(found) >= limit:
             break
         time.sleep(1)
+    # cherkessk исторически пишет credits.json, остальные места — <место>-credits.json
     credits = {}
     for i, c in enumerate(found, 1):
         name = f"{place}-{i}"
         time.sleep(2)
         try:
-            data = get(c.pop("thumb"))
+            data = get(c.pop("thumb"), tries=2)
         except Exception as e:
             print(name, "ошибка загрузки:", e)
             continue
@@ -172,10 +181,9 @@ def main(place):
             f.write(data)
         credits[name] = c
         print(name, c["title"], c["license"], c["width"])
-    # cherkessk исторически пишет credits.json, остальные места — <место>-credits.json
-    cname = "credits.json" if place == "cherkessk" else f"{place}-credits.json"
-    with open(os.path.join(OUT, cname), "w", encoding="utf-8") as f:
-        json.dump(credits, f, ensure_ascii=False, indent=1)
+        cname = "credits.json" if place == "cherkessk" else f"{place}-credits.json"
+        with open(os.path.join(OUT, cname), "w", encoding="utf-8") as f:
+            json.dump(credits, f, ensure_ascii=False, indent=1)
     if not credits:
         sys.exit("Кандидатов не найдено")
 
