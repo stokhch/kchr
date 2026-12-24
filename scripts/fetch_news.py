@@ -43,7 +43,7 @@ MOSCOW = timezone(timedelta(hours=3))
 # В анонсе официоз выдают первые слова: «Глава КЧР … провёл», «Пленарное заседание».
 OFFICIAL_LEAD = re.compile(r"\bглав[аыеу] (кчр|карачаев|республик)|темрезов|премьер|министр|депутат|парламент|заседани|совещани", re.I)
 OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
-SUMMARY_CHARS = 220
+SUMMARY_CHARS = 280
 SHORT = ("им", "ул", "пр", "гг", "св", "ст", "пос", "тыс", "млн", "руб")
 SENTENCE_END = re.compile(
     r"(?<=[.!?…])(?<!\b\w\.)" + "".join(rf"(?<!\b{a}\.)" for a in SHORT) + r" (?=[«\"—–]?\s?[А-ЯЁA-Z\d])")
@@ -88,7 +88,8 @@ def summarize(text, title):
     sentences = SENTENCE_END.split(text)
     out = ""
     for s in sentences:
-        if not out and len(words(s) - words(title)) < 3:  # пересказ заголовка ничего не добавляет
+        # Пересказ заголовка и «мэр сообщил…» ничего не добавляют.
+        if not out and (len(words(s) - words(title)) < 3 or re.match(r"мэр\b", s, re.I)):
             continue
         if out and len(out) + 1 + len(s) > SUMMARY_CHARS:
             break
@@ -127,8 +128,9 @@ def is_official(title, summary=""):
 def merge(old, new, now):
     """Свежая запись заменяет старую с той же ссылкой; старше KEEP_DAYS и официоз не хранятся."""
     since = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    by_url = {i["url"]: i for i in old + new if i["date"] >= since and not is_official(i["title"], i.get("summary", ""))}
-    return sorted(by_url.values(), key=lambda i: (i["date"], i["url"]), reverse=True)[:KEEP_ITEMS]
+    by_url = {i["url"]: i for i in old + new if i["date"] >= since}
+    fit = [i for i in by_url.values() if not is_official(i["title"], i.get("summary", ""))]
+    return sorted(fit, key=lambda i: (i["date"], i["url"]), reverse=True)[:KEEP_ITEMS]
 
 
 def main():
