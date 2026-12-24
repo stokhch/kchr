@@ -154,7 +154,8 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 /* Первый экран: Эльбрус фоном. --w ширина снимка 3:1, --t его сдвиг сверху, выше продолжается небо. По горизонтали кадр держится за вершины (53.5% ширины). Текст начинается ниже снежного конуса (36% высоты снимка) */
 .kp .poster{--w:330vw;--t:56px;--fade:70%;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding-top:calc(var(--t) + var(--w)*.12 + 12px);background:linear-gradient(#0b57a0 0 200px,#1a2a0c 440px);color:#fff}
 .kp .poster img{position:absolute;z-index:-2;top:var(--t);left:50%;width:var(--w);max-width:none;height:auto;aspect-ratio:3/1;transform:translateX(-53.5%);-webkit-mask:linear-gradient(transparent,#000 8%,#000 var(--fade),transparent);mask:linear-gradient(transparent,#000 8%,#000 var(--fade),transparent)}
-.kp .poster .in{position:relative;padding:0 0 28px}.kp .poster .in::before{content:"";position:absolute;z-index:-1;inset:-56px -50vw 0;background:linear-gradient(transparent,rgba(17,24,11,.5) 90px,rgba(17,24,11,.78) 75%)}
+.kp .poster figcaption{position:absolute;z-index:1;left:0;right:0;bottom:8px;width:min(1240px,100% - 40px);margin:auto;font-size:12.5px;line-height:1.35}
+.kp .poster .in{position:relative;padding:0 0 36px}.kp .poster .in::before{content:"";position:absolute;z-index:-1;inset:-56px -50vw 0;background:linear-gradient(transparent,rgba(17,24,11,.5) 90px,rgba(17,24,11,.78) 75%)}
 .kp .poster h1{font-size:min(24.5vw,170px);line-height:.79;margin-left:-.02em}
 .kp .poster .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-top:clamp(18px,2.4vw,32px)}
 .kp .poster p{font-size:clamp(17px,1.5vw,19px);line-height:1.45;margin:0;max-width:46ch}
