@@ -86,7 +86,7 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .full>summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 18px;border:2px solid var(--ink);border-radius:4px;font-weight:600;width:fit-content}
 .kp .full>summary::before,.kp .part>summary::after{content:"";flex:none;width:12px;height:12px;border:solid;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
 .kp .full[open]>summary::before,.kp .part[open]>summary::after{transform:translateY(3px) rotate(225deg)}
-.kp .full>summary span{white-space:nowrap;font-weight:400;color:var(--mute)}
+.kp .full>summary span{flex:none;white-space:nowrap;font-weight:400;color:var(--mute)}
 .kp .full>summary:hover{background:var(--ink);color:var(--bg)}.kp .full>summary:hover span{color:inherit}
 .kp .full .txt{max-width:700px;padding-top:24px}
 .kp .full .txt>p,.kp .part p{line-height:1.7}
@@ -223,11 +223,23 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .found{padding:26px 0 60px}.kp .found ol{list-style:none;margin:0;padding:0}.kp .found li{border-top:2px solid var(--ink);padding:16px 0}.kp .found li small{display:block;font-size:15px;color:var(--mute)}.kp .found li a{font:800 29px/1.05 var(--display)}.kp .found li p{margin:6px 0 0;font-size:16px}
 .kp mark{background:var(--sun);color:#1f1512}
 @media(max-width:360px){.kp .keys{gap:18px 12px}.kp .keys>*{min-width:0}.kp .keys b{font-size:34px}.kp .cover h1{font-size:54px}}
+/* карачаевский язык: алфавит, фразы, счёт, словарь */
+.kp .abc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(54px,7vw,84px),1fr));gap:8px}
+.kp .abc li{background:var(--soft);border-radius:6px;aspect-ratio:1;display:grid;place-items:center;font:800 clamp(32px,4vw,50px)/1 var(--display)}.kp .abc .own{background:var(--f);color:var(--on)}
+.kp .abc.latin li{align-content:center;gap:2px;font-size:clamp(22px,2.6vw,30px)}.kp .abc.latin b{font-size:clamp(26px,3vw,36px);color:var(--link)}.kp .old{max-width:500px}.kp .old img{border-radius:6px}
+.kp .say-list{margin:14px 0 0}.kp .say-list>div{border-top:1px solid var(--line);padding:10px 0;break-inside:avoid}.kp .say-list dt{font-size:19px;font-weight:600;line-height:1.35}.kp .say-list dd{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--mute)}.kp .say-list i{font-style:normal;font-size:13px;font-weight:600;color:var(--link)}
+.kp .say-list.wise dt{font:800 clamp(25px,2.6vw,31px)/1.08 var(--display)}
+.kp .say-list.cols{columns:4 200px;column-gap:28px}.kp .group{margin-top:30px}.kp h3.lead{margin-bottom:16px}.kp .pairs+.cap{margin-top:12px}
+.kp .lang p:not(.crumb) span[lang=krc]{font-weight:600}
+.kp .letters span span{color:inherit!important}
+.kp .nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.kp .nums li{background:var(--f);color:var(--on);border-radius:6px;padding:14px 16px;font-size:18px;font-weight:600}.kp .nums b{display:block;font:800 clamp(40px,6vw,76px)/.9 var(--display)}
+@media(max-width:560px){.kp .letters div{grid-template-columns:5.8em minmax(0,1fr);gap:0 10px}.kp .letters b{grid-row:span 2}.kp .letters span:last-child{color:var(--ink)}.kp .nums{gap:8px}.kp .nums li{padding:10px 6px;font-size:15px;text-align:center}.kp .say-list.cols{columns:2 130px;column-gap:18px}}
 /* отрывки из книг: оригинал, перевод, издание */
 .kp .poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(30px,4vw,52px) clamp(24px,4vw,60px)}
 .kp .poem{border-top:2px solid var(--ink);padding-top:14px}.kp .poem small{font-size:15px;color:var(--mute)}
 .kp .poem blockquote{margin:16px 0 12px;font-size:clamp(28px,3vw,38px);line-height:1.06}
 .kp .poem .tr{font-size:18px;line-height:1.5;margin:0}.kp .poem .from{font-size:15px;color:var(--mute);margin:6px 0 14px}.kp .poem p:last-child{margin:0}
+.kp .poem .who{margin:0 0 16px}.kp .who img{width:100%;height:auto;border-radius:6px}.kp .who figcaption{font-size:13px;color:var(--mute);margin-top:6px}.kp .who figcaption a{color:inherit}
 .kp .latin{font-size:20px}.kp .cover>aside blockquote{margin:0;color:inherit}
 @media(min-width:1000px){.kp .poems:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.kp .poems:has(>:nth-child(3):last-child) blockquote{font-size:clamp(23px,2.2vw,30px)}}
 /* в шрифте заголовков для неизвестного языка включаются болгарские начертания д, т, и; нужны обычные */
@@ -249,6 +261,7 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,4vw,48px) 28px}
 .kp .kind{border-top:2px solid var(--ink);padding-top:14px}
 .kp .kind figure{margin:0 0 16px}.kp .kind img{aspect-ratio:3/2;object-fit:cover;border-radius:6px}.kp .kind figcaption{font-size:13px;color:var(--mute);margin-top:6px}.kp .kind figcaption a{color:inherit}
+.kp .kinds.tall img{aspect-ratio:5/7}
 .kp .kind h3{font-size:clamp(34px,3.6vw,44px)}.kp .kind small{display:block;font-size:16px;color:var(--mute);margin-top:4px}.kp .kind p{margin:10px 0 0;font-size:16px;line-height:1.55}
 .kp .riddles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.kp .riddles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -271,3 +284,13 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 .kp .cover .art svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.kp .duo-pic{grid-template-columns:minmax(0,1fr)}}
 .kp .part[id]{scroll-margin-top:64px}
+/* тамги и миниатюры со старого сайта */
+.kp .tamgas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kp .tamgas li{background:var(--soft);border-radius:6px;padding:10px 10px 14px;text-align:center}
+.kp .tamgas i{display:grid;place-items:center;height:112px;background:#fff;border-radius:4px;margin-bottom:10px;padding:6px}
+.kp .tamgas img{width:auto;height:auto;max-width:100%;max-height:100px}
+.kp .tamgas b{display:block;font:800 25px/1.05 var(--display)}.kp .tamgas span{font-size:15px;color:var(--mute)}
+.kp .thumbs{display:flex;flex-wrap:wrap;gap:8px}.kp .thumbs img{width:auto;height:92px;border-radius:4px}
+.kp .full>summary>span{flex:none}
+/* таблица сравнения: на телефоне строки складываются, пустые ячейки скрыты */
+@media(max-width:700px){.kp .stack thead,.kp .stack .none{display:none}.kp .stack :is(table,tbody,tr,th,td){display:block}.kp .stack tr{border-top:2px solid var(--ink);padding:12px 0}.kp .stack :is(th,td){border:0;padding:2px 0;font-size:16px}.kp .stack th{font:800 26px/1.05 var(--display)}.kp .stack td::before{content:attr(data-at) ": ";font-weight:600}}
