@@ -26,19 +26,18 @@ SOURCES = [
 ]
 # Сюжеты новостей короче пяти с половиной минут, длиннее бывают передачи, фильмы и выпуски целиком.
 MAX_STORY_SECONDS = 330
-# Официоз узнаём по заголовку: рубрики изданий для этого не годятся. В ленте остаётся не больше
-# OFFICIAL_PER_DAY таких новостей в день, на главную они не попадают.
+# Официоз (заседания, совещания, встречи чиновников) в ленту не берём. Узнаём его по заголовку:
+# рубрики изданий для этого не годятся.
 OFFICIAL = re.compile(
     r"парламент|народн\w+ собрани|депутат|сенатор|полпред|министр|минэконом|правительств|темрезов|"
     r"\bглав[аыеуой]+ (кчр|карачаев|республик|район|администрац|город|черкесск)|\bмэр(а|у|ом|е|ия|ии|ию)?\b|администраци|заседани|совещани|"
     r"сесси\w+ .*созыв|извещени|личн\w+ при[её]м|поздравил|поблагодарил|росреестр|нацпроект|национальн\w+ проект|"
     r"дорожн\w+ карт|итог\w* работы|государственн\w+ услуг|скоординир|капитализаци|советник|единая россия",
     re.I)
-# То, что касается жителей напрямую, показывается всегда, даже если источник официальный.
+# То, что касается жителей напрямую, берём всегда, даже если источник официальный.
 USEFUL = re.compile(
     r"отключ|подключат|выплат|пособи|пенси|льгот|тариф|перекр|эвакуац|перевозк|маршрут|\bдорог(а|и|у|е|ах|ам)?\b|"
-    r"водоснабж|отоплен|погод|штормов|лавин|паводк|пожар|вакцин", re.I)
-OFFICIAL_PER_DAY = 1
+    r"водоснабж|отоплен|погод|штормов|лавин|паводк|пожар|вакцин|приглаша", re.I)
 MOSCOW = timezone(timedelta(hours=3))
 OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
 KEEP_ITEMS, KEEP_DAYS, MAX_BYTES = 80, 30, 5_000_000
@@ -92,26 +91,11 @@ def is_official(title):
     return bool(OFFICIAL.search(title)) and not USEFUL.search(title)
 
 
-def less_official(items):
-    """Оставляет самые свежие официальные новости дня в пределах OFFICIAL_PER_DAY и помечает их."""
-    kept, per_day = [], {}
-    for item in items:
-        item = {k: v for k, v in item.items() if k != "official"}
-        if is_official(item["title"]):
-            day = datetime.fromisoformat(item["date"].replace("Z", "+00:00")).astimezone(MOSCOW).date()
-            per_day[day] = per_day.get(day, 0) + 1
-            if per_day[day] > OFFICIAL_PER_DAY:
-                continue
-            item["official"] = True
-        kept.append(item)
-    return kept
-
-
 def merge(old, new, now):
-    """Свежая запись заменяет старую с той же ссылкой; старше KEEP_DAYS не хранятся."""
+    """Свежая запись заменяет старую с той же ссылкой; старше KEEP_DAYS и официоз не хранятся."""
     since = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    by_url = {i["url"]: i for i in old + new if i["date"] >= since}
-    return less_official(sorted(by_url.values(), key=lambda i: (i["date"], i["url"]), reverse=True))[:KEEP_ITEMS]
+    by_url = {i["url"]: i for i in old + new if i["date"] >= since and not is_official(i["title"])}
+    return sorted(by_url.values(), key=lambda i: (i["date"], i["url"]), reverse=True)[:KEEP_ITEMS]
 
 
 def main():
