@@ -1675,8 +1675,8 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.s
   const dayName=d=>{const s=day(d);return s===today?'Сегодня':s===yesterday?'Вчера':s};
   const li=(n,full)=>{const d=new Date(n.date);return `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${full?dayName(d)+', ':''}${time(d)} · ${esc(n.source)}${n.note?' ('+esc(n.note)+')':''}</small></a></li>`};
   const home=document.getElementById('homeNews');
-  // На главной не больше двух новостей одного издания, чтобы были видны все источники.
-  const seen={},top=news.filter(n=>(seen[n.source]=(seen[n.source]||0)+1)<=2).slice(0,6);
+  // На главной не больше двух новостей одного издания, чтобы были видны все источники, и без официоза.
+  const seen={},top=news.filter(n=>!n.official&&(seen[n.source]=(seen[n.source]||0)+1)<=2).slice(0,6);
   home.querySelector('ul').innerHTML=top.map(n=>li(n,true)).join('');home.hidden=false;
   const days=new Map();for(const n of news){const k=dayName(new Date(n.date));days.set(k,[...days.get(k)||[],n])}
   document.getElementById('newsList').innerHTML=[...days].map(([k,v])=>`<h3>${k}</h3><ul class="news">${v.map(n=>li(n)).join('')}</ul>`).join('');
