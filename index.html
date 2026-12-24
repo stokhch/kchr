@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/portal.css?v=4">
+<link rel="stylesheet" href="assets/portal.css?v=5">
 <style>
 /* VOICE: ясный путеводитель, тёплый к людям и точный в фактах
    IDEA: развёрнутая туристская карта-буклет горной республики
@@ -418,6 +418,7 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
 <div class="view kp" data-v="home">
 <section class="poster">
   <figure id="heroPh"><img src="assets/images/elbrus_flowers.webp" width="2172" height="724" fetchpriority="high" alt="Эльбрус: две снежные вершины над зелёными холмами и лугом с жёлтыми цветами"><figcaption>Эльбрус. Фото: автор портала</figcaption></figure>
+  <nav class="ring" id="ring" aria-label="Разделы вокруг Эльбруса"></nav>
   <div class="in"><h1>Карачаево-<br>Черкесия</h1>
   <div class="row"><p>Горы, народы и дороги к ним. Независимый путеводитель по республике на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса.</p>
   <form class="ask" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form></div></div>
@@ -1587,6 +1588,29 @@ document.getElementById('shareNames').innerHTML=peoples.map(([n,v],i)=>`<li clas
 const order=[['home','Главная'],['guides','Путеводители'],['cherkessk','Черкесск'],['arkhyz','Архыз'],['dombay','Домбай'],['teberda','Теберда'],['kyzylkala','Кызыл-Кала'],['uchkulan','Учкулан и Хурзук'],['nature','Природа'],['history','История'],['peoples','Народы и культура'],['people','Известные люди'],['cities','Города'],['places','Что посмотреть'],['food','Кухня'],['map','Карта'],['transport','Транспорт'],['airport','Аэропорт «Архыз»'],['gov','Учреждения'],['info','Практическая информация'],['links','Ресурсы']];
 const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn'),pager=document.getElementById('pager');
 mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
+/* кольцо ссылок вокруг Эльбруса: берёт ссылки из меню; если все не помещаются, остаются первые по списку важности, остальные есть в меню */
+{const ring=document.getElementById('ring'),post=ring.parentElement,txt=post.querySelector('.in');
+const main=['#places','#map','#nature','#history','karachays.html','customs.html','language.html','cuisine.html','#guides','#people','#transport','music.html','sport.html','#cherkessk','#arkhyz','#dombay','#teberda','#peoples','nature-karachay.html','crafts.html','#info','#uchkulan','#kyzylkala','#cities','scientists.html'];
+const short={'cuisine.html':'Рецепты','language.html':'Язык','patrons.html':'Меценаты','#info':'Информация'};
+const all=[...menu.querySelectorAll('.mg a')].map(m=>{const a=document.createElement('a');a.href=m.getAttribute('href');a.textContent=short[m.getAttribute('href')]||m.textContent;if(a.textContent!==m.textContent)a.setAttribute('aria-label',m.textContent);ring.append(a);const k=main.indexOf(a.getAttribute('href'));return{a,k:k<0?99:k}});
+const rank=[...all].sort((x,y)=>x.k-y.k);
+const place=()=>{const W=post.clientWidth;if(!W)return;
+  const wide=W>=700&&innerWidth>innerHeight,top=72,bot=wide?post.clientHeight-32:txt.offsetTop-14;
+  all.forEach(o=>{o.a.hidden=false;o.w=o.a.offsetWidth;o.h=o.a.offsetHeight});
+  const h=all[0].h,cx=W/2,cy=(top+bot)/2,b=(bot-top-h)/2,a=Math.min(cx-(wide?64:20),b*(wide?2.3:1.15)),pr=post.getBoundingClientRect(),
+    busy=['h1','.ask','p'].map(q=>{const e=post.querySelector(q).getBoundingClientRect();return{x:e.left-pr.left+e.width/2,y:e.top-pr.top+e.height/2,w:e.width,h:e.height}});
+  const fit=(L,g)=>{const P=[],free=(x,y,w)=>busy.every(p=>Math.abs(p.x-x)>=(p.w+w)/2+10||Math.abs(p.y-y)>=(p.h+h)/2+6);let t=-Math.PI/2-(L[0].w/2+g)/a/2;const end=t+Math.PI*2;
+    for(const o of L){for(;;t+=.006){if(t>end)return null;
+      const x=Math.max(8+o.w/2,Math.min(W-8-o.w/2,cx+a*Math.cos(t))),y=cy+b*Math.sin(t);
+      if(free(x,y,o.w)&&P.every(p=>Math.abs(p.x-x)>=(p.w+o.w)/2+g||Math.abs(p.y-y)>=h+g*.6)){P.push({x,y,w:o.w});break}}}
+    return P};
+  let L,P=null,n=all.length;
+  for(;n>5;n--){const keep=new Set(rank.slice(0,n));L=all.filter(o=>keep.has(o));if(P=fit(L,6))break}
+  if(!P)return;
+  let lo=6,hi=90;for(let i=0;i<9;i++){const m=(lo+hi)/2,Q=fit(L,m);Q?(lo=m,P=Q):hi=m}
+  all.forEach(o=>o.a.hidden=!L.includes(o));
+  L.forEach((o,i)=>{o.a.style.left=P[i].x-o.w/2+'px';o.a.style.top=P[i].y-h/2+'px'});ring.classList.add('on')};
+new ResizeObserver(place).observe(post);document.fonts?.ready.then(place)}
 const route=()=>{
   let v=location.hash.slice(1),to=null; if(!order.some(o=>o[0]===v)){to=v?document.getElementById(v):null;v=to?.closest('.view')?.dataset.v||'home'}
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
