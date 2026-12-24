@@ -2,7 +2,7 @@ name: Лента новостей
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 3,6,9,12,15,18 * * *" # с 6:17 до 21:17 по Москве, каждые три часа
+    - cron: "17 3,6,9,12,15,18,20 * * *" # с 6:17 до 23:17 по Москве
 concurrency:
   group: news
   cancel-in-progress: false
