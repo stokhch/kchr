@@ -151,20 +151,24 @@ body.kp{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text)
 @media print{.ctl,.kp .site,.kp .foot,.shut,.full>summary,.epochs,.note-box{display:none!important}.kp .ch .body{display:block}.kp .ch .head{color:#000;background:none}body.kp{font-size:11.5pt}}
 
 /* главная */
-.kp .poster{background:var(--sky);color:#1f1512;overflow:hidden}
-.kp .poster .in{padding:clamp(14px,3vw,40px) 0 clamp(22px,3vw,40px)}
+/* Первый экран: Эльбрус фоном. --w ширина снимка 4:3, --t его сдвиг сверху. Текст начинается ниже снежного конуса (36% высоты снимка), поэтому вершины всегда открыты */
+.kp .poster{--w:150vw;--t:40px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding-top:calc(var(--t) + var(--w)*.27 + 12px);background:linear-gradient(#5285c4 0 200px,#1b2413 460px);color:#fff}
+.kp .poster img{position:absolute;z-index:-2;top:var(--t);left:50%;width:var(--w);max-width:none;height:auto;aspect-ratio:4/3;transform:translateX(-50%);-webkit-mask:linear-gradient(transparent,#000 9%,#000 78%,transparent);mask:linear-gradient(transparent,#000 9%,#000 78%,transparent)}
+.kp .poster figcaption{position:absolute;z-index:1;left:0;right:0;bottom:8px;width:min(1240px,100% - 40px);margin:auto;font-size:12.5px;line-height:1.35}.kp .poster figcaption a{color:inherit}
+.kp .poster .in{position:relative;padding:0 0 54px}.kp .poster .in::before{content:"";position:absolute;z-index:-1;inset:-56px -50vw 0;background:linear-gradient(transparent,rgba(17,24,11,.5) 90px,rgba(17,24,11,.84) 70%)}
 .kp .poster h1{font-size:min(24.5vw,170px);line-height:.79;margin-left:-.02em}
-.kp .poster .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-top:clamp(20px,3vw,40px)}
-.kp .poster p{font-size:19px;line-height:1.45;margin:0;max-width:46ch}
-/* Эльбрус виден сразу и целиком: кадр 4:3 не обрезается и помещается в экран под шапкой (--toph) */
-.kp .poster{--ph:max(240px,100svh - var(--toph,60px) - 34px)}
-.kp .poster figure{width:min(100%,var(--ph)*4/3);margin-inline:auto}.kp .poster img{aspect-ratio:4/3}
-.kp .poster figcaption{padding:6px 10px 0;font-size:13px;line-height:1.35}.kp .poster figcaption a{color:inherit}
+.kp .poster .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-top:clamp(18px,2.4vw,32px)}
+.kp .poster p{font-size:clamp(17px,1.5vw,19px);line-height:1.45;margin:0;max-width:46ch}
+@media(max-width:760px){.kp .poster .row{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:700px) and (orientation:landscape){.kp .poster{--w:100vw;--t:min(0px,100px - 13.2vw)}.kp .poster h1{font-size:min(11vw,20svh,150px)}.kp .poster h1 br{display:none}.kp .poster .in{padding-bottom:40px}}
+/* на главной шапка лежит поверх снимка, разделы открываются кнопкой */
+body:has(.view.kp.on) .top{position:absolute;inset:0 0 auto}
+body:has(.view.kp.on) .top:not(:has(.menu.open)){background:linear-gradient(rgba(12,32,66,.55),transparent);color:#fff}
+body:has(.view.kp.on) .top:not(:has(.menu.open)) :is(.menubtn,.topsearch){border-color:#fff!important}
+body:has(.view.kp.on) .menubtn{display:block}body:has(.view.kp.on) .topsearch{margin-left:auto}
+body:has(.view.kp.on) .menu:not(.open){display:none}
 .kp .ask{display:flex;gap:8px}.kp .ask input{flex:1;min-height:54px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:#1f1512;font:17px var(--text)}.kp .ask input::placeholder{color:#66574f}
 .kp .ask button{min-height:54px;padding:0 24px;border:0;border-radius:4px;background:var(--madder);color:#fff;font:600 17px var(--text);cursor:pointer}
-@media(max-width:760px){.kp .poster .row{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:700px) and (orientation:landscape){.kp .poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(24px,3vw,48px);align-items:start;padding-left:max(20px,calc((100vw - 1240px)/2))}
-.kp .poster .in{order:-1;width:auto;margin:0}.kp .poster h1{font-size:min(11vw,150px)}.kp .poster .row{grid-template-columns:minmax(0,1fr)}.kp .poster figure{margin-right:0}}
 .kp .share{display:flex;height:clamp(76px,11vw,130px);margin:22px 0 14px}.kp .share i{background:var(--f);flex:var(--v) 0 0}
 .kp ul.names{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 16px;margin:0;padding:0;list-style:none}.kp .names b{display:block;font:800 40px/1 var(--display)}.kp .names li{border-top:10px solid var(--f);padding-top:8px;font-size:16px}
 @media(max-width:760px){.kp ul.names{grid-template-columns:repeat(3,minmax(0,1fr))}}
