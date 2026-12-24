@@ -410,13 +410,14 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
     <div class="mg"><span>Путешествие</span><a href="#places">Что посмотреть</a><a href="#food">Кухня</a><a href="cuisine.html">Карачаевские рецепты</a><a href="#map">Карта</a><a href="#transport">Транспорт</a><a href="#airport">Аэропорт «Архыз»</a><a href="#gov">Учреждения</a><a href="#info">Практическая информация</a><a href="#links">Ресурсы</a></div>
   </nav>
 </header>
+<script>{const t=document.querySelector('.top'),f=()=>document.documentElement.style.setProperty('--toph',t.offsetHeight+'px');f();addEventListener('resize',f);document.fonts?.ready.then(f)}</script>
 <main>
 <div class="view kp" data-v="home">
 <section class="poster">
+  <figure id="heroPh"><img src="assets/images/c_elbrus.webp" width="1024" height="768" fetchpriority="high" alt="Эльбрус с севера, со стороны Карачаево-Черкесии: обе вершины и долина у подножия"><figcaption>Эльбрус. Фото: Александр Сорель · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Elbrus_North_195.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
   <div class="in"><h1>Карачаево-<br>Черкесия</h1>
   <div class="row"><p>Горы, народы и дороги к ним. Независимый путеводитель по республике на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса.</p>
   <form class="ask" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form></div></div>
-  <figure id="heroPh"></figure>
 </section>
 <section class="block"><div class="in"><h2>Куда поехать</h2>
   <div class="mosaic">
@@ -1549,7 +1550,7 @@ Object.keys(guides).forEach(id=>{
 
 
 /* ---------- главная: настоящие фото ---------- */
-{const hp=document.getElementById('heroPh');if(hp&&photos.c_nature){hp.innerHTML=`<img src="${photos.c_nature}" alt="${esc(photoAlt.c_nature)}"><figcaption>${credHtml('c_nature')}</figcaption>`}
+{
 const gal=[['c_dombay','Домбай','#dombay'],['u_ck','Цветочные часы, Черкесск','#cherkessk'],['u_air','Черкесск с высоты','#cherkessk'],['u_park','Осенний парк, Черкесск','#cherkessk'],['u_mosque','Мечеть, Черкесск','#cherkessk'],['c_cherkessk','Аллея Славы, Черкесск','#cherkessk'],['c_falls','Софийские водопады','#arkhyz'],['c_teberda','Долина Теберды','#teberda'],['c_lakes','Бадукские озёра','#teberda'],['c_arkhyz','Горы над Архызом','#arkhyz'],['u_temple','Северный Зеленчукский храм','#arkhyz'],['c_observatory','Телескоп БТА','#arkhyz'],['c_ratan','РАТАН-600','#places'],['c_history','Сентинский храм','#history']].filter(g=>photos[g[0]]);
 const hg=document.getElementById('homeGal');if(hg){hg.innerHTML=gal.map(([k,n,h])=>`<figure><a href="${h}"><img src="${photos[k]}" alt="${esc(photoAlt[k])}" loading="lazy"></a><figcaption><b>${esc(n)}</b><br><small>${credHtml(k)}</small></figcaption></figure>`).join('');
   document.querySelectorAll('.galnav button').forEach(b=>b.addEventListener('click',()=>hg.scrollBy({left:+b.dataset.d*hg.clientWidth*.8,behavior:'smooth'})));
