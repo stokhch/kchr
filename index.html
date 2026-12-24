@@ -384,6 +384,14 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
 .vhead h2+*{margin-top:12px}.ghero .kicker{margin-top:12px}
 .tag{color:var(--ink)!important}
 @media(max-width:360px){.bar{grid-template-columns:78px 1fr max-content}.bar .v{font-size:24px}}
+/* лента новостей */
+.news{list-style:none;margin:0;padding:0}.news li{margin:0}
+.news a{display:block;border-top:2px solid var(--ink);padding:12px 0 20px;color:var(--ink);text-decoration:none}
+.news b{display:block;font:600 18px/1.35 "Golos Text",sans-serif;text-wrap:pretty}.news a:hover b{text-decoration:underline;text-underline-offset:.18em}
+.news small{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
+#homeNews .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
+#newsList{max-width:820px}#newsList h3{margin:34px 0 12px}
+@media(max-width:600px){#homeNews li:nth-child(n+5){display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <!-- site-meta -->
@@ -410,7 +418,7 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
   <nav id="menu" class="menu" aria-label="Разделы портала">
     <a class="menusearch" href="search.html">Поиск по порталу</a>
     <div class="mg"><span>Путеводители</span><a href="#guides">Путеводители</a><a href="#cherkessk">Черкесск</a><a href="#arkhyz">Архыз</a><a href="#dombay">Домбай</a><a href="#teberda">Теберда</a><a href="#kyzylkala">Кызыл-Кала</a><a href="#uchkulan">Учкулан и Хурзук</a></div>
-    <div class="mg"><span>О республике</span><a href="#nature">Природа</a><a href="nature-karachay.html">Флора и фауна</a><a href="horse-sheep.html">Лошадь и овца</a><a href="#history">История</a><a href="alania.html">Аланы и греки</a><a href="kavkasion.html">Кавкасионский тип</a><a href="#peoples">Народы и культура</a><a href="karachays.html">Карачаевцы</a><a href="customs.html">Обычаи и семья</a><a href="crafts.html">Ремёсла и одежда</a><a href="language.html">Карачаевский язык</a><a href="#people">Известные люди</a><a href="scientists.html">Учёные</a><a href="painters.html">Художники</a><a href="patrons.html">Предприниматели и меценаты</a><a href="music.html">Музыка и танцы</a><a href="artists.html">Артисты и актёры</a><a href="sport.html">Спорт</a><a href="universities.html">Вузы</a><a href="#cities">Города</a></div>
+    <div class="mg"><span>О республике</span><a href="#news">Новости</a><a href="#nature">Природа</a><a href="nature-karachay.html">Флора и фауна</a><a href="horse-sheep.html">Лошадь и овца</a><a href="#history">История</a><a href="alania.html">Аланы и греки</a><a href="kavkasion.html">Кавкасионский тип</a><a href="#peoples">Народы и культура</a><a href="karachays.html">Карачаевцы</a><a href="customs.html">Обычаи и семья</a><a href="crafts.html">Ремёсла и одежда</a><a href="language.html">Карачаевский язык</a><a href="#people">Известные люди</a><a href="scientists.html">Учёные</a><a href="painters.html">Художники</a><a href="patrons.html">Предприниматели и меценаты</a><a href="music.html">Музыка и танцы</a><a href="artists.html">Артисты и актёры</a><a href="sport.html">Спорт</a><a href="universities.html">Вузы</a><a href="#cities">Города</a></div>
     <div class="mg"><span>Путешествие</span><a href="#places">Что посмотреть</a><a href="#food">Кухня</a><a href="cuisine.html">Карачаевские рецепты</a><a href="#map">Карта</a><a href="#transport">Транспорт</a><a href="#airport">Аэропорт «Архыз»</a><a href="#gov">Учреждения</a><a href="#info">Практическая информация</a><a href="#links">Ресурсы</a></div>
   </nav>
 </header>
@@ -423,6 +431,9 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
   <div class="row"><p>Горы, народы и дороги к ним. Независимый путеводитель по республике на северном склоне Большого Кавказа, от степных берегов Кубани до ледников Домбая и западной вершины Эльбруса.</p>
   <form class="ask" role="search" action="search.html"><input type="search" name="q" aria-label="Поиск по порталу" placeholder="Место, имя или тема"><button>Найти</button></form></div></div>
 </section>
+<section class="block" id="homeNews" style="padding-bottom:0" hidden><div class="in"><h2>Новости республики</h2>
+  <ul class="news"></ul><p><a href="#news">Все новости</a></p>
+</div></section>
 <section class="block"><div class="in"><h2>Куда поехать</h2>
   <div class="mosaic">
     <a class="tile pic w8 tall" href="#dombay"><img src="assets/images/p800.webp" alt="" loading="lazy"><b>Домбай</b><span>Легенда советского альпинизма и горных лыж</span></a>
@@ -730,6 +741,10 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
     </div>
   </div>
   <div class="note"><b>Безопасность в горах.</b> Регистрируйте групповые походы в МЧС, следите за лавинными предупреждениями зимой и не выходите на ледники без снаряжения и проводника. Погода в высокогорье меняется за час.</div>
+</div></section>
+<section class="view band" data-v="news"><div class="vhead c-night felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Новости республики</h2></div><div class="wrap">
+  <p>Заголовки из открытых лент газеты <a href="https://denresp.ru/" target="_blank" rel="noopener">«День республики»</a> и агентства <a href="https://abnews.ru/region/kcr" target="_blank" rel="noopener">«АБН24»</a>. Полный текст откроется на сайте издания. Лента обновляется автоматически несколько раз в день, портал новости не пишет и не редактирует.</p>
+  <div id="newsList"><p>Загружаем новости…</p></div>
 </div></section>
 <section class="view band" data-v="links"><div class="vhead c-wool felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Каталог информационных ресурсов</h2></div><div class="wrap">
   <p>Подборка современных сайтов о республике: новости, путеводители, наука, образование, библиотеки и справочники. Ссылки с отметкой «открывается» мы проверили 3 декабря 2026 года.</p>
@@ -1042,6 +1057,7 @@ document.getElementById('pplNow').innerHTML=pplNow.map(pcard).join('');
 const res=[
   ['Новости',[
     ['«День республики»','https://denresp.ru/','Общественно-политическая газета Карачаево-Черкесии: ежедневные новости республики, архив номеров в PDF.'],
+    ['АБН24: Карачаево-Черкесия','https://abnews.ru/region/kcr','Новости республики на сайте федерального агентства: происшествия, транспорт, погода, жизнь городов.'],
     ['Рамблер/новости: Карачаево-Черкесия','https://news.rambler.ru/KCR/','Региональная лента, собирающая свежие новости о республике из многих СМИ.']]],
   ['Путеводители и туризм',[
     ['Tripster: подробный гайд по региону','https://experience.tripster.ru/journal/articles/karachaevo-cherkesiya/','История, как добраться, что посмотреть и попробовать; обновлён в декабре 2026 года.'],
@@ -1605,7 +1621,18 @@ document.getElementById('towerCred').innerHTML=credHtml('c_mamiya2');
 {const f=['madder','night','pasture','sun','clay','wool'];
 document.getElementById('share').innerHTML=peoples.map(([,v],i)=>`<i class="c-${f[i]}" style="--v:${v}"></i>`).join('');
 document.getElementById('shareNames').innerHTML=peoples.map(([n,v],i)=>`<li class="c-${f[i]}"><b>${String(v).replace('.',',')} %</b>${esc(n)}</li>`).join('')}
-const order=[['home','Главная'],['guides','Путеводители'],['cherkessk','Черкесск'],['arkhyz','Архыз'],['dombay','Домбай'],['teberda','Теберда'],['kyzylkala','Кызыл-Кала'],['uchkulan','Учкулан и Хурзук'],['nature','Природа'],['history','История'],['peoples','Народы и культура'],['people','Известные люди'],['cities','Города'],['places','Что посмотреть'],['food','Кухня'],['map','Карта'],['transport','Транспорт'],['airport','Аэропорт «Архыз»'],['gov','Учреждения'],['info','Практическая информация'],['links','Ресурсы']];
+// Лента новостей: data/news.json собирает scripts/fetch_news.py по расписанию. Время показано московское.
+fetch('data/news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(news=>{
+  if(!news.length)throw new Error('пусто');
+  const fmtDate=o=>{const f=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',...o});return d=>f.format(d)};
+  const day=fmtDate({day:'numeric',month:'long'}),time=fmtDate({hour:'2-digit',minute:'2-digit'}),today=day(new Date()),yesterday=day(new Date(Date.now()-864e5));
+  const dayName=d=>{const s=day(d);return s===today?'Сегодня':s===yesterday?'Вчера':s};
+  const li=(n,full)=>{const d=new Date(n.date);return `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${full?dayName(d)+', ':''}${time(d)} · ${esc(n.source)}${n.note?' ('+esc(n.note)+')':''}</small></a></li>`};
+  const home=document.getElementById('homeNews');home.querySelector('ul').innerHTML=news.slice(0,6).map(n=>li(n,true)).join('');home.hidden=false;
+  const days=new Map();for(const n of news){const k=dayName(new Date(n.date));days.set(k,[...days.get(k)||[],n])}
+  document.getElementById('newsList').innerHTML=[...days].map(([k,v])=>`<h3>${k}</h3><ul class="news">${v.map(n=>li(n)).join('')}</ul>`).join('');
+}).catch(()=>{document.getElementById('newsList').innerHTML='<p>Лента сейчас не загрузилась. Свежие новости есть на сайтах изданий по ссылкам выше.</p>'});
+const order=[['home','Главная'],['guides','Путеводители'],['cherkessk','Черкесск'],['arkhyz','Архыз'],['dombay','Домбай'],['teberda','Теберда'],['kyzylkala','Кызыл-Кала'],['uchkulan','Учкулан и Хурзук'],['news','Новости'],['nature','Природа'],['history','История'],['peoples','Народы и культура'],['people','Известные люди'],['cities','Города'],['places','Что посмотреть'],['food','Кухня'],['map','Карта'],['transport','Транспорт'],['airport','Аэропорт «Архыз»'],['gov','Учреждения'],['info','Практическая информация'],['links','Ресурсы']];
 const menu=document.getElementById('menu'),mbtn=document.getElementById('menubtn'),pager=document.getElementById('pager');
 mbtn.addEventListener('click',()=>{const o=menu.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
 /* кольцо ссылок вокруг Эльбруса: берёт ссылки из меню; если все не помещаются, остаются первые по списку важности, остальные есть в меню */
