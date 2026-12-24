@@ -1,0 +1,62 @@
+/* Эффекты портала. Движение включается, только если в системе не выбрано «меньше движения»
+   и читатель не нажал «Выключить анимацию» в подвале (класс fx-off на <html>).
+   Страницы о депортации и репрессиях помечены body.quiet: там остаётся только спокойное проявление. */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+html:not(.fx-off){
+/* обложка: текст поднимается по очереди, рог раскатывается, как кошма */
+& .kp .cover>div>*{animation:fx-rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+& .kp .cover>div>:nth-child(2){animation-delay:.07s}& .kp .cover>div>:nth-child(3){animation-delay:.14s}& .kp .cover>div>:nth-child(n+4){animation-delay:.21s}
+& .kp :is(.cover.felt,.cover .felt)::after,& .vhead.felt::after{animation:fx-unroll 1.5s .15s cubic-bezier(.3,.6,.2,1) backwards}
+& .kp.quiet .cover>div>*{animation:fx-fade .9s backwards}& .kp.quiet .cover .felt::after{animation:none}
+
+/* разделы главной сменяются плавно */
+& .view.on:not([data-v=home]){animation:fx-fade .35s backwards}
+
+/* раскрытая глава проявляется; высота меняется сразу, чтобы переход по ссылке попадал точно в нужное место */
+& details[open]>:is(.txt,.in-part,div,p){animation:fx-open .45s cubic-bezier(.2,.7,.2,1)}
+& .toc[open]>nav{animation:fx-open .22s ease-out}
+
+/* то, что ещё ниже экрана: ставит и снимает effects.js */
+& .fx-wait{opacity:0}
+
+/* плитки: цветной блик и лёгкий наклон за курсором, нажатие пальцем */
+& .kp .tile{transition:transform .25s ease-out}
+& .kp:not(.quiet) .tile:active{transform:scale(.975)}
+& .kp .btn{transition:transform .2s ease-out,box-shadow .2s ease-out}
+& .kp .btn:active{transform:scale(.97)}
+& .kp .full>summary::before,& .kp .part>summary::after,& .fold>summary::after{transition:transform .3s}
+}
+
+@media(hover:hover){html:not(.fx-off) .kp:not(.quiet){
+& .tile:hover:not(:active){transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+& .tile:hover:not(.pic){background-image:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#ffffff24,#fff0)}
+& .tile.felt::after{transition:opacity .4s}& .tile.felt:hover::after{opacity:.3}
+& .btn:not(.line):hover{transform:translateY(-2px);box-shadow:0 6px 16px -8px #000a}
+}}
+
+/* движение, привязанное к прокрутке: кайма едет вбок, фото обложки медленно приближается */
+@supports(animation-timeline:view()){
+html:not(.fx-off) .kp .border{overflow:hidden}
+html:not(.fx-off) .kp .border::after{width:calc(100% + 176px);animation:fx-band linear both;animation-timeline:view()}
+html:not(.fx-off) .kp:not(.quiet) .cover figure{overflow:hidden}
+html:not(.fx-off) .kp:not(.quiet) .cover figure img{animation:fx-near linear both;animation-timeline:view();animation-range:exit}
+}
+}
+@keyframes fx-rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes fx-fade{from{opacity:0}}
+@keyframes fx-open{from{opacity:0;transform:translateY(-10px)}}
+@keyframes fx-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fx-band{to{transform:translateX(-176px)}}
+@keyframes fx-near{to{transform:scale(1.14)}}
+
+/* снег над фото Домбая и Архыза */
+.fx-snowy{position:relative}
+.fx-snow{position:absolute;left:0;top:0;pointer-events:none}
+.fx-off .fx-snow{display:none}
+
+.fx-switch{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fx-switch,.fx-snow{display:none}}
+@media print{.fx-wait{opacity:1!important}.fx-switch,.fx-snow{display:none}}
