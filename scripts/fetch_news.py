@@ -89,11 +89,15 @@ def is_vague(title):
     return len(title.split()) <= 7 and not PLACE.search(title)
 
 
-def digest(text, title):
-    """Анонс из ленты: (заголовок на замену или "", краткое содержание или ""). Все слова принадлежат изданию."""
+def clean(text):
+    """Анонс без разметки, хэштегов, ссылок и призывов подписаться."""
     text = re.sub(r"<[^>]+>", " ", unescape(text or ""))
     text = re.split(r"подписывайтесь|подпишитесь|\[…\]|\[\.\.\.\]|https?://|t\.me/|vk\.com", text, flags=re.I)[0]
-    text = re.sub(r"\s+", " ", re.sub(r"#\w+", "", text)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"#\w+", "", text)).strip()
+
+
+def digest(text, title):
+    """Из очищенного анонса: (заголовок на замену или "", краткое содержание или ""). Все слова принадлежат изданию."""
     sentences = [s if s[-1] in ".!?…" else s + "." for s in SENTENCE_END.split(text) if s]
     headline = ""
     if is_vague(title):
@@ -129,6 +133,9 @@ def parse(raw, source, now):
             "date": date.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": source["name"],
         }
+        text = clean(text)
+        if is_official(title, text):
+            item["official"] = True  # merge уберёт и прежнюю запись с этой ссылкой
         headline, summary = digest(text, title)
         if headline:
             item["headline"] = headline
@@ -140,15 +147,15 @@ def parse(raw, source, now):
     return items
 
 
-def is_official(title, summary=""):
-    return bool(OFFICIAL.search(title) or OFFICIAL_LEAD.search(summary[:60])) and not USEFUL.search(title)
+def is_official(title, text=""):
+    return bool(OFFICIAL.search(title) or OFFICIAL_LEAD.search(text[:60])) and not USEFUL.search(title)
 
 
 def merge(old, new, now):
     """Свежая запись заменяет старую с той же ссылкой; старше KEEP_DAYS и официоз не хранятся."""
     since = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_url = {i["url"]: i for i in old + new if i["date"] >= since}
-    fit = [i for i in by_url.values() if not is_official(i["title"], i.get("headline") or i.get("summary", ""))]
+    fit = [i for i in by_url.values() if not i.get("official") and not is_official(i["title"])]
     return sorted(fit, key=lambda i: (i["date"], i["url"]), reverse=True)[:KEEP_ITEMS]
 
 
