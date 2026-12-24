@@ -43,10 +43,15 @@ MOSCOW = timezone(timedelta(hours=3))
 # В анонсе официоз выдают первые слова: «Глава КЧР … провёл», «Пленарное заседание».
 OFFICIAL_LEAD = re.compile(r"\bглав[аыеу] (кчр|карачаев|республик)|темрезов|премьер|министр|депутат|парламент|заседани|совещани", re.I)
 OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
-SUMMARY_CHARS = 280
+SUMMARY_CHARS, HEADLINE_CHARS = 280, 220
+PLACE = re.compile(
+    r"\d|(?-i:[А-ЯЁ]{2,})|черкес|карачаев|архыз|домба|теберд|джегут|зеленчук|учкекен|хабез|преграда|урупск|учкулан|хурзук|"
+    r"эльбрус|кубан|кавказ|республик", re.I)
 SHORT = ("им", "ул", "пр", "гг", "св", "ст", "пос", "тыс", "млн", "руб")
 SENTENCE_END = re.compile(
-    r"(?<=[.!?…])(?<!\b\w\.)" + "".join(rf"(?<!\b{a}\.)" for a in SHORT) + r" (?=[«\"—–]?\s?[А-ЯЁA-Z\d])")
+    r"(?<=[.!?…])(?<!\b\w\.)" + "".join(rf"(?<!\b{a}\.)" for a in SHORT) + r" (?=[«\"—–]?\s?[А-ЯЁA-Z\d])"
+    # Подзаголовок без точки сливается с текстом: предлог с большой буквы начинает новую фразу.
+    r"|(?<=[а-яё]{3}) (?=(?:В|На|С|К|О|По|За|Из|От|У|Это|Он|Она|Они) [а-яё])")
 KEEP_ITEMS, KEEP_DAYS, MAX_BYTES = 80, 30, 5_000_000
 UA = {"User-Agent": "kchr-portal-news/1.0 (+https://stokhch.github.io/kchr/)"}
 
@@ -79,24 +84,36 @@ def words(text):
     return {w[:5] for w in re.findall(r"\w{4,}", text.lower())}
 
 
-def summarize(text, title):
-    """Начало анонса целыми предложениями, не длиннее SUMMARY_CHARS. Пусто, если анонса нет или он повторяет заголовок."""
+def is_vague(title):
+    """Короткий заголовок без места, числа и названия организации не говорит, что произошло."""
+    return len(title.split()) <= 7 and not PLACE.search(title)
+
+
+def digest(text, title):
+    """Анонс из ленты: (заголовок на замену или "", краткое содержание или ""). Все слова принадлежат изданию."""
     text = re.sub(r"<[^>]+>", " ", unescape(text or ""))
     text = re.split(r"подписывайтесь|подпишитесь|\[…\]|\[\.\.\.\]|https?://|t\.me/|vk\.com", text, flags=re.I)[0]
     text = re.sub(r"\s+", " ", re.sub(r"#\w+", "", text)).strip()
-    # Точка после инициала и коротких сокращений («г.», «им.», «ул.») предложение не заканчивает.
-    sentences = SENTENCE_END.split(text)
-    out = ""
+    sentences = [s if s[-1] in ".!?…" else s + "." for s in SENTENCE_END.split(text) if s]
+    headline = ""
+    if is_vague(title):
+        for n, s in enumerate(sentences[:2]):
+            # Нужна фраза с именем, местом, названием или числом, иначе она не понятнее заголовка.
+            if 30 <= len(s) <= HEADLINE_CHARS and re.search(r"\d|(?<=\s)[«\"]?[А-ЯЁ]", s):
+                headline, sentences = s.rstrip("."), sentences[n + 1:]
+                break
+    out, limit = "", SUMMARY_CHARS - len(headline)
     for s in sentences:
-        # Пересказ заголовка и «мэр сообщил…» ничего не добавляют.
-        if not out and (len(words(s) - words(title)) < 3 or re.match(r"мэр\b", s, re.I)):
+        if not out and re.match(r"мэр\b", s, re.I):  # «Мэр сообщил о заседании…» ничего не добавляет
+            break
+        if not out and len(words(s) - words(headline or title)) < 3:  # пересказ заголовка тоже
             continue
-        if out and len(out) + 1 + len(s) > SUMMARY_CHARS:
+        if len(out) + 1 + len(s) > limit:
+            if not out and not headline:
+                out = s[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—–-") + "…"
             break
         out = f"{out} {s}".strip()
-    if len(out) > SUMMARY_CHARS:
-        out = out[:SUMMARY_CHARS].rsplit(" ", 1)[0].rstrip(" ,;:—–-") + "…"
-    return out
+    return headline, out
 
 
 def parse(raw, source, now):
@@ -112,7 +129,9 @@ def parse(raw, source, now):
             "date": date.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source": source["name"],
         }
-        summary = summarize(text, title)
+        headline, summary = digest(text, title)
+        if headline:
+            item["headline"] = headline
         if summary:
             item["summary"] = summary
         if source.get("note"):
@@ -129,7 +148,7 @@ def merge(old, new, now):
     """Свежая запись заменяет старую с той же ссылкой; старше KEEP_DAYS и официоз не хранятся."""
     since = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     by_url = {i["url"]: i for i in old + new if i["date"] >= since}
-    fit = [i for i in by_url.values() if not is_official(i["title"], i.get("summary", ""))]
+    fit = [i for i in by_url.values() if not is_official(i["title"], i.get("headline") or i.get("summary", ""))]
     return sorted(fit, key=lambda i: (i["date"], i["url"]), reverse=True)[:KEEP_ITEMS]
 
 
