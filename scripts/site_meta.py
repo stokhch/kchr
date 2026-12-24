@@ -11,6 +11,7 @@ from pathlib import Path
 SITE = "https://stokhch.github.io/kchr/"
 IMAGE = "photos/dombay.jpg"
 IMAGE_ALT = "Горы над Домбаем"
+IMAGES = {"quiz.html": ("photos/quiz.jpg", "Викторина «Знаешь ли ты Карачай?»")}  # своя картинка для превью
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- site-meta -->", "<!-- /site-meta -->"
 
@@ -20,6 +21,7 @@ def head_block(name, text):
     description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text)[1])
     url = SITE if name == "index.html" else SITE + name
     esc = lambda s: html.escape(s, quote=True)
+    image, image_alt = IMAGES.get(name, (IMAGE, IMAGE_ALT))
     lines = [START]
     if name != "index.html":  # на главной иконка уже встроена
         lines += [
@@ -34,8 +36,8 @@ def head_block(name, text):
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:image" content="{SITE}{IMAGE}">',
-        f'<meta property="og:image:alt" content="{IMAGE_ALT}">',
+        f'<meta property="og:image" content="{SITE}{image}">',
+        f'<meta property="og:image:alt" content="{image_alt}">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<link rel="stylesheet" href="assets/effects.css">',
         '<script src="assets/effects.js" defer></script>',
