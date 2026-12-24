@@ -388,6 +388,7 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
 .news{list-style:none;margin:0;padding:0}.news li{margin:0}
 .news a{display:block;border-top:2px solid var(--ink);padding:12px 0 20px;color:var(--ink);text-decoration:none}
 .news b{display:block;font:600 18px/1.35 "Golos Text",sans-serif;text-wrap:pretty}.news a:hover b{text-decoration:underline;text-underline-offset:.18em}
+.news span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
 .news small{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
 #homeNews .news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
 #newsList{max-width:820px}#newsList h3{margin:34px 0 12px}
@@ -757,7 +758,7 @@ html:has(.zoom[open]){overflow:hidden}
   <div class="note"><b>Безопасность в горах.</b> Регистрируйте групповые походы в МЧС, следите за лавинными предупреждениями зимой и не выходите на ледники без снаряжения и проводника. Погода в высокогорье меняется за час.</div>
 </div></section>
 <section class="view band" data-v="news"><div class="vhead c-night felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Новости республики</h2></div><div class="wrap">
-  <p>Заголовки из открытых лент газеты <a href="https://denresp.ru/" target="_blank" rel="noopener">«День республики»</a>, агентства <a href="https://abnews.ru/region/kcr" target="_blank" rel="noopener">«АБН24»</a> и телеканала <a href="https://arkhyz24.ru/" target="_blank" rel="noopener">«Архыз 24»</a>. Полный текст откроется на сайте издания, а сюжеты «Архыз 24» на канале телекомпании в Rutube. Лента обновляется автоматически несколько раз в день, портал новости не пишет и не редактирует.</p>
+  <p>Заголовки и короткие анонсы из открытых лент газеты <a href="https://denresp.ru/" target="_blank" rel="noopener">«День республики»</a>, агентства <a href="https://abnews.ru/region/kcr" target="_blank" rel="noopener">«АБН24»</a> и телеканала <a href="https://arkhyz24.ru/" target="_blank" rel="noopener">«Архыз 24»</a>. Полный текст откроется на сайте издания, а сюжеты «Архыз 24» на канале телекомпании в Rutube. Лента обновляется автоматически несколько раз в день, портал новости не пишет и не редактирует.</p>
   <div id="newsList"><p>Загружаем новости…</p></div>
 </div></section>
 <section class="view band" data-v="links"><div class="vhead c-wool felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Каталог информационных ресурсов</h2></div><div class="wrap">
@@ -1673,7 +1674,7 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.s
   const fmtDate=o=>{const f=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',...o});return d=>f.format(d)};
   const day=fmtDate({day:'numeric',month:'long'}),time=fmtDate({hour:'2-digit',minute:'2-digit'}),today=day(new Date()),yesterday=day(new Date(Date.now()-864e5));
   const dayName=d=>{const s=day(d);return s===today?'Сегодня':s===yesterday?'Вчера':s};
-  const li=(n,full)=>{const d=new Date(n.date);return `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${full?dayName(d)+', ':''}${time(d)} · ${esc(n.source)}${n.note?' ('+esc(n.note)+')':''}</small></a></li>`};
+  const li=(n,full)=>{const d=new Date(n.date);return `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b>${n.summary?`<span>${esc(n.summary)}</span>`:''}<small>${full?dayName(d)+', ':''}${time(d)} · ${esc(n.source)}${n.note?' ('+esc(n.note)+')':''}</small></a></li>`};
   const home=document.getElementById('homeNews');
   // На главной не больше двух новостей одного издания, чтобы были видны все источники.
   const seen={},top=news.filter(n=>(seen[n.source]=(seen[n.source]||0)+1)<=2).slice(0,6);
