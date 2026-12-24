@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знаешь ли ты Карачай? Викторина · Карачаевцы</title>
+<meta name="description" content="Двенадцать вопросов об обычаях, нартах, кухне и местах Карачая. После каждого ответа короткое объяснение, а результатом можно поделиться с друзьями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="assets/portal.css">
+<style>
+/* викторина */
+.kp #game{outline:0;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+.kp .ask-head{background:var(--f);color:var(--on);--orn-at:0 0 0 62%;--tile:130px}
+.kp .ask-head .in{padding-block:16px 24px}
+.kp .ask-head small{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:500}
+.kp .pips{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 20px}
+.kp .pips i{height:8px;border:2px solid currentColor;opacity:.45}
+.kp .pips .yes{background:currentColor;opacity:1}.kp .pips .no{opacity:1;background:linear-gradient(to top right,transparent 42%,currentColor 42% 58%,transparent 58%)}.kp .pips .now{opacity:1}
+.kp .ask-head h2{font-size:clamp(34px,5.4vw,60px);outline:0;max-width:22em}
+.kp .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:start;padding-block:20px 48px}
+.kp .play figure{margin:0}.kp .play figure img{aspect-ratio:3/2;object-fit:cover;border-radius:6px}.kp .play figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.kp .opts{display:grid;gap:10px;align-content:start}
+.kp .opts button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:10px 16px;text-align:left;font:500 18px/1.3 var(--text);color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+@media(hover:hover){.kp .opts button:not([aria-disabled]):hover{background:var(--soft)}}
+.kp .opts [aria-disabled]{cursor:default;border-color:var(--line);color:var(--mute)}
+.kp .opts .right{background:var(--pasture);border-color:var(--pasture);color:#fff}.kp .opts .wrong{border-color:var(--link);color:var(--link)}
+.kp .opts span{flex:none;font-size:15px;font-weight:600}
+.kp .why{scroll-margin-bottom:16px}.kp .why h3{margin-bottom:8px}.kp .why p{font-size:18px;line-height:1.5}
+.kp .why .btns{align-items:center;gap:10px 20px}.kp .why .btn{background:var(--ink);color:var(--bg);min-width:170px}.kp .why .btns a{min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:860px){.kp .play{grid-template-columns:minmax(0,1fr)}.kp .play figure img{aspect-ratio:16/9}}
+.kp .fin{background:var(--f);color:var(--on);--orn-at:0 0 0 58%}
+.kp .fin .in{padding-block:clamp(26px,5vw,64px)}
+.kp .fin .big{display:block;font-size:clamp(120px,30vw,250px);line-height:.78;white-space:nowrap}.kp .fin .big small{font-size:.36em;margin-left:.15em}
+.kp .fin h2{font-size:clamp(46px,8vw,92px);margin:22px 0 12px;outline:0}.kp .fin p{font-size:19px;max-width:44ch}
+.kp .fin .said{margin:14px 0 0;min-height:1.6em;font-size:16px}
+.kp .rows4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kp .rows4 li{background:var(--f);color:var(--on);border-radius:6px;padding:16px;font-size:17px}.kp .rows4 b{display:block;font:800 44px/1 var(--display)}
+@media(max-width:760px){.kp .rows4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.kp .miss{list-style:none;margin:0;padding:0;max-width:760px}.kp .miss li{border-top:2px solid var(--ink);padding:14px 0}.kp .miss b{display:block;font:800 26px/1.05 var(--display);margin-bottom:6px}.kp .miss p{margin:0}
+.kp #best:empty{display:none}
+@media(prefers-reduced-motion:no-preference){html:not(.fx-off) .kp .why{animation:why .3s ease-out}@keyframes why{from{opacity:0;transform:translateY(12px)}}}
+</style>
+<!-- site-meta -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://stokhch.github.io/kchr/quiz.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Знаешь ли ты Карачай? Викторина · Карачаевцы">
+<meta property="og:description" content="Двенадцать вопросов об обычаях, нартах, кухне и местах Карачая. После каждого ответа короткое объяснение, а результатом можно поделиться с друзьями.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/quiz.html">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/quiz.jpg">
+<meta property="og:image:alt" content="Викторина «Знаешь ли ты Карачай?»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/effects.css">
+<script src="assets/effects.js" defer></script>
+<!-- /site-meta -->
+</head>
+<body id="top" class="kp">
+<header class="site"><a href="index.html#home">Карачаево-Черкесия</a><a href="karachays.html">Карачаевцы</a><a href="search.html">Поиск</a></header>
+<main>
+<div id="intro">
+<div class="hero cover field c-madder"><div><small>Карачаевцы · Викторина</small><h1>Знаешь ли ты Карачай?</h1><p>Двенадцать вопросов об обычаях, нартах, кухне и местах. После каждого ответа короткое объяснение, а в конце результат, которым можно поделиться.</p><div class="btns"><button type="button" class="btn" id="start">Начать</button></div><p id="best"></p><noscript><p>Для викторины нужен JavaScript.</p></noscript></div>
+<aside class="c-sun felt"><p>Всего вопросов сорок. Каждый раз выпадают новые двенадцать, так что играть можно не один раз.</p></aside></div>
+<section id="topics" class="block"><div class="in"><h2>Где искать ответы</h2><p class="say">Все вопросы составлены по страницам портала. Можно сначала почитать, а можно сразу проверить себя.</p>
+<div class="mosaic"><a class="tile c-madder felt w6" href="customs.html"><b>Обычаи</b><span>Свадьба, гость, старшие и дети</span></a><a class="tile c-night felt w6" href="narts.html"><b>Нарты</b><span>Герои, великаны и говорящий конь</span></a><a class="tile c-sun felt w6" href="cuisine.html"><b>Кухня</b><span>Хычыны, айран и доли за столом</span></a><a class="tile c-pasture felt w6" href="nature-karachay.html"><b>Места и природа</b><span>Горы, аулы, башни и звери</span></a></div></div></section>
+</div>
+<section id="game" tabindex="-1" aria-label="Викторина" hidden></section>
+</main>
+<footer class="foot"><a href="karachays.html">Карачаевцы</a><a href="#top">Наверх</a></footer>
+<script src="assets/portal.js"></script>
+<script>
+{
+// Вопрос: [вопрос, [верный ответ, три неверных], объяснение, страница с ответом, снимок]. Порядок ответов перемешивается при показе.
+const k=s=>`<span lang="krc">${s}</span>`;
+const TOPICS=[
+{name:'Обычаи',color:'c-madder',list:[
+['На что в карачаевском доме считалось позором наступить?',['На порог','На войлочный ковёр','На тень хозяина','На ступень крыльца'],`Порог, ${k('босагъа')}, почитали: через него не здоровались и не разговаривали. На свадьбе старшие следили, чтобы на него не наступила невеста.`,'customs.html#home'],
+['Что сын брал из отцовского дома, когда после женитьбы заводил свой?',['Горящее полено из очага','Камень из стены','Горсть земли со двора','Дверной засов'],'От этого полена он зажигал свой очаг. Такую связь семей называли родством по огню.','customs.html#home'],
+['Где был жених во время собственной свадьбы?',['В доме друга','Во главе стола','Рядом с невестой','На пастбище со стадом'],`На свадьбе он не показывался и ждал в доме друга, который назывался ${k('болуш юй')}. Раньше там жили месяцами, а в конце 1990-х обычно два-три дня.`,'customs.html#wedding'],
+['Как невеста входила в дом жениха?',['С правой ноги','С левой ноги','Спиной вперёд','На руках у свёкра'],'Над её головой держали кинжал, а у порога лежала подкова. Потом невесту осыпали зерном, орехами, конфетами и монетами.','customs.html#wedding'],
+['Кого первым укладывали в новую колыбель, чтобы малыш крепко спал?',['Кошку','Ягнёнка','Щенка','Старшего брата'],'Ей пели: пусть ребёнок будет таким же сонливым и зорким, как ты.','customs.html#birth'],
+['За что молодой невестке дарили подарки «за держание языка»?',['За молчание при родне мужа','За умение хранить рецепты','За отказ от сладкого','За самую короткую песню'],`Молчание при свёкре, свекрови и старших братьях мужа было знаком уважения. Чтобы невестка заговорила, ей делали подарки, ${k('тил тутханлыкъ')}.`,'customs.html#after'],
+['По дороге идут трое. Где место старшего?',['Посередине','Справа','Слева','На шаг позади'],'Самый младший идёт справа, средний слева. Порядок соблюдали и за столом: садились по возрасту, а не по заслугам.','customs.html#elders'],
+['Когда у гостя можно было спросить о новостях?',['После того, как его накормят','Сразу у ворот','Как только он сядет','Только перед отъездом'],'Сначала накормить, потом расспрашивать. Говорили, что гость приходит от имени Тейри, верховного божества.','customs.html#guests'],
+['Чего касалась невеста в доме мужа, чтобы стать членом семьи?',['Цепи над очагом','Седла свёкра','Колыбели мужа','Замка на воротах'],'На этой цепи висел котёл. Кемал Текеев сравнивает обряд с другим: зять становился своим, когда с него снимали смешную «козлиную шапку».','customs.html#after'],
+['Двое мужчин обменялись шапками. Что это значило?',['Они стали близкими друзьями','Они помирились после ссоры','Они договорились о свадьбе детей','Они продали друг другу коней'],`По шапке, ${k('бёрк')}, судили о мужчине, поэтому обмен шапками значил самую тесную дружбу.`,'customs.html#after']]},
+{name:'Нарты',color:'c-night',list:[
+['Искры из чьей кузницы стали звёздами?',['Дебета','Ёрюзмека','Сосурука','Алаугана'],'Небесный кузнец ковал сыновьям оружие, и искры прилипли к небу. Ноябрьские и декабрьские звездопады тоже летят из-под его молота.','narts.html#debet'],
+['Как зовут коня, который говорит, летает и плавает?',['Гемуда','Карашауай','Къызыл Фук','Ногайчик'],'На скачках Гемуда прикидывался хромой клячей, а скрывшись из виду, принимал настоящий облик и приходил первым.','narts.html#heroes'],
+['Чья дочь мудрая Сатанай?',['Солнца и Луны','Кузнеца Дебета','Морского дракона','Матери ветра'],'Дракон, владыка моря, похитил её в детстве. Она уплыла с острова на берёзовой доске, а потом научила людей варить мясо и гадать.','narts.html#heroes'],
+['Из чего родился богатырь Сосурук?',['Из камня','Из упавшей звезды','Из морской пены','Из орлиного яйца'],'Камень с берега реки разбух, и мастера обтесали его до тонкой плёнки. А из упавшей хвостатой звезды появился Ёрюзмек.','narts.html#heroes'],
+['Кто такие эмегены, с которыми воевали нарты?',['Великаны-людоеды','Подземные карлики','Крылатые кони','Духи рек'],'Они обросли шерстью, умеют говорить и пасут коз, но умом не блещут. Нарты для того и созданы, чтобы очистить от них землю.','spirits.html#beasts'],
+['Где вырос Карашауай, сильнейший из нартов?',['В расщелине ледника на Эльбрусе','На дне Чёрного моря','В кузнице Дебета','В волчьем логове'],'Вместо молока он пил воду с сосулек. Говорят, он и теперь живёт с конём Гемудой на склонах Эльбруса.','narts.html#heroes'],
+['Рыжий Фук сбежал на небо и запер там…',['Дожди','Ветер','Солнце','Птиц'],'Начался голод. Ёрюзмек надел орлиные крылья, взлетел к хрустальному дворцу и победил Фука.','narts.html#tales'],
+['Нарты улетели на небо. Что делает там Ёрюзмек, когда сверкает молния?',['Бросает аркан','Точит меч','Подковывает коня','Рубит дракона'],'Другие нарты спустились под землю, и от их битв бывают землетрясения.','narts.html#tales'],
+['Сколько сыновей было у кузнеца Дебета?',['Девятнадцать','Семь','Двенадцать','Сорок'],'Отец искал им девятнадцать сестёр, а нашёл восемнадцать. Без невесты остался старший, Алауган: младший переспорил всех братьев.','narts.html#debet'],
+['Мальчик из сказки сжал кулак, и «из камня» потекла вода. Что на самом деле было в кулаке?',['Сыр','Снег','Мокрая шерсть','Груша'],'Великан-эмеген поверил, что мальчик выжимает камни, и отнёс его к своим. Кончилось тем, что эмегены отдали ему всё своё золото.','narts.html#boy']]},
+{name:'Кухня',color:'c-sun',list:[
+['Как карачаевцы в шутку зовут тонкий балкарский хычын?',['«Бумажный»','«Лунный»','«Ленивый»','«Городской»'],`Тонкий хычын зовут ${k('къагъыт хычын')}, «бумажным». Балкарцы в ответ называют толстый карачаевский «хычыном из теста».`,'cuisine.html#hychyn'],
+['Продолжите поговорку: «Отлучи горца от веры, но не от…»',['Айрана','Хычына','Коня','Песни'],'Есть и другая поговорка: «Наша пища и лекарство — айран». Путнику его выносили в большой деревянной чашке.','cuisine.html#airan'],
+['У соседей кончились кефирные зёрна. Как они могли добыть новые, не нарушив обычай?',['Тайком унести','Купить','Попросить в подарок','Обменять на сыр'],`Дарить и продавать зёрна запрещалось. Выручал обряд ${k('гыпы урлау')}, «похищение кефира»: дурным делом это не считалось.`,'cuisine.html#airan',{src:'k_gypy.webp',alt:'Горка белых кефирных зёрен',cred:'<a href="https://commons.wikimedia.org/wiki/File:Kefirpilze.jpg">-donald-</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>'}],
+['Кому за праздничным столом подавали правую баранью лопатку?',['Старшему гостю','Жениху','Хозяйке дома','Самому младшему'],'Левую ставили перед старшим из хозяев. По обглоданной лопатке потом гадали.','cuisine.html#table'],
+['Кому отдавали бараний альчик, маленькую косточку из голени?',['Мальчикам для игры','Невесте на счастье','Гостю в дорогу','Чабану вместо платы'],'Саму голень давали молодой невестке с пожеланием детей, а альчик снимали с кости для мальчиков.','cuisine.html#table'],
+['На сколько почётных долей делили баранью тушу к празднику?',['На 16','На 4','На 7','На 40'],`Каждая доля называется ${k('юлюш')}. По ней гость сразу понимал, как его здесь уважают.`,'cuisine.html#table'],
+['Что кладут в калмыцкий чай, который любили карачаевцы?',['Молоко, соль и масло','Мёд и мяту','Барбарис и сахар','Айран и чеснок'],'По рецепту Халимат Акбаевой туда идёт ещё и чёрный перец. А к чаю подавали локъумы, пышки в масле.','cuisine.html#drinks'],
+['Почему старший за столом никогда не заканчивал есть первым?',['Чтобы успели поесть младшие','Чтобы не обидеть повара','Чтобы съесть больше всех','Чтобы не говорить тост'],'Как только он останавливался, младшие тоже должны были остановиться. Зато начинал он первым.','cuisine.html#table'],
+['Как в Карачае называли творог?',['«Русский сыр»','«Белый хлеб»','«Козий мёд»','«Летний снег»'],`По-карачаевски ${k('орус бышлакъ')}. Творог появился здесь поздно, со второй половины XIX века.`,'cuisine.html#cheese'],
+['Почему хлеб ломали руками, а не резали?',['Ему приписывали магическую силу','Ножи берегли для мяса','Он был слишком мягким','Так он дольше не черствел'],'Резать хлеб не разрешалось. Лепёшки до появления сковород пекли прямо на затухающих углях.','cuisine.html#bread']]},
+{name:'Места и природа',color:'c-pasture',list:[
+['Как карачаевцы называют эту гору?',['Минги-Тау','Къазман-Тау','Доммай-Ёлген','Къуш-Къая'],'Это Эльбрус, самая высокая гора России: 5642 метра. По одному из мифов, гора выросла из земли, которую богиня-лебедь достала со дна моря.','spirits.html#world',{src:'elbrus_flowers.webp',alt:'Двуглавая снежная гора за цветущим лугом',cred:'Фото: автор портала'}],
+['Какой зверь дал имя Домбаю?',['Зубр','Орёл','Медведь','Барс'],`${k('Доммай')} и значит «зубр». Гора Домбай-Ульген, ${k('Доммай-Ёлген')}, переводится как «убитый зубр».`,'nature-karachay.html#map'],
+['Этого зверя карачаевцы зовут джугъутур. Кто он?',['Тур','Серна','Зубр','Олень'],'Западнокавказский тур живёт только на Кавказе. По скалам он спускается прыжками в три-четыре метра.','nature-karachay.html#beasts',{src:'f_tur.webp',alt:'Два рогатых зверя на камнях',cred:'<a href="https://commons.wikimedia.org/wiki/File:Bovidae_Capra_caucasica_1.1.jpg">NasserHalaweh</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>'}],
+['Эту птицу называют джумарыкъ. Кто это?',['Горная индейка, улар','Беркут','Сокол','Глухарь'],'Взлететь с ровного места улар не может, поэтому бросается со скалы и планирует через ущелье. Его свист слышно за два-три километра.','nature-karachay.html#birds',{src:'f_ular.webp',alt:'Пёстрая серая птица среди камней',cred:'<a href="https://commons.wikimedia.org/wiki/File:Caucasian_Snowcock_Tetraogallus_caucasicus_in_Mtskheta-Mtianeti,_Georgia.jpg">Friedemann Arndt</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>'}],
+['У какого аула сливаются две реки, после чего поток называют Кубанью?',['Учкулан','Нижняя Теберда','Кызыл-Кала','Верхняя Мара'],'На восточной окраине аула сходятся Уллукам и Учкулан. Лучший вид открывается с невысокого холма рядом.','index.html#uchkulan'],
+['Как переводится название аула Кызыл-Кала?',['Красная крепость','Золотая долина','Каменный мост','Тихая вода'],'Аул стоит в верховьях Джегуты. В двух километрах от него на скале поднимается башня Гошаях-Кала высотой десять метров.','index.html#kyzylkala'],
+['Над дорогой к какому аулу стоит эта башня, Мамия-Кала?',['Хурзук','Кызыл-Кала','Хасаут','Новая Джегута'],'Трёхэтажную боевую башню путеводители относят к XIII–XIV векам. По преданию, в раствор добавляли яичную скорлупу.','index.html#uchkulan',{src:'c_mamiya2.webp',alt:'Каменная башня на скале над ущельем',cred:'<a href="https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D1%88%D0%BD%D1%8F_%D0%B1%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F_%D0%9C%D0%B0%D0%BC%D0%B8%D1%8F-%D0%9A%D0%B0%D0%BB%D0%B0_02.jpg">Kemal KOZBAEV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>'}],
+['Какой год назван в надписи об освящении Сентинского храма?',['965-й','1243-й','1578-й','1897-й'],`Греческая надпись называет точный день: 2 апреля. По-карачаевски храм зовут ${k('Сынты клиса')}, он стоит над аулом Нижняя Теберда.`,'index.html#senty',{src:'u_senty.webp',alt:'Каменный храм с круглым барабаном на краю склона',cred:'Фото: автор портала'}],
+['В черте Теберды течёт ручей Айюлю-Къулакъ. Как это перевести?',['Медвежья балка','Волчья балка','Лисьи норы','Орлиная скала'],`${k('Айю')} значит «медведь». Его именем названы четырнадцать балок, рек и полян.`,'nature-karachay.html#map'],
+['Как обычно переводят название аула Учкулан?',['Три ущелья','Три брата','Высокий мост','Солнечный склон'],`${k('Юч')} по-карачаевски «три». Здесь сходятся долины Учкулана, Уллукама и Кубани.`,'index.html#uchkulan']]}
+];
+const RANKS=[
+[12,'Тамада','c-sun','Ни одной ошибки. Правая баранья лопатка ваша по праву.'],
+[9,'Свой в ауле','c-pasture','Вы знаете и дорогу, и обычай. До тамады осталось совсем немного.'],
+[5,'Желанный гость','c-sky','Вас уже ведут к столу и сажают подальше от двери, на почётное место.'],
+[0,'Гость у ворот','c-clay','Вы постучали, и вам открыли. Впереди айран, хычыны и много историй.']];
+const PER=3,TOTAL=PER*TOPICS.length,URL_=new URL('quiz.html',location.href).href;
+const $=s=>document.querySelector(s),game=$('#game'),intro=$('#intro');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(n,d){try{return JSON.parse(localStorage.getItem(n))??d}catch(e){return d}},set(n,v){try{localStorage.setItem(n,JSON.stringify(v))}catch(e){}}};
+let round=[],at=0,marks=[],card=null;
+
+const best=()=>{const b=store.get('quiz-best',0);$('#best').textContent=b?`Ваш лучший результат: ${b} из ${TOTAL}.`:''};
+// Сначала выпадают вопросы, которых в этом браузере ещё не было. Когда тема кончается, она начинается заново.
+function deal(){
+ const seen=new Set(store.get('quiz-seen',[])),out=[];
+ TOPICS.forEach((topic,t)=>{
+  const all=mix(topic.list.map((q,i)=>({topic,q,id:t+'-'+i}))),fresh=all.filter(x=>!seen.has(x.id)),used=all.filter(x=>seen.has(x.id));
+  if(fresh.length<=PER)used.forEach(x=>seen.delete(x.id));
+  out.push(...[...fresh,...used].slice(0,PER));
+ });
+ store.set('quiz-seen',[...seen]);
+ // Темы чередуются, поэтому подряд не идут три вопроса об одном.
+ return Array.from({length:PER},(_,r)=>mix(TOPICS.map((_,t)=>out[t*PER+r]))).flat();
+}
+const top_=()=>{scrollTo({top:game.offsetTop,behavior:'instant'})};
+function start(){round=deal();at=0;marks=[];card=null;intro.hidden=true;game.hidden=false;ask()}
+
+function ask(){
+ const {topic,q:[text,answers,,,pic]}=round[at];
+ game.innerHTML=`<div class="ask-head felt ${topic.color}"><div class="in"><small><span>${topic.name}</span><span>Вопрос ${at+1} из ${TOTAL}</span></small>
+<div class="pips" aria-hidden="true">${round.map((_,i)=>`<i class="${i<at?marks[i]?'yes':'no':i===at?'now':''}"></i>`).join('')}</div><h2 tabindex="-1">${text}</h2></div></div>
+<div class="in play"><div class="opts">${pic?`<figure><img src="assets/images/${pic.src}" alt="${pic.alt}">${pic.cred?`<figcaption>${pic.cred}</figcaption>`:''}</figure>`:''}${mix(answers).map(a=>`<button type="button">${a}</button>`).join('')}</div><div class="slot" aria-live="polite"></div></div>`;
+ game.querySelectorAll('figcaption a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ for(const b of game.querySelectorAll('.opts button'))b.addEventListener('click',()=>answer(b));
+ top_();game.querySelector('h2').focus({preventScroll:true});
+}
+function answer(b){
+ if(marks.length>at)return;
+ const {id,q:[,[right],why,href]}=round[at],ok=b.textContent===right;
+ marks.push(ok);store.set('quiz-seen',[...store.get('quiz-seen',[]),id]);
+ for(const o of game.querySelectorAll('.opts button')){
+  o.setAttribute('aria-disabled','true');
+  const good=o.textContent===right;if(good||o===b){o.className=good?'right':'wrong';o.insertAdjacentHTML('beforeend',`<span>${good?'Верно':'Ваш ответ'}</span>`)}
+ }
+ game.querySelector('.now').className=ok?'yes':'no';
+ const last=at===TOTAL-1,slot=game.querySelector('.slot');
+ slot.innerHTML=`<div class="why"><h3>${ok?'Правильно':`Нет. Верный ответ: ${right}`}</h3><p>${why}</p><div class="btns"><button type="button" class="btn">${last?'Узнать результат':'Дальше'}</button><a href="${href}" target="_blank" rel="noopener">Подробнее на портале</a></div></div>`;
+ slot.querySelector('button').addEventListener('click',()=>{at++;last?finish():ask()});
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('fx-off');
+ slot.firstChild.scrollIntoView({block:'nearest',behavior:calm?'instant':'smooth'});
+}
+
+function finish(){
+ const score=marks.filter(Boolean).length,[,rank,color,line]=RANKS.find(r=>score>=r[0]);
+ if(score>store.get('quiz-best',0))store.set('quiz-best',score);
+ const missed=round.filter((_,i)=>!marks[i]);
+ game.innerHTML=`<div class="fin felt ${color}"><div class="in"><b class="big">${score}<small>из ${TOTAL}</small></b><h2 tabindex="-1">${rank}</h2><p>${line}</p>
+<div class="btns"><button type="button" class="btn" id="share">Поделиться</button><button type="button" class="btn line" id="save">Сохранить картинку</button><button type="button" class="btn line" id="again">Сыграть ещё раз</button></div><p class="said" role="status"></p></div></div>
+<div class="block"><div class="in"><h2>По темам</h2><ul class="rows4">${TOPICS.map(t=>`<li class="${t.color}"><b>${round.filter((x,i)=>x.topic===t&&marks[i]).length} из ${PER}</b>${t.name}</li>`).join('')}</ul>
+${missed.length?`<h2 class="next">Что стоит запомнить</h2><ul class="miss">${missed.map(({q})=>`<li><b>${q[0]}</b><p>${q[1][0]}. <a href="${q[3]}">Подробнее</a></p></li>`).join('')}</ul>`:''}</div></div>`;
+ const text=`Знаешь ли ты Карачай? Мой результат: ${score} из ${TOTAL}, «${rank}». Попробуй и ты: ${URL_}`,say=s=>game.querySelector('.said').textContent=s;
+ // Картинка готовится заранее: телефон разрешает «Поделиться» только сразу после нажатия.
+ card=null;const drawn=draw(score,rank,color).then(f=>card=f,()=>null);
+ $('#again').addEventListener('click',start);
+ $('#save').addEventListener('click',async()=>{
+  const f=await drawn;if(!f){say('Картинка не получилась. Можно поделиться ссылкой.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say('Картинка сохраняется в загрузки.');
+ });
+ $('#share').addEventListener('click',async()=>{
+  if(navigator.share){
+   const data=card&&navigator.canShare?.({files:[card]})?{files:[card],text}:{text};
+   try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(text);say('Текст со ссылкой скопирован. Вставьте его в сообщение другу.')}
+  catch(e){say(text)}
+ });
+ top_();game.querySelector('h2').focus({preventScroll:true});
+}
+
+// Картинка с результатом для мессенджеров, 1080 на 1350.
+async function draw(score,rank,color){
+ const face='"Sofia Sans Extra Condensed"',cv=document.createElement('canvas'),c=cv.getContext('2d'),W=cv.width=1080,H=cv.height=1350;
+ await Promise.race([Promise.all([document.fonts.load(`800 100px ${face}`,'Карачай 12'),document.fonts.load('500 40px "Golos Text"','Карачай')]),new Promise(r=>setTimeout(r,3000))]);
+ const css=getComputedStyle(game.querySelector('.fin')),bg=css.backgroundColor,on=css.color,display=`${face},"Arial Narrow",sans-serif`;
+ c.fillStyle='#b3241d';c.fillRect(0,0,W,H);
+ const horn=(x,y,s,ink,a)=>{
+  c.save();c.translate(x,y);c.scale(s/200,s/200);c.globalAlpha=a;c.strokeStyle=c.fillStyle=ink;c.lineWidth=15;
+  const p=new Path2D('M100 100V62C100 30 70 14 48 24C24 35 24 68 46 74C64 78 74 58 60 50M100 62C100 30 130 14 152 24C176 35 176 68 154 74C136 78 126 58 140 50');
+  c.stroke(p);c.translate(200,200);c.rotate(Math.PI);c.stroke(p);c.fill(new Path2D('M100 78L122 100L100 122L78 100ZM0 78L22 100L0 122ZM200 78L178 100L200 122Z'));c.restore();
+ };
+ for(let i=0;i<9;i++){horn(i*120,0,120,'#fff',1);horn(i*120,H-120,120,'#fff',1)}
+ c.fillStyle=bg;c.fillRect(0,400,W,640);
+ for(let y=0;y<3;y++)for(let x=0;x<2;x++)horn(640+x*214,400+y*214,214,on,.13);
+ // Длинная строка уменьшается, чтобы не выйти за поля.
+ const put=(s,x,y,size,font,ink,max=W-140)=>{c.fillStyle=ink;do c.font=font.replace('$',size);while(c.measureText(s).width>max&&(size-=4)>20);c.fillText(s,x,y);return c.measureText(s).width};
+ put('Знаешь ли ты',70,250,120,`800 $px ${display}`,'#fff');put('Карачай?',70,355,120,`800 $px ${display}`,'#fff');
+ const w=put(String(score),62,750,400,`800 $px ${display}`,on);put(`из ${TOTAL}`,62+w+28,750,150,`800 $px ${display}`,on);
+ put(rank,70,890,130,`800 $px ${display}`,on);
+ marks.forEach((ok,i)=>{const x=70+i*79;c.strokeStyle=c.fillStyle=on;c.lineWidth=5;c.strokeRect(x+2.5,942.5,58,44);if(ok)c.fillRect(x+2,942,59,45);else{c.beginPath();c.moveTo(x+4,986);c.lineTo(x+59,944);c.stroke()}});
+ put('А сколько наберёшь ты?',70,1120,62,`800 $px ${display}`,'#fff');put(URL_.replace(/^https?:\/\//,''),70,1180,40,'500 $px "Golos Text",sans-serif','#fff');
+ const blob=await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png'));
+ return new File([blob],'karachay-quiz.png',{type:'image/png'});
+}
+$('#start').addEventListener('click',start);best();
+}
+</script></body></html>
