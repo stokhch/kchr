@@ -1,0 +1,29 @@
+name: Лента новостей
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3,6,9,12,15,18 * * *" # с 6:17 до 21:17 по Москве, каждые три часа
+concurrency:
+  group: news
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -B scripts/fetch_news.py
+      - name: Коммит новостей
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Обновить ленту новостей"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
