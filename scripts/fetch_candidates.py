@@ -49,7 +49,7 @@ QUERIES = {
     ],
     # Блюда карачаевской и балкарской кухни.
     "food": [
-        "Хычин", "Хычины", "Khychin", "Khichin", "Hychyn", "Khychiny Caucasus", "Hıçın",
+        "Хычин", "Хычины", "Khychin", "Khichin", "Khychiny Caucasus", "Hıçın",
         "Karachay cuisine", "Balkar cuisine", "карачаевская кухня", "балкарская кухня",
         "Айран Кавказ", "Ayran glass", "kefir grains", "Шорпа", "Shorpa", "Шашлык Домбай",
         "шашлык баранина", "Lokum fried dough", "Баурсак", "Boortsog", "Калмыцкий чай",
