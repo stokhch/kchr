@@ -1,6 +1,8 @@
-"""Собирает заголовки новостей о Карачаево-Черкесии из открытых RSS-лент в data/news.json.
+"""Собирает заголовки новостей о Карачаево-Черкесии из открытых лент в data/news.json.
 
 Сохраняются только заголовок, дата, источник и ссылка: тексты и фотографии остаются на сайтах изданий.
+«Архыз 24» на своём сайте ленты не даёт и копировать материалы не разрешает, поэтому берётся
+список видео с официального канала телекомпании на Rutube; ссылка ведёт на это видео.
 Запускает .github/workflows/news.yml. Новый источник добавляется строкой в SOURCES.
 """
 import json
@@ -18,26 +20,46 @@ from pathlib import Path
 SOURCES = [
     {"name": "День республики", "feed": "https://denresp.ru/feed/", "only": r"^https://denresp\.ru/"},
     {"name": "АБН24", "feed": "https://abnews.ru/rss/type/feed", "only": r"^https://abnews\.ru/skfo/news/kcr/"},
+    {"name": "Архыз 24", "feed": "https://rutube.ru/api/video/person/539776/", "only": r"^https://rutube\.ru/video/",
+     "kind": "rutube", "note": "видео"},
 ]
+# Сюжеты новостей короче пяти с половиной минут, длиннее бывают передачи, фильмы и выпуски целиком.
+MAX_STORY_SECONDS = 330
+MOSCOW = timezone(timedelta(hours=3))
 OUT = Path(__file__).resolve().parent.parent / "data" / "news.json"
 KEEP_ITEMS, KEEP_DAYS, MAX_BYTES = 80, 30, 5_000_000
 UA = {"User-Agent": "kchr-portal-news/1.0 (+https://stokhch.github.io/kchr/)"}
 
 
-def parse(raw, source, now):
-    """Записи ленты, которые относятся к республике."""
+def read_rss(raw):
+    """Заголовок, ссылка и дата каждой записи RSS."""
     if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
         raise ValueError("в ленте есть DOCTYPE")
-    items = []
     for node in ET.fromstring(raw.strip()).iter("item"):
-        title = re.sub(r"\s+", " ", unescape(node.findtext("title") or "")).strip()
-        link = (node.findtext("link") or "").strip()
         try:
             date = parsedate_to_datetime((node.findtext("pubDate") or "").strip())
         except (TypeError, ValueError):
             continue
         if date.tzinfo is None:
             date = date.replace(tzinfo=timezone.utc)
+        yield unescape(node.findtext("title") or ""), (node.findtext("link") or "").strip(), date
+
+
+def read_rutube(raw):
+    """То же для списка видео канала на Rutube: только короткие сюжеты. Время там московское."""
+    for v in json.loads(raw)["results"]:
+        hidden = v.get("is_hidden") or v.get("is_deleted") or v.get("is_livestream")
+        if hidden or not v.get("publication_ts") or not 0 < (v.get("duration") or 0) <= MAX_STORY_SECONDS:
+            continue
+        date = datetime.fromisoformat(v["publication_ts"])
+        yield v["title"], v["video_url"], date if date.tzinfo else date.replace(tzinfo=MOSCOW)
+
+
+def parse(raw, source, now):
+    """Записи ленты, которые относятся к республике."""
+    items = []
+    for title, link, date in (read_rutube if source.get("kind") == "rutube" else read_rss)(raw):
+        title = re.sub(r"\s+", " ", title).strip()
         if not title or not re.match(source["only"], link) or date > now + timedelta(hours=1):
             continue
         item = {

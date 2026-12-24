@@ -743,7 +743,7 @@ footer{background:#241a17;box-shadow:none;color:#e9dfda}footer a{color:#fff}
   <div class="note"><b>Безопасность в горах.</b> Регистрируйте групповые походы в МЧС, следите за лавинными предупреждениями зимой и не выходите на ледники без снаряжения и проводника. Погода в высокогорье меняется за час.</div>
 </div></section>
 <section class="view band" data-v="news"><div class="vhead c-night felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Новости республики</h2></div><div class="wrap">
-  <p>Заголовки из открытых лент газеты <a href="https://denresp.ru/" target="_blank" rel="noopener">«День республики»</a> и агентства <a href="https://abnews.ru/region/kcr" target="_blank" rel="noopener">«АБН24»</a>. Полный текст откроется на сайте издания. Лента обновляется автоматически несколько раз в день, портал новости не пишет и не редактирует.</p>
+  <p>Заголовки из открытых лент газеты <a href="https://denresp.ru/" target="_blank" rel="noopener">«День республики»</a>, агентства <a href="https://abnews.ru/region/kcr" target="_blank" rel="noopener">«АБН24»</a> и телеканала <a href="https://arkhyz24.ru/" target="_blank" rel="noopener">«Архыз 24»</a>. Полный текст откроется на сайте издания, а сюжеты «Архыз 24» на канале телекомпании в Rutube. Лента обновляется автоматически несколько раз в день, портал новости не пишет и не редактирует.</p>
   <div id="newsList"><p>Загружаем новости…</p></div>
 </div></section>
 <section class="view band" data-v="links"><div class="vhead c-wool felt"><p class="crumb"><a href="#home">Главная</a></p><h2>Каталог информационных ресурсов</h2></div><div class="wrap">
@@ -1058,6 +1058,7 @@ const res=[
   ['Новости',[
     ['«День республики»','https://denresp.ru/','Общественно-политическая газета Карачаево-Черкесии: ежедневные новости республики, архив номеров в PDF.'],
     ['АБН24: Карачаево-Черкесия','https://abnews.ru/region/kcr','Новости республики на сайте федерального агентства: происшествия, транспорт, погода, жизнь городов.'],
+    ['Телеканал «Архыз 24»','https://arkhyz24.ru/','Республиканский телеканал: новости, сюжеты, передачи и программа эфира.'],
     ['Рамблер/новости: Карачаево-Черкесия','https://news.rambler.ru/KCR/','Региональная лента, собирающая свежие новости о республике из многих СМИ.']]],
   ['Путеводители и туризм',[
     ['Tripster: подробный гайд по региону','https://experience.tripster.ru/journal/articles/karachaevo-cherkesiya/','История, как добраться, что посмотреть и попробовать; обновлён в декабре 2026 года.'],
@@ -1628,7 +1629,10 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.s
   const day=fmtDate({day:'numeric',month:'long'}),time=fmtDate({hour:'2-digit',minute:'2-digit'}),today=day(new Date()),yesterday=day(new Date(Date.now()-864e5));
   const dayName=d=>{const s=day(d);return s===today?'Сегодня':s===yesterday?'Вчера':s};
   const li=(n,full)=>{const d=new Date(n.date);return `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${full?dayName(d)+', ':''}${time(d)} · ${esc(n.source)}${n.note?' ('+esc(n.note)+')':''}</small></a></li>`};
-  const home=document.getElementById('homeNews');home.querySelector('ul').innerHTML=news.slice(0,6).map(n=>li(n,true)).join('');home.hidden=false;
+  const home=document.getElementById('homeNews');
+  // На главной не больше двух новостей одного издания, чтобы были видны все источники.
+  const seen={},top=news.filter(n=>(seen[n.source]=(seen[n.source]||0)+1)<=2).slice(0,6);
+  home.querySelector('ul').innerHTML=top.map(n=>li(n,true)).join('');home.hidden=false;
   const days=new Map();for(const n of news){const k=dayName(new Date(n.date));days.set(k,[...days.get(k)||[],n])}
   document.getElementById('newsList').innerHTML=[...days].map(([k,v])=>`<h3>${k}</h3><ul class="news">${v.map(n=>li(n)).join('')}</ul>`).join('');
 }).catch(()=>{document.getElementById('newsList').innerHTML='<p>Лента сейчас не загрузилась. Свежие новости есть на сайтах изданий по ссылкам выше.</p>'});
