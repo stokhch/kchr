@@ -1,7 +1,7 @@
 """Служебные теги страниц и карта сайта.
 
 Запуск из корня репозитория после добавления страницы: python scripts/site_meta.py
-Добавляет в <head> иконку, канонический адрес и данные для превью в мессенджерах,
+Добавляет в <head> иконку, канонический адрес, данные для превью в мессенджерах и общие эффекты,
 в шапку страниц ссылку на поиск и пересобирает sitemap.xml. Повторный запуск безопасен.
 """
 import html
@@ -37,6 +37,8 @@ def head_block(name, text):
         f'<meta property="og:image" content="{SITE}{IMAGE}">',
         f'<meta property="og:image:alt" content="{IMAGE_ALT}">',
         '<meta name="twitter:card" content="summary_large_image">',
+        '<link rel="stylesheet" href="assets/effects.css">',
+        '<script src="assets/effects.js" defer></script>',
         END,
     ]
     return "\n".join(lines)
