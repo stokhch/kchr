@@ -423,6 +423,8 @@ html:has(.zoom[open]){overflow:hidden}
 <link rel="stylesheet" href="assets/effects.css">
 <script src="assets/effects.js" defer></script>
 <!-- /site-meta -->
+<link rel="stylesheet" href="assets/hero.css">
+<script src="assets/hero.js" defer></script>
 </head>
 <body>
 
@@ -1723,7 +1725,7 @@ const place=()=>{const W=post.clientWidth;if(!W)return;
   if(!P)return;
   let lo=6,hi=90;for(let i=0;i<9;i++){const m=(lo+hi)/2,Q=fit(L,m);Q?(lo=m,P=Q):hi=m}
   all.forEach(o=>o.a.hidden=!L.includes(o));
-  L.forEach((o,i)=>{o.a.style.left=P[i].x-o.w/2+'px';o.a.style.top=P[i].y-h/2+'px'});ring.classList.add('on')};
+  L.forEach((o,i)=>{const c=o.a.style;c.left=P[i].x-o.w/2+'px';c.top=P[i].y-h/2+'px';c.setProperty('--i',i);c.setProperty('--dx',(cx-P[i].x)*.45+'px');c.setProperty('--dy',(cy-P[i].y)*.45+'px')});ring.classList.add('on')};
 new ResizeObserver(place).observe(post);document.fonts?.ready.then(place)}
 const route=()=>{
   let v=location.hash.slice(1),to=null; if(!order.some(o=>o[0]===v)){to=v?document.getElementById(v):null;v=to?.closest('.view')?.dataset.v||'home'}
