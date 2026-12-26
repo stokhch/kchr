@@ -53,6 +53,11 @@ QUERIES = {
         "BTA-6 telescope", "Сентинский храм", "Elbrus north side", "Архыз горы",
         "Ярошенко Эльбрус", "Yaroshenko Teberda", "Ярошенко храм", "карачаевский танец", "lezginka", "Caucasus folk dance",
     ],
+    "better2": [
+        "Yaroshenko Elbrus", "Ярошенко Тебердинское озеро", "Nikolai Yaroshenko Caucasus", "Ярошенко Забытый храм",
+        "Озеро Каракёль Теберда", "Водопад Шумка", "Алибекский ледник", "Турье озеро",
+        "Karachay dance", "lezginka dance", "Черкесск парк Зелёный остров", "Cherkessk mosque", "РАТАН-600", "Сентинский храм",
+    ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
         "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
@@ -70,8 +75,8 @@ QUERIES = {
         "Caucasus cheese market", "Адыгейский сыр", "Boza drink", "cornbread mchadi",
     ],
 }
-LIMITS = {"food": 60, "better": 130, "kyzylkala-around": 20, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
-PER_QUERY = {"food": 5, "better": 6, "kyzylkala-around": 9}  # чтобы один запрос не занял все места
+LIMITS = {"food": 60, "better": 130, "better2": 60, "kyzylkala-around": 20, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+PER_QUERY = {"food": 5, "better": 6, "better2": 5, "kyzylkala-around": 9}  # чтобы один запрос не занял все места
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
