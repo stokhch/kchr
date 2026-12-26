@@ -52,11 +52,35 @@ html:not(.fx-off) .kp:not(.quiet) .cover figure img{animation:fx-near linear bot
 @keyframes fx-band{to{transform:translateX(-176px)}}
 @keyframes fx-near{to{transform:scale(1.14)}}
 
-/* снег над фото Домбая и Архыза */
-.fx-snowy{position:relative}
-.fx-snow{position:absolute;left:0;top:0;pointer-events:none}
-.fx-off .fx-snow{display:none}
+/* сцены на обложках: рисует scenes.js; без анимации остаётся обычная обложка */
+.fx-stage{position:relative}
+.fx-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kp .fx-stage figcaption{z-index:1}
+.kp .orn-panel[data-scene]{min-height:clamp(210px,30vw,420px)}
+.fx-strings{inset:auto 0 0;height:120px}
+.fx-strings{color:var(--m)}
+html:not(.fx-off) .kp .fx-stage[data-scene=strings]::after{display:none}
+@media(max-width:760px){.fx-strings{height:84px}}
+.fx-off .fx-scene{display:none}
 
-.fx-switch{min-height:44px;padding:0;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.fx-switch,.fx-snow{display:none}}
-@media print{.fx-wait{opacity:1!important}.fx-switch,.fx-snow{display:none}}
+/* прорисовка узора линией */
+.fx-horn{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:var(--orn-a);animation:fx-fade .3s}
+.fx-drawing::after{visibility:hidden}
+.fx-horn path{fill:none;stroke:var(--m);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1 2;animation:fx-draw 2.6s cubic-bezier(.45,.1,.3,1) backwards}
+.fx-horn circle{fill:var(--m);animation:fx-fade .6s 2s backwards}
+@keyframes fx-draw{from{stroke-dashoffset:1}}
+.kp .orn-panel.felt::after{animation-name:fx-fade!important}
+
+/* подъём на Эльбрус в панели чтения */
+.kp .ctl .in>*{flex:none}
+.kp .ctl .in>.fx-climb{flex:0 1 128px;height:36px;margin-inline:auto;overflow:visible;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:351px){.kp .ctl .fx-climb+button{margin-left:0}}
+.fx-climb .far{stroke:var(--edge)}.fx-climb .done{stroke:var(--accent);stroke-dasharray:1 2;stroke-dashoffset:1}
+.fx-climb circle{fill:var(--accent);stroke:var(--bg);stroke-width:1.5}
+.fx-climb .flag{fill:light-dark(#d3ac8b,#a18065);stroke:var(--accent);stroke-width:1.4;opacity:0;transform:scale(.2);transform-origin:98px 5px;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.fx-climb .flag.up{opacity:1;transform:none}
+@media(max-width:350px){.fx-climb{display:none}}
+
+.fx-switch{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fx-switch,.fx-scene{display:none}}
+@media print{.fx-wait{opacity:1!important}.fx-switch,.fx-scene,.fx-climb{display:none}}
