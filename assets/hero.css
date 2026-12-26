@@ -32,9 +32,6 @@
 html:not(.fx-off) .kp .poster.hs-on figure>img{translate:0 calc(var(--s,0px)*.35);will-change:translate;
  -webkit-mask:linear-gradient(transparent,#000 8%,#000 76%,transparent 84%);mask:linear-gradient(transparent,#000 8%,#000 76%,transparent 84%)}
 html:not(.fx-off) .kp .poster.hs-on::before{translate:0 calc(var(--s,0px)*.15)}
-/* ссылки кольца по очереди разлетаются от горы на свои места */
-html:not(.fx-off) .kp .ring.on a{animation:hs-ring .7s cubic-bezier(.2,.8,.25,1.12) backwards;animation-delay:calc(.15s + var(--i,0)*45ms)}
 }
-@keyframes hs-ring{from{opacity:0;translate:var(--dx,0) var(--dy,0);scale:.5}}
 @keyframes hs-drift{from{translate:-100% 0}to{translate:var(--w) 0}}
 @keyframes hs-twinkle{from{opacity:.15}}
