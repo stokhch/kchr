@@ -58,6 +58,11 @@ QUERIES = {
         "Озеро Каракёль Теберда", "Водопад Шумка", "Алибекский ледник", "Турье озеро",
         "Karachay dance", "lezginka dance", "Черкесск парк Зелёный остров", "Cherkessk mosque", "РАТАН-600", "Сентинский храм",
     ],
+    "better3": [
+        ("cat", "Paintings by Nikolai Yaroshenko"), "Yaroshenko Шат-гора", "Yaroshenko Elbrus clouds", "Ярошенко Храм Архыз",
+        ("cat", "Lezginka"), ("cat", "Dance in Karachay-Cherkessia"), "Лезгинка танец", "Горянка танец ансамбль Кавказ",
+        ("cat", "Mosques in Karachay-Cherkessia"), "Мечеть Черкесск", ("cat", "Parks in Cherkessk"), "Парк Черкесск",
+    ],
     "uchkulan": [
         ("geo", "43.455|42.087"),
         "Uchkulan", "Учкулан", 'incategory:"Uchkulan"', "Uchkulan Karachay-Cherkessia",
@@ -75,8 +80,8 @@ QUERIES = {
         "Caucasus cheese market", "Адыгейский сыр", "Boza drink", "cornbread mchadi",
     ],
 }
-LIMITS = {"food": 60, "better": 130, "better2": 60, "kyzylkala-around": 20, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
-PER_QUERY = {"food": 5, "better": 6, "better2": 5, "kyzylkala-around": 9}  # чтобы один запрос не занял все места
+LIMITS = {"food": 60, "better": 130, "better2": 60, "better3": 70, "kyzylkala-around": 20, "kyzylkala": 10, "goshayakh": 20, "uchkulan": 10, "khurzuk": 10}
+PER_QUERY = {"food": 5, "better": 6, "better2": 5, "better3": 12, "kyzylkala-around": 9}  # чтобы один запрос не занял все места
 SKIP = re.compile(
     r"trolley|tram|bus|car\b|train|locomot|ЗиУ|ЛиАЗ|ПАЗ|КАвЗ|НефАЗ|МАЗ|ГАЗ|ВАЗ|"
     r"троллейб|автобус|трамва|маршрут|поезд|portrait|портрет|coat of arms|герб|flag|флаг|"
@@ -345,6 +350,10 @@ def route():
 
 # Файлы Commons, которые уже выбраны для портала: python scripts/fetch_candidates.py final
 FINAL = {
+    "c_alibek": "File:Турье озеро и ледник Алибек.jpg",
+    "c_ratan2": "File:Ратан 600 - panoramio.jpg",
+    "c_senty3": "File:Сентинский храм 2.jpg",
+    "art_lake2": "File:Кавказ. Тебердинское озеро.jpg",
     "c_mamiya": "File:Башня боевая Мамия-Кала.jpg",
     "c_mamiya2": "File:Башня боевая Мамия-Кала 02.jpg",
     "c_kuban": "File:Река Кубань - panoramio.jpg",
@@ -371,8 +380,11 @@ def final():
     q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo", "titles": "|".join(FINAL.values()),
                                 "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920})
     pages = {p["title"]: p["imageinfo"][0] for p in json.loads(get(f"{API}?{q}"))["query"]["pages"].values() if "imageinfo" in p}
-    credits = {}
+    path = os.path.join(OUT, "final-credits.json")
+    credits = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     for name, title in FINAL.items():
+        if name in credits:  # уже скачан
+            continue
         ii = pages.get(title)
         if not ii:
             print(name, "не найден:", title)
@@ -390,7 +402,7 @@ def final():
                          "license": plain(md.get("LicenseShortName", {}).get("value")),
                          "licenseUrl": md.get("LicenseUrl", {}).get("value", ""), "page": ii.get("descriptionurl", "")}
         print(name, title, len(data) // 1024, "КБ")
-    with open(os.path.join(OUT, "final-credits.json"), "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(credits, f, ensure_ascii=False, indent=1)
 
 
