@@ -343,6 +343,57 @@ def route():
         json.dump(out, f, ensure_ascii=False)
 
 
+# Файлы Commons, которые уже выбраны для портала: python scripts/fetch_candidates.py final
+FINAL = {
+    "c_mamiya": "File:Башня боевая Мамия-Кала.jpg",
+    "c_mamiya2": "File:Башня боевая Мамия-Кала 02.jpg",
+    "c_kuban": "File:Река Кубань - panoramio.jpg",
+    "c_jilysu": "File:Вид на Эльбрус (Урочище Джылы-Су) (2).jpg",
+    "c_kr6": "File:Красногорская сторожевая крепость. Карачаево-Черкесия 11.jpg",
+    "c_kr10": "File:Красногорская сторожевая крепость. Карачаево-Черкесия 03.jpg",
+    "c_cherkessk": "File:Pobieda (Victory) Park Cherkessk.jpg",
+    "c_arkhyz": "File:Arkhyz, mountains P5090146 2350.jpg",
+    "c_dombay2": "File:Dombay peaks, Dombay-Ulgen and Dzhuguturlyuchat, Caucasus Mountains, Karachay-Cherkessia.jpg",
+    "c_belalakaya": "File:Белалакая.jpg",
+    "c_honey": "File:Medovyj vodopad 1.jpg",
+    "c_ulgen": "File:Perspective of the Dombay-Ulgen gorge in the south-eastern direction.jpg",
+    "c_gumbashi2": "File:06 На перевале Гумбаши.JPG",
+    "c_baduk": "File:Бадукские озёра, третье озеро.JPG",
+    "c_teberda2": "File:Teberda Valley, Karachay-Cherkessia.jpg",
+    "c_elbrus": "File:Эльбрус с перевала Гумбаши.JPG",
+    "c_aksaut": "File:Долина реки Аксаут.jpg"
+}
+
+
+def final():
+    """Выбранные снимки шириной 1920 px: photos/candidates/final-<имя>.jpg и final-credits.json."""
+    os.makedirs(OUT, exist_ok=True)
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo", "titles": "|".join(FINAL.values()),
+                                "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920})
+    pages = {p["title"]: p["imageinfo"][0] for p in json.loads(get(f"{API}?{q}"))["query"]["pages"].values() if "imageinfo" in p}
+    credits = {}
+    for name, title in FINAL.items():
+        ii = pages.get(title)
+        if not ii:
+            print(name, "не найден:", title)
+            continue
+        md = ii["extmetadata"]
+        time.sleep(1.5)
+        try:
+            data = get(ii.get("thumburl") or ii["url"])
+        except Exception as e:
+            print(name, "ошибка загрузки:", e)
+            continue
+        with open(os.path.join(OUT, f"final-{name}.jpg"), "wb") as f:
+            f.write(data)
+        credits[name] = {"title": title, "author": plain(md.get("Artist", {}).get("value")) or "автор не указан",
+                         "license": plain(md.get("LicenseShortName", {}).get("value")),
+                         "licenseUrl": md.get("LicenseUrl", {}).get("value", ""), "page": ii.get("descriptionurl", "")}
+        print(name, title, len(data) // 1024, "КБ")
+    with open(os.path.join(OUT, "final-credits.json"), "w", encoding="utf-8") as f:
+        json.dump(credits, f, ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
-    species() if arg == "species" else geocode() if arg == "coords" else route() if arg == "route" else main(arg)
+    species() if arg == "species" else geocode() if arg == "coords" else route() if arg == "route" else final() if arg == "final" else main(arg)
