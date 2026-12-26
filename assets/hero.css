@@ -1,0 +1,40 @@
+/* Живой первый экран главной. Слои создаёт hero.js; без него и с выключенной анимацией остаётся обычное фото.
+   Порядок снизу вверх: фото, небо с облаками, луг, лепестки и орёл, оттенок времени суток. Все слои лежат под текстом и ссылками. */
+.hs{position:absolute;z-index:-2;pointer-events:none}
+.fx-off .hs{display:none}
+@media(prefers-reduced-motion:reduce){.hs{display:none}}
+@media print{.hs{display:none}}
+
+/* небо: маска оставляет только чистое небо, поэтому облака проходят за вершинами */
+.kp .poster .hs-sky{top:0;left:50%;width:var(--w);height:calc(var(--t) + var(--w)*320/2172);transform:translateX(-53.5%);translate:0 calc(var(--s,0px)*.35);overflow:hidden;will-change:translate;
+ -webkit-mask:url(images/hero_sky.webp) 0 100%/100% calc(var(--w)*320/2172) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(var(--t) + 1px) no-repeat;
+ mask:url(images/hero_sky.webp) 0 100%/100% calc(var(--w)*320/2172) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(var(--t) + 1px) no-repeat}
+.hs-sky>*{position:absolute;inset:0}
+.hs-dawn,.hs-dusk,.hs-night{opacity:0;transition:opacity 2s}
+.hs-dawn{background:linear-gradient(#3f63ad,#7f86c4 34%,#e3a3b8 66%,#ffd3a6)}
+.hs-dusk{background:linear-gradient(#33418c,#7d4d98 34%,#e66a62 66%,#ffb95c)}
+.hs-night{background:linear-gradient(#0f2662,#254a9a 50%,#6a92dc)}
+.hs-night canvas{position:absolute;inset:0;width:100%;height:100%}
+.hs-night canvas+canvas{animation:hs-twinkle 5s ease-in-out infinite alternate}
+.kp .poster .hs-sky img{inset:auto;left:0;top:var(--y);width:var(--c);height:auto;aspect-ratio:auto;z-index:auto;transform:none;-webkit-mask:none;mask:none;animation:hs-drift var(--d) linear infinite;animation-delay:var(--at)}
+.hs-rest .hs *{animation-play-state:paused!important}
+
+/* луг: то же фото, обрезанное по краю цветов; пока страница не прокручена, стык не виден */
+.kp .poster .hs-meadow{top:var(--t);left:50%;width:var(--w);aspect-ratio:3/1;transform:translateX(-53.5%);translate:0 calc(var(--s,0px)*.15);will-change:translate;
+ --cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 667' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-5%25' width='110%25' height='110%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-30 409L250 438 500 467 700 460 950 450 1150 436 1300 420 1500 397 1650 378 1800 352 2030 326V700H-30Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--cut) 0 0/100% 100% no-repeat;mask:var(--cut) 0 0/100% 100% no-repeat}
+.kp .poster .hs-meadow img{inset:0;width:100%;height:100%;z-index:auto;transform:none}
+.hs-air{inset:0;width:100%;height:100%}
+.hs-tint{inset:0;mix-blend-mode:multiply;transition:background-color 2s}
+
+@media(prefers-reduced-motion:no-preference){
+/* горы отстают от луга, луг от заголовка */
+html:not(.fx-off) .kp .poster.hs-on figure>img{translate:0 calc(var(--s,0px)*.35);will-change:translate;
+ -webkit-mask:linear-gradient(transparent,#000 8%,#000 76%,transparent 84%);mask:linear-gradient(transparent,#000 8%,#000 76%,transparent 84%)}
+html:not(.fx-off) .kp .poster.hs-on::before{translate:0 calc(var(--s,0px)*.15)}
+/* ссылки кольца по очереди разлетаются от горы на свои места */
+html:not(.fx-off) .kp .ring.on a{animation:hs-ring .7s cubic-bezier(.2,.8,.25,1.12) backwards;animation-delay:calc(.15s + var(--i,0)*45ms)}
+}
+@keyframes hs-ring{from{opacity:0;translate:var(--dx,0) var(--dy,0);scale:.5}}
+@keyframes hs-drift{from{translate:-100% 0}to{translate:var(--w) 0}}
+@keyframes hs-twinkle{from{opacity:.15}}
