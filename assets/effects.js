@@ -1,4 +1,4 @@
-// Эффекты портала: появление при прокрутке, бегущие числа, растущие полосы, блик на плитках, снег над горами.
+// Эффекты портала: появление при прокрутке, бегущие числа, растущие полосы, блик на плитках, прорисовка узора, подъём на Эльбрус.
 // Содержимое скрывается только этим скриптом и только ниже экрана, поэтому без него страница видна целиком.
 {
 const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)'),quiet=document.body.classList.contains('quiet');
@@ -67,32 +67,37 @@ if(matchMedia('(hover:hover)').matches&&!quiet)document.addEventListener('pointe
  for(const[n,v]of[['--mx',x*100+'%'],['--my',y*100+'%'],['--ry',(x-.5)*k+'deg'],['--rx',(.5-y)*k+'deg']])t.style.setProperty(n,v);
 },{passive:true});
 
-// Снег идёт, только пока фото на экране и вкладка открыта.
-for(const id of['g-dombay','g-arkhyz']){
- const fig=document.querySelector(`#${id} .ghero .gphoto`);if(!fig)continue;
- const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.className='fx-snow';cv.setAttribute('aria-hidden','true');
- fig.classList.add('fx-snowy');fig.append(cv);
- let w=0,h=0,flakes=[],visible=false,raf=0,last=0;
- const size=()=>{
-  const img=fig.querySelector('img');if(!img?.clientWidth||!img.clientHeight)return;
-  const d=Math.min(devicePixelRatio||1,1.5);w=img.clientWidth;h=img.clientHeight;
-  cv.style.cssText=`left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${w}px;height:${h}px`;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);
-  flakes=Array.from({length:Math.min(130,Math.round(w*h/2600))},()=>{const z=Math.random();return{x:Math.random()*w,y:Math.random()*h,z,r:.8+z*2.2,p:Math.random()*7}});
+// Сцены на обложках и снег лежат в отдельном файле: он нужен не всем страницам.
+for(const[id,scene]of[['g-dombay','snow'],['g-arkhyz','snow'],['g-teberda','fog']]){const f=document.querySelector(`#${id} .ghero .gphoto`);if(f)f.dataset.scene=scene}
+if(document.querySelector('[data-scene]')){const s=document.createElement('script');s.src='assets/scenes.js';document.head.append(s)}
+
+const svg=(tag,attrs,parent)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent?.append(e);return e};
+
+// Узор на обложке прорисовывается линией. Рисунок тот же, что в --horn (portal.css); потом его сменяет обычный фон.
+if(on()&&!quiet)for(const panel of document.querySelectorAll('.orn-panel:not([data-scene])')){
+ const tile=parseFloat(getComputedStyle(panel,'::after').maskSize)||200,s=svg('svg',{class:'fx-horn','aria-hidden':'true'});
+ const p=svg('pattern',{id:'fx-horn',width:tile,height:tile,patternUnits:'userSpaceOnUse',viewBox:'0 0 200 200'},svg('defs',{},s));
+ const half=['M100 78V62C100 30 70 14 48 24C24 35 24 68 46 74C64 78 74 58 60 50','M100 62C100 30 130 14 152 24C176 35 176 68 154 74C136 78 126 58 140 50'];
+ for(const turn of[0,180])for(const d of half)svg('path',{d,pathLength:1,transform:`rotate(${turn} 100 100)`},p);
+ for(const d of['M100 78L122 100L100 122L78 100Z','M0 78L22 100L0 122','M200 78L178 100L200 122'])svg('path',{d,pathLength:1},p);
+ svg('circle',{cx:100,cy:100,r:5},p);svg('rect',{width:'100%',height:'100%',fill:'url(#fx-horn)'},s);
+ panel.classList.add('fx-drawing');panel.append(s);
+ setTimeout(()=>{panel.classList.remove('fx-drawing');s.remove()},3000);
+}
+
+// Подъём на Эльбрус: чем дальше прочитана статья, тем выше путник. На вершине появляется флажок.
+const ctl=!quiet&&document.querySelector('.ctl .in');
+if(ctl){
+ const s=svg('svg',{class:'fx-climb',viewBox:'0 0 128 36','aria-hidden':'true'}),way='M3 33L16 28L22 30L36 21L43 24L58 14L64 16L76 7Q82 13 87 11L98 5';
+ svg('path',{class:'far',d:way+'L108 14L114 20L125 32'},s);const done=svg('path',{class:'done',d:way,pathLength:1},s);
+ const flag=svg('path',{class:'flag',d:'M98 5V-5L106-2L98 1'},s),dot=svg('circle',{r:3.4},s);
+ ctl.querySelector('.toc')?.after(s);const len=done.getTotalLength();let ask=0;
+ const climb=()=>{
+  ask=0;const k=Math.min(1,Math.max(0,scrollY/Math.max(1,root.scrollHeight-innerHeight))),p=done.getPointAtLength(len*k);
+  done.style.strokeDashoffset=1-k;dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);flag.classList.toggle('up',k>.985);
  };
- const draw=now=>{
-  raf=0;if(!visible||document.hidden||!on())return;
-  const dt=Math.min(50,now-last)/1000;last=now;c.clearRect(0,0,w,h);c.fillStyle='#fff';
-  for(const f of flakes){
-   f.y+=(16+f.z*42)*dt;f.x+=(Math.sin(now/1400+f.p)*12+6)*dt;
-   if(f.y>h+4){f.y=-4;f.x=Math.random()*w}if(f.x>w+4)f.x=-4;
-   c.globalAlpha=.4+f.z*.5;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill();
-  }
-  raf=requestAnimationFrame(draw);
- };
- const wake=()=>{if(!raf&&visible&&on()){last=performance.now();raf=requestAnimationFrame(draw)}};
- new ResizeObserver(()=>{size();wake()}).observe(fig);
- new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;wake()}).observe(fig);
- document.addEventListener('visibilitychange',wake);document.addEventListener('fx',wake);
+ const plan=()=>ask||=requestAnimationFrame(climb);
+ addEventListener('scroll',plan,{passive:true});addEventListener('resize',plan);document.addEventListener('toggle',plan,true);climb();
 }
 
 const foot=document.querySelector('.foot,footer .wrap');
