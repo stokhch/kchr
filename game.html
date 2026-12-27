@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дорога на Минги-Тау: игра «три в ряд» · Карачаево-Черкесия</title>
+<meta name="description" content="Игра «три в ряд» с редкими цветами Кавказа, от лилии до первоцвета, который растёт только в Теберде. Двенадцать уровней от Черкесска до вершины Эльбруса и игра на рекорд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/portal.css?v=8">
+<style>
+.kp [hidden]{display:none!important}
+/* карта уровней */
+.kp .road{position:relative;aspect-ratio:400/500;align-self:stretch;width:100%;background:light-dark(#dcebf0,#22323b)}
+.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+.kp .road svg{position:absolute;inset:0;width:100%;height:100%}
+.kp .stops{list-style:none;margin:0;padding:0}
+.kp .stops li{position:absolute;translate:-50% -50%}
+.kp .stops button{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid light-dark(#fff,#1a2022);background:light-dark(#fcfcfa,#2b373c);color:var(--ink);font:600 19px/1 var(--text);cursor:pointer;padding:0;box-shadow:0 2px 8px #22323a33}
+.kp .stops .done{background:light-dark(#f0dfa6,#6b5d31)}
+.kp .stops .now{background:var(--accent);color:#fff}
+.kp .stops [aria-disabled]{cursor:default;background:light-dark(#e7eeef,#2a363c);color:var(--mute);box-shadow:none}
+.kp .stops small{position:absolute;top:calc(100% - 6px);left:50%;translate:-50% 0;font-size:13px;line-height:18px;letter-spacing:1px;white-space:nowrap;border-radius:9px;padding:0 6px;background:light-dark(#fcfcfa,#1a2022);color:light-dark(#8a6a14,#e6c767)}
+@media(max-width:760px){.kp .cover.start{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px) and (max-width:1000px){.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,400px)}}
+.kp .kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kp .kit li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px}
+.kp .kit .ic{width:72px;height:72px}.kp .kit b{display:block;font:500 21px/1.2 var(--display)}.kp .kit small{display:block;margin-top:4px;font-size:14px;color:var(--link);font-weight:500}.kp .kit p{margin:4px 0 0;font-size:16px;line-height:1.4}
+.kp .kit+h2{margin:clamp(40px,5vw,64px) 0 .45em}
+@media(max-width:900px){.kp .kit{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* игра */
+.kp #game{outline:0;padding:8px 0 28px}
+.kp .desk{--side:min(100vw - 16px,100svh - 214px,640px);width:min(1100px,100% - 16px);margin-inline:auto;display:grid;justify-content:center;grid-template-columns:var(--side);gap:10px}
+.kp .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kp .bar button{min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.kp .bar h2{font-size:21px;text-align:center;outline:0}
+.kp .hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--f);border-radius:14px;padding:8px 14px;min-height:76px}
+.kp .hud small{display:block;font-size:14px;line-height:1.2}.kp .hud b{font:500 30px/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.kp .hud .low b{color:light-dark(#96502f,#eab08b)}
+.kp .hud .pts{text-align:right;min-width:3.6em}
+.kp .goals{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;list-style:none;margin:0;padding:0}
+.kp .goals li{display:flex;align-items:center;gap:5px;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}.kp .goals .ic{width:36px;height:36px}
+.kp .goals .ok{color:var(--good)}
+.ic{display:block;flex:none;background:center/contain no-repeat}
+.ic.snow{border-radius:9px;background:light-dark(#fff,#c4d6de);box-shadow:inset 0 0 0 2px light-dark(#a9c4d1,#8aa8b6)}
+.kp .field2{position:relative;width:var(--side);height:var(--side);border-radius:16px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;
+ --c1:color-mix(in srgb,var(--m) 34%,var(--bg));--c2:color-mix(in srgb,var(--m) 22%,var(--bg));background:repeating-conic-gradient(var(--c1) 0 25%,var(--c2) 0 50%) 0 0/25% 25%}
+.kp .field2:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kp .field2>*{position:absolute;top:0;left:0;width:12.5%;height:12.5%;pointer-events:none}
+.kp .field2>canvas{width:100%;height:100%;z-index:5}
+.kp .ice::before{content:"";position:absolute;inset:2.5%;border-radius:20%;background:linear-gradient(135deg,transparent 46%,#ffffffb0 47% 53%,transparent 54%),light-dark(#f4fafc,#9fb8c4);box-shadow:inset 0 0 0 2px light-dark(#b9d2dd,#bfd3dc)}
+.kp .ice[data-l="2"]::before{background:radial-gradient(circle at 26% 26%,#fff 0 7%,transparent 8%),radial-gradient(circle at 74% 74%,#fff 0 7%,transparent 8%),linear-gradient(45deg,transparent 46%,#ffffffd0 47% 53%,transparent 54%),linear-gradient(135deg,transparent 46%,#ffffffd0 47% 53%,transparent 54%),light-dark(#c3dce7,#6f91a2);box-shadow:inset 0 0 0 3px light-dark(#8fb4c5,#b4cdd8)}
+.kp .cur{z-index:3;border-radius:16%;box-shadow:inset 0 0 0 3px var(--accent)}
+.kp .cur.pick{background:#ffffff66}
+.kp .p{z-index:2;will-change:translate}
+.kp .p i{position:absolute;inset:7%;background:center/contain no-repeat;filter:drop-shadow(0 1.5px 1px #22323a40)}
+.kp .p.b i{inset:14%}
+.kp .p.b::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#eef7fc 40%,#6f9fbde0 74%,#6f9fbd00 100%);animation:glow 1.1s ease-in-out infinite alternate}
+.kp .p.b::after{content:"";position:absolute;right:0;bottom:0;width:46%;height:46%;background:var(--bolt) center/contain no-repeat}
+.kp .p:is(.h,.v)::after{content:"";position:absolute;inset:2%;background:var(--wind) center/contain no-repeat;animation:glow 1.1s ease-in-out infinite alternate}
+.kp .p.v::after{rotate:90deg}
+.kp .p.sun i{animation:turn 9s linear infinite;inset:2%}
+@keyframes glow{from{opacity:.72;scale:.95}to{opacity:1;scale:1.05}}@keyframes turn{to{rotate:360deg}}
+.kp .shout{z-index:6;width:100%!important;height:auto!important;top:38%!important;text-align:center;font:600 clamp(38px,9vw,64px)/1.1 var(--display);color:light-dark(#2f3937,#fff);text-shadow:0 0 12px light-dark(#fff,#1a2022),0 0 4px light-dark(#fff,#1a2022)}
+.kp .plus{z-index:6;display:grid;place-items:center;font:600 clamp(20px,5vw,30px)/1 var(--text);color:light-dark(#2f3937,#fff);text-shadow:0 0 6px light-dark(#fff,#1a2022),0 0 3px light-dark(#fff,#1a2022)}
+.fly{position:fixed;z-index:50;pointer-events:none;top:0;left:0}
+.kp .tip{margin:0;min-height:1.6em;font-size:16px;color:var(--mute);text-align:center;max-width:none}
+@media(min-width:1000px){.kp .desk{--side:min(100svh - 100px,640px);grid-template-columns:320px var(--side);grid-template-rows:auto auto 1fr;gap:16px 28px}
+ .kp .field2{grid-column:2;grid-row:1/4}.kp .bar{flex-wrap:wrap}.kp .bar h2{order:-1;flex-basis:100%;text-align:left;font-size:32px}
+ .kp .hud{grid-template-columns:1fr 1fr;padding:20px;gap:20px}.kp .hud b{font-size:44px}.kp .goals{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:12px 22px}.kp .goals .ic{width:50px;height:50px}.kp .goals li{font-size:22px}.kp .tip{text-align:left}}
+
+/* окно уровня */
+.kp .card-box{width:min(430px,100% - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:22px;padding:26px 24px 24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 12px 60px #1a202255}
+.kp .card-box::backdrop{background:#22323a80}
+.kp .card-box h2{font-size:33px;outline:0}.kp .card-box p{margin:10px auto 0;font-size:17px;line-height:1.5}
+.kp .card-box .goals{margin:18px 0 0}.kp .card-box .goals .ic{width:52px;height:52px}.kp .card-box .goals li{font-size:22px}
+.kp .card-box .btns{justify-content:center;margin-top:22px}
+.kp .card-box .stars{font-size:52px;line-height:1.1;letter-spacing:6px;color:light-dark(#dcb74f,#e6c767);margin:0 0 6px}.kp .card-box .stars i{display:inline-block;font-style:normal}.kp .card-box .stars .no{color:var(--line)}
+.kp .card-box .fact{background:var(--f);border-radius:14px;padding:14px 16px;text-align:left;margin-top:18px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.kp :is(.p,.p i,.p::before,.p::after){animation:none!important}}
+.fx-off .kp :is(.p,.p i,.p::before,.p::after){animation:none!important}
+</style>
+<!-- site-meta -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://stokhch.github.io/kchr/game.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Дорога на Минги-Тау: игра «три в ряд» · Карачаево-Черкесия">
+<meta property="og:description" content="Игра «три в ряд» с редкими цветами Кавказа, от лилии до первоцвета, который растёт только в Теберде. Двенадцать уровней от Черкесска до вершины Эльбруса и игра на рекорд.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/game.html">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/game.jpg">
+<meta property="og:image:alt" content="Игра «Дорога на Минги-Тау»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/effects.css">
+<script src="assets/effects.js" defer></script>
+<!-- /site-meta -->
+</head>
+<body id="top" class="kp">
+<header class="site"><a href="index.html#home">Карачаево-Черкесия</a><a href="karachays.html">Карачаевцы</a><a href="search.html">Поиск</a></header>
+<main>
+<div id="intro">
+<div class="cover start field c-sky"><div><small>Игра «три в ряд»</small><h1>Дорога на Минги-Тау</h1><p>Собирайте в ряд редкие цветы Кавказа. Двенадцать уровней ведут от Черкесска до вершины Эльбруса.</p>
+<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="endless">Игра на рекорд</button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
+<div class="road"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="70" cy="70" r="26" fill="#f3dc94" opacity=".9"/>
+<path d="M0 262L60 205L112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L400 250V500H0Z" fill="light-dark(#a9c4d4,#4d6b7c)"/>
+<path d="M112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L306 182L288 204L262 176L240 206L214 184L190 216L160 184L136 206L112 176L78 188Z" fill="light-dark(#fbfdfd,#cfdfe6)"/>
+<path d="M0 290Q70 226 150 262T300 246T400 270V500H0Z" fill="light-dark(#a3c0b4,#3f5c56)"/>
+<path d="M0 370Q90 318 190 344T400 326V500H0Z" fill="light-dark(#b3cfa4,#46634a)"/>
+<path d="M0 446Q110 404 220 428T400 410V500H0Z" fill="light-dark(#cbdfb6,#54704f)"/>
+<path id="way" d="" fill="none" stroke="light-dark(#fcfcfa,#e3e7e3)" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>
+</svg><ol class="stops" aria-label="Уровни"></ol></div></div>
+<section class="block" id="rules"><div class="in"><h2>Как играть</h2><p class="say">Меняйте местами соседние фишки, чтобы три одинаковые встали в ряд. На телефоне фишку можно просто сдвинуть пальцем, на компьютере подойдут мышь или стрелки и Enter. Соберите всё, что просит уровень, пока не кончились ходы. Чем больше ходов останется, тем больше звёзд.</p>
+<ul class="kit" id="powers"></ul><h2>Какие цветы на поле</h2><p class="say">Все шесть растут в Тебердинском нацпарке. В горах их нельзя рвать, а здесь можно собирать сколько угодно.</p><ul class="kit" id="pieces"></ul><p style="margin-top:20px"><a href="nature-karachay.html">Флора и фауна Карачая</a></p>
+<details class="refs" id="sources" style="margin-top:20px"><summary style="font-weight:600;min-height:44px">Источники</summary><ol><li>Д. С. Салпагаров. <a href="https://elbrusoid.org/upload/iblock/dd6/gf8ekcogharoqsaqji75u9s1ugaass0l.pdf">Тебердинский государственный биосферный заповедник</a>: таблица 1 (виды Красной книги) и приложение 1 (эндемики Кавказа).</li><li><a href="https://bastak-eao.ru/f/krasnaya_kniga_rf_rasteniya_perechen_vidov_2023.pdf">Перечень растений Красной книги России</a>, 2023 год.</li><li>Окраска первоцвета почколистного: <a href="https://flora.kadel.cz/cb/kvCard8789.html">Rock Garden Plants</a>.</li></ol></details></div></section>
+</div>
+<section id="game" tabindex="-1" aria-label="Игра" hidden><div class="desk">
+<div class="bar"><button type="button" id="toMap">К карте</button><h2 id="where"></h2><button type="button" id="sound" aria-pressed="true">Звук</button></div>
+<div class="hud"><div id="mv"><small>Ходы</small><b></b></div><ul class="goals" id="goals"></ul><div class="pts"><small>Очки</small><b id="pts">0</b></div></div>
+<div class="field2" id="board" tabindex="0" role="application" aria-label="Поле 8 на 8. Стрелки двигают рамку, Enter берёт фишку, потом стрелка меняет её с соседней."></div>
+<p class="tip" id="tip"></p><p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
+</div></section>
+<dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
+</main>
+<footer class="foot"><a href="index.html#home">На главную</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
+<script src="assets/portal.js"></script>
+<script src="assets/match3.js"></script>
+<script>
+{
+// УРОВНИ
+// goal: сколько каких фишек собрать (номера из KINDS), snow: слои снега по клеткам, kinds: сколько видов на поле.
+// После правки уровня сыграйте его несколько раз: число ходов подобрано прогоном тысяч партий.
+const LEVELS=[
+{name:'Черкесск',color:'c-pasture',at:[56,462],kinds:5,moves:18,goal:{0:14,4:14},fact:'Столица республики начиналась как станица Баталпашинская. Нынешнее имя город носит с 1939 года.',href:'index.html#cherkessk'},
+{name:'Кызыл-Кала',color:'c-clay',at:[146,470],kinds:5,moves:20,goal:{2:20,1:20},fact:'Название аула переводится как «Красная крепость». Недалеко от него на скале стоит башня Гошаях-Кала.',href:'index.html#kyzylkala'},
+{name:'Карачаевск',color:'c-sun',at:[238,456],kinds:5,moves:20,goal:{},snow:['00000000','00000000','00111100','00111100','00111100','00111100','00000000','00000000'],fact:'Отсюда дорога уходит в Тебердинское ущелье и дальше к Домбаю. Рядом с городом стоит Шоанинский храм.',href:'index.html#cities'},
+{name:'Сентинский храм',color:'c-wool',at:[334,440],kinds:5,moves:22,goal:{3:24,0:24},snow:['00000000','00000000','00000000','00000000','00011000','00111100','01111110','00000000'],fact:'Греческая надпись называет точный день освящения храма: 2 апреля 965 года.',href:'index.html#senty'},
+{name:'Теберда',color:'c-pasture',at:[340,366],kinds:6,moves:25,goal:{1:20,2:20},fact:'В черте города течёт ручей Айюлю-Къулакъ. Это значит «Медвежья балка».',href:'nature-karachay.html#map'},
+{name:'Домбай',color:'c-sky',at:[250,374],kinds:5,moves:26,goal:{1:18},snow:['00000000','11000011','11100111','00000000','00000000','11100111','11000011','00000000'],fact:'Домбай назван в честь зубра: по-карачаевски «доммай» и есть зубр.',href:'nature-karachay.html#map'},
+{name:'Архыз',color:'c-night',at:[160,384],kinds:6,moves:26,goal:{1:20,5:20,0:20},fact:'Рядом с посёлком сохранились остатки аланского города X века с тремя храмами, а по соседству работает астрофизическая обсерватория.',href:'index.html#arkhyz'},
+{name:'Плато Бийчесын',color:'c-madder',at:[66,366],kinds:5,moves:24,goal:{2:30},snow:['00000000','01100110','01100110','00000000','00000000','01100110','01100110','00000000'],fact:'Здесь есть возвышенность Шайлыкъ-Сырты, вся в рододендронах. Их карачаевское название значит «чайная трава».',href:'nature-karachay.html'},
+{name:'Учкулан',color:'c-clay',at:[58,290],kinds:6,moves:27,goal:{3:22,5:22},snow:['00000000','00000000','00011000','00111100','00111100','00011000','00000000','00000000'],fact:'У аула, на высоте около 1340 метров, сходятся Уллукам и Учкулан. После их слияния река называется Кубанью.',href:'index.html#uchkulan'},
+{name:'Хурзук',color:'c-wool',at:[150,300],kinds:5,moves:26,goal:{},snow:['00000000','00222200','00200200','00211200','00211200','00200200','00222200','00000000'],fact:'Над дорогой к аулу стоит боевая башня Мамия-Кала. По преданию, в раствор для неё добавляли яичную скорлупу.',href:'index.html#uchkulan'},
+{name:'Джылы-Су',color:'c-pasture',at:[246,286],kinds:5,moves:28,goal:{4:30},snow:['00000000','01111110','01000010','01000010','00000000','00000000','11111111','11111111'],fact:'Здесь бьют нарзаны и горячие источники, а с дороги виден Эльбрус. Минеральная вода по-карачаевски «гара суу».',href:'index.html#uchkulan'},
+{name:'Минги-Тау',color:'c-sky',at:[250,82],kinds:5,moves:28,goal:{1:36},snow:['00000000','00011000','00122100','01222210','12222221','11111111','00000000','00000000'],fact:'Минги-Тау — карачаевское имя Эльбруса. Его высота 5642 метра, выше в России ничего нет.',href:'spirits.html#world'}];
+// КОНЕЦ
+const RECORD={name:'Игра на рекорд',color:'c-night',kinds:6,moves:30,goal:{},record:true};
+
+// Рисунки фишек, поле 64 на 64: шесть цветов Кавказа, у каждого свой цвет и силуэт, чтобы они различались и без цвета.
+// Виды и статус: Салпагаров Д. С. «Тебердинский государственный биосферный заповедник», табл. 1 и прил. 1; перечень Красной книги России 2023 года.
+const svg=(body,box='0 0 64 64')=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${body}</svg>`)}")`;
+const spin=(n,f,o=0)=>Array.from({length:n},(_,i)=>f(i*360/n+o)).join('');
+const KINDS=[
+{one:'Лилия однобратственная',tint:'#efc64f',mark:'Эндемик Кавказа',text:'Жёлтая лилия с поникшими цветками и загнутыми назад лепестками.',art:`<path d="M32 4V20" stroke="#6f9a58" stroke-width="5" stroke-linecap="round"/><g fill="#f0c445" stroke="#b88a1f" stroke-width="2" stroke-linejoin="round"><path d="M30 13C14 14 3 25 5 43C16 45 27 34 32 19Z"/><path d="M34 13C50 14 61 25 59 43C48 45 37 34 32 19Z"/><path d="M32 12C20 20 18 36 32 50C46 36 44 20 32 12Z" fill="#f9dc78"/></g><path d="M32 18V40" stroke="#d9ab35" stroke-width="2" stroke-linecap="round"/><path d="M26 44Q24 52 20 55M32 48V59M38 44Q40 52 44 55" fill="none" stroke="#b88a1f" stroke-width="2.4" stroke-linecap="round"/><g fill="#b5602c"><ellipse cx="19" cy="56" rx="4" ry="2.6" transform="rotate(-30 19 56)"/><ellipse cx="32" cy="60" rx="4" ry="2.6"/><ellipse cx="45" cy="56" rx="4" ry="2.6" transform="rotate(30 45 56)"/></g>`},
+{one:'Первоцвет почколистный',tint:'#9079cf',mark:'Красная книга России',text:'Растёт только в Тебердинском заповеднике и его окрестностях, на скалах.',art:`<g fill="#8f78d0" stroke="#5f499f" stroke-width="2" stroke-linejoin="round">${spin(5,r=>`<path d="M32 32C18 24 15 8 24 4Q29 3 32 9Q35 3 40 4C49 8 46 24 32 32Z" transform="rotate(${r} 32 32)"/>`)}</g><g stroke="#b9a8e6" stroke-width="2.4" stroke-linecap="round">${spin(5,r=>`<path d="M32 21V15" transform="rotate(${r} 32 32)"/>`)}</g><circle cx="32" cy="32" r="8.5" fill="#f8df72" stroke="#cda536" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#a98a2c"/>`},
+{one:'Пион кавказский',tint:'#dc7f9f',mark:'Красная книга России, эндемик Кавказа',text:'Крупный розовый цветок с пучком жёлтых тычинок.',art:`<g fill="#d97297" stroke="#a5446b" stroke-width="2">${spin(7,r=>`<circle cx="32" cy="16" r="12.5" transform="rotate(${r} 32 32)"/>`)}</g><g fill="#eda3bc" stroke="#c0658a" stroke-width="1.5">${spin(5,r=>`<circle cx="32" cy="23" r="9.5" transform="rotate(${r} 32 32)"/>`,36)}</g><circle cx="32" cy="32" r="10" fill="#f7d568"/><g fill="#c98d28">${spin(9,r=>`<circle cx="32" cy="24.5" r="1.9" transform="rotate(${r} 32 32)"/>`)}<circle cx="32" cy="32" r="3"/></g>`},
+{one:'Крестовник оранжевый',tint:'#ea9148',mark:'Эндемик Кавказа',text:'Похож на маленькое солнце: узкие оранжевые лепестки вокруг золотистой середины.',art:`<g fill="#ee9444" stroke="#b9601c" stroke-width="1.6">${spin(12,r=>`<path d="M32 32L27.8 11Q27.5 3 32 2.500Q36.5 3 36.2 11Z" transform="rotate(${r} 32 32)"/>`)}</g><circle cx="32" cy="32" r="11.5" fill="#f6c04a" stroke="#b9601c" stroke-width="1.5"/><g fill="#c9742a">${spin(8,r=>`<circle cx="32" cy="24.5" r="1.7" transform="rotate(${r} 32 32)"/>`)}${spin(4,r=>`<circle cx="32" cy="28.5" r="1.6" transform="rotate(${r} 32 32)"/>`,45)}</g>`},
+{one:'Мускари голубой',tint:'#5aa3d8',mark:'Красная книга России, эндемик Кавказа',text:'Его ещё зовут мышиным гиацинтом: десятки мелких цветков собраны в кисть.',art:`<path d="M32 40V62" stroke="#6f9a58" stroke-width="5" stroke-linecap="round"/><path d="M30 61C18 58 10 50 8 40C20 42 28 50 30 61ZM34 61C46 58 54 50 56 40C44 42 36 50 34 61Z" fill="#86b06c" stroke="#567d42" stroke-width="1.6" stroke-linejoin="round"/><g fill="#58a2da" stroke="#2f6c9f" stroke-width="1.7"><ellipse cx="32" cy="8" rx="5.5" ry="6"/><ellipse cx="24.5" cy="16" rx="6" ry="6.5"/><ellipse cx="39.5" cy="16" rx="6" ry="6.5"/><ellipse cx="19" cy="27" rx="6.5" ry="7"/><ellipse cx="45" cy="27" rx="6.5" ry="7"/><ellipse cx="32" cy="24" rx="7" ry="7.5"/><ellipse cx="24.5" cy="38" rx="7" ry="7.5"/><ellipse cx="39.5" cy="38" rx="7" ry="7.5"/></g><g fill="#d5ecfa"><circle cx="32" cy="28" r="2.2"/><circle cx="24.5" cy="42" r="2.2"/><circle cx="39.5" cy="42" r="2.2"/><circle cx="18.5" cy="30.5" r="2"/><circle cx="45.5" cy="30.5" r="2"/></g>`},
+{one:'Шафран долинный',tint:'#f2ead2',mark:'Красная книга России',text:'Светлый осенний крокус с тонкими лиловыми жилками.',art:`<path d="M27 48H37L35 62H29Z" fill="#dcd0e4" stroke="#8f7f9c" stroke-width="1.6" stroke-linejoin="round"/><g stroke="#8d8370" stroke-width="2" stroke-linejoin="round"><path d="M31 50C14 46 5 28 9 9C22 14 31 28 33 48Z" fill="#efe6cf"/><path d="M33 50C50 46 59 28 55 9C42 14 33 28 31 48Z" fill="#efe6cf"/><path d="M32 51C17 40 18 16 32 3C46 16 47 40 32 51Z" fill="#fffcf1"/></g><path d="M32 46V16M27.5 41Q24.5 30 28 20M36.5 41Q39.5 30 36 20M18 34Q14 27 14 19M46 34Q50 27 50 19" fill="none" stroke="#a98fc0" stroke-width="1.8" stroke-linecap="round"/><path d="M32 13L28.5 4M32 13V2M32 13L35.5 4" stroke="#e58a2e" stroke-width="3" stroke-linecap="round"/>`}];
+const SUN=svg(`<g fill="#f0b95a" stroke="#c98a34" stroke-width="1.2" stroke-linejoin="round">${Array.from({length:12},(_,i)=>`<path d="M27.5 14L32 ${i%2?3:0}L36.5 14Z" transform="rotate(${i*30} 32 32)"/>`).join('')}</g><circle cx="32" cy="32" r="18.5" fill="#fbe5a2" stroke="#c98a34" stroke-width="1.5"/>${KINDS.map((k,i)=>`<path d="M32 32L32 17A15 15 0 0 1 44.990 24.500Z" fill="${k.tint}" transform="rotate(${i*60} 32 32)"/>`).join('')}<circle cx="32" cy="32" r="6" fill="#fff8df" stroke="#c98a34" stroke-width="1.5"/>`);
+const WIND=svg(`<g fill="#fff" stroke="#3b4a4e" stroke-width="2" stroke-linejoin="round"><path d="M14 21L1 32L14 43Z"/><path d="M50 21L63 32L50 43Z"/></g><path d="M15 32H49" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>`);
+const BOLT=svg(`<path d="M37 3L12 37H28L23 61L52 25H35Z" fill="#ffe27a" stroke="#3b4a4e" stroke-width="3.5" stroke-linejoin="round"/>`);
+document.documentElement.style.setProperty('--wind',WIND);document.documentElement.style.setProperty('--bolt',BOLT);
+KINDS.forEach(k=>k.url=svg(k.art));
+const icon=k=>`<span class="ic${k==='snow'?' snow':''}"${k==='snow'?'':` style='background-image:${KINDS[k].url}'`}></span>`;
+
+const N=8,$=s=>document.querySelector(s),boardEl=$('#board'),game=$('#game'),intro=$('#intro'),box=$('#box'),root=document.documentElement;
+const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>calmQ.matches||root.classList.contains('fx-off');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+let save={stars:[],best:0,mute:false};try{save={...save,...JSON.parse(localStorage.getItem('match3'))}}catch(e){}
+const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
+const opened=()=>Math.min(LEVELS.length-1,LEVELS.findIndex((_,i)=>!save.stars[i])<0?LEVELS.length-1:LEVELS.findIndex((_,i)=>!save.stars[i]));
+
+// Звук собирается на ходу, файлов нет. Пятиступенный лад: каждая следующая волна звучит выше.
+let ac,out;
+const TONES=[262,294,330,392,440,523,587,659,784,880,1047,1175];
+function wake(){if(save.mute)return;try{if(!ac){ac=new AudioContext();out=ac.createGain();out.gain.value=.22;out.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch(e){}}
+function tone(f,at=0,len=.35,type='triangle',vol=1){
+ if(save.mute||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len);
+}
+function gust(low){
+ if(save.mute||!ac)return;const t=ac.currentTime,len=.45,buf=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(low?240:500,t);f.frequency.exponentialRampToValueAtTime(low?70:2600,t+len);g.gain.setValueAtTime(low?2.2:.9,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(g).connect(out);s.start(t);
+}
+
+// Искры, порывы ветра и лучи рисуются на холсте поверх поля.
+const cv=document.createElement('canvas'),c=cv.getContext('2d');let bits=[],rays=[],drawing=false,cell=0;
+function size(){cell=boardEl.clientWidth/N;const d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(cell*N*d);c.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{if(!game.hidden)size()});
+const mid=i=>[(i%N+.5)*cell,(Math.floor(i/N)+.5)*cell];
+function spark(i,color,n=7,power=1){
+ if(calm())return;const[x,y]=mid(i);
+ for(let j=0;j<n;j++){const a=Math.random()*6.283,v=(.03+Math.random()*.07)*cell*power;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-cell*.02,r:cell*(.04+Math.random()*.07),a,color,t:0,life:26+Math.random()*18})}
+ run();
+}
+function ray(o){if(!calm()){rays.push({t:0,...o});run()}}
+function run(){if(!drawing){drawing=true;requestAnimationFrame(paint)}}
+let last=0;
+function paint(now){
+ const k=Math.min(3,(now-last)/16.7||1);last=now;c.clearRect(0,0,cell*N,cell*N);
+ for(const r of rays){
+  r.t+=k;const p=r.t/r.life,q=1-p;c.save();c.globalAlpha=q;
+  if(r.kind==='line'){const[x,y]=mid(r.i),half=cell*N*Math.min(1,p*2.4),w=cell*.62*q;c.fillStyle='#fff';c.shadowColor='#8fb4c5';c.shadowBlur=cell*.3;r.v?c.fillRect(x-w/2,y-half,w,half*2):c.fillRect(x-half,y-w/2,half*2,w)}
+  else if(r.kind==='ring'){const[x,y]=mid(r.i);c.lineWidth=cell*.4*q;c.strokeStyle='#6f9fbd';c.beginPath();c.arc(x,y,cell*r.r*(.3+p*.9),0,7);c.stroke();c.globalAlpha=q*.5;c.fillStyle='#d9ecf6';c.fill()}
+  else{const[x,y]=mid(r.i),[u,v]=mid(r.j),e=Math.min(1,p*2.2);c.lineWidth=cell*.12*q+1;c.lineCap='round';c.strokeStyle='#e9b04a';c.beginPath();c.moveTo(x,y);c.lineTo(x+(u-x)*e,y+(v-y)*e);c.stroke()}
+  c.restore();
+ }
+ for(const b of bits){b.t+=k;b.x+=b.vx*k;b.y+=b.vy*k;b.vy+=cell*.0035*k;b.a+=.1*k;c.save();c.globalAlpha=Math.max(0,1-b.t/b.life);c.translate(b.x,b.y);c.rotate(b.a);c.fillStyle=b.color;c.beginPath();c.ellipse(0,0,b.r,b.r*.6,0,0,7);c.fill();c.restore()}
+ bits=bits.filter(b=>b.t<b.life);rays=rays.filter(r=>r.t<r.life);
+ if(bits.length||rays.length)requestAnimationFrame(paint);else{drawing=false;c.clearRect(0,0,cell*N,cell*N)}
+}
+
+// Состояние партии. run_ меняется при выходе, чтобы недоигранные анимации старой партии остановились.
+let lv=0,L=null,B=null,left=0,score=0,need={},snowLeft=0,busy=true,run_=0,els=new Map(),ice=[],cursor=27,pick=-1,idle=0,over=false,shown=0;
+const pos=(i,dy=0)=>`${i%N*100}% ${(Math.floor(i/N)+dy)*100}%`;
+const cur=document.createElement('div');cur.className='cur';cur.hidden=true;
+function move_(el,i,ms,frames,easing='ease-out'){
+ const to=pos(i),from=el.style.translate;el.style.translate=to;
+ if(calm()||!ms)return Promise.resolve();
+ return el.animate(frames||[{translate:from},{translate:to}],{duration:ms,easing}).finished.catch(()=>{});
+}
+function dress(el,p){el.className='p '+p.s;el.firstChild.style.backgroundImage=p.s==='sun'?SUN:KINDS[p.k].url}
+function addEl(p,i){const el=document.createElement('div');el.append(document.createElement('i'));dress(el,p);el.style.translate=pos(i);boardEl.append(el);els.set(p.id,el);return el}
+function layout(){
+ boardEl.replaceChildren();els.clear();ice=[];
+ B.snow.forEach((l,i)=>{if(l){const e=document.createElement('b');e.className='ice';e.dataset.l=l;e.style.translate=pos(i);boardEl.append(e);ice[i]=e}});
+ B.g.forEach((p,i)=>addEl(p,i));cur.hidden=true;boardEl.append(cur,cv);size();
+}
+function goals(where){
+ const list=Object.entries(need).map(([k,n])=>[k,n]);if(L.snow)list.push(['snow',snowLeft]);
+ where.innerHTML=L.record?'<li>Наберите побольше очков</li>':list.map(([k,n])=>{const name=k==='snow'?'Снег':KINDS[k].one;return`<li data-k="${k}" class="${n>0?'':'ok'}">${icon(k)}<span aria-label="${name}: ${n>0?'осталось '+n:'собрано'}">${n>0?n:'✓'}</span></li>`}).join('');
+}
+function hud(){const m=$('#mv');m.querySelector('b').textContent=left;m.classList.toggle('low',left<=5&&!over);goals($('#goals'))}
+function points(n){score+=n;if(calm()){shown=score;$('#pts').textContent=score;return}const tick=()=>{shown+=Math.ceil((score-shown)/6);$('#pts').textContent=shown;if(shown<score)requestAnimationFrame(tick)};if(shown<score)tick()}
+const say=t=>{$('#live').textContent=t},tip=t=>{$('#tip').textContent=t};
+
+function fly(i,k){
+ const goal=$(`#goals [data-k="${k}"] .ic`);if(calm()||!goal)return;
+ const a=boardEl.getBoundingClientRect(),b=goal.getBoundingClientRect(),el=document.createElement('span'),s=cell*.8,[x,y]=mid(i);
+ el.className='ic fly'+(k==='snow'?' snow':'');if(k!=='snow')el.style.backgroundImage=KINDS[k].url;el.style.width=el.style.height=s+'px';document.body.append(el);
+ const x0=a.left+x-s/2,y0=a.top+y-s/2,x1=b.left+b.width/2-s/2,y1=b.top+b.height/2-s/2;
+ el.animate([{translate:`${x0}px ${y0}px`,scale:1},{translate:`${x0+(x1-x0)*.3+(Math.random()-.5)*cell}px ${y0+(y1-y0)*.35}px`,scale:1.1,offset:.4},{translate:`${x1}px ${y1}px`,scale:b.width/s,opacity:.8}],{duration:520+Math.random()*160,easing:'ease-in'}).finished.finally(()=>{el.remove();$(`#goals [data-k="${k}"] .ic`)?.animate([{scale:1.25},{scale:1}],180)});
+}
+function shout(text){
+ const e=document.createElement('div');e.className='shout';e.textContent=text;boardEl.append(e);
+ if(calm()){setTimeout(()=>e.remove(),700);return}
+ e.animate([{opacity:0,scale:.5},{opacity:1,scale:1.08,offset:.25},{opacity:1,scale:1,offset:.7},{opacity:0,scale:1,translate:'0 -30%'}],{duration:1000,easing:'ease-out'}).finished.finally(()=>e.remove());
+}
+// Показывает одну волну, которую посчитал Match3.burst.
+async function show(w,chain,me){
+ const grow=w.fx.find(f=>f.grow);
+ if(grow){for(const[i,s]of grow.grow){const q=w.cleared.find(x=>x.i===i),el=q&&els.get(q.id);if(el&&q.k>=0)dress(el,{k:q.k,s})}}
+ for(const f of w.fx){
+  if(f.type==='h'||f.type==='v')ray({kind:'line',i:f.at,v:f.type==='v',life:24});
+  else if(f.type==='b')ray({kind:'ring',i:f.at,r:f.r+.8,life:28});
+  else for(const j of f.to)ray({kind:'beam',i:f.at,j,life:30});
+ }
+ if(w.fx.length){gust(w.fx.some(f=>f.type==='b'));if(!calm())navigator.vibrate?.(w.fx.length>1?40:20)}
+ const sunny=w.fx.some(f=>f.type==='sun');if(sunny)TONES.slice(2,10).forEach((f,i)=>tone(f,i*.045,.4,'sine',.7));
+ if((sunny||grow)&&!calm())await wait(grow?380:180);if(me!==run_)return;
+ const t=TONES[Math.min(TONES.length-3,chain-1)];tone(t);tone(TONES[Math.min(TONES.length-1,chain+1)],.05,.3,'sine',.6);
+ const base=w.cleared.length*10*chain;points(base);
+ let sx=0,sy=0;
+ for(const q of w.cleared){
+  const el=els.get(q.id);els.delete(q.id);const[x,y]=mid(q.i);sx+=x;sy+=y;
+  spark(q.i,q.k<0?'#f0b95a':KINDS[q.k].tint,w.cleared.length>24?4:7);
+  if(need[q.k]>0){need[q.k]--;fly(q.i,q.k);el.remove()}
+  else if(calm())el.remove();
+  else el.animate([{scale:1},{scale:1.15,offset:.25},{scale:0,opacity:.3}],{duration:210,easing:'ease-in',fill:'forwards'}).finished.finally(()=>el.remove());
+ }
+ for(const i of w.melted){snowLeft--;spark(i,'#ffffff',6,1.2);if(B.snow[i])ice[i].dataset.l=B.snow[i];else{ice[i].remove();ice[i]=null}}
+ if(w.melted.length)tone(1568,.03,.18,'sine',.35);
+ hud();
+ if(!calm()){
+  const e=document.createElement('div');e.className='plus';e.textContent='+'+base;boardEl.append(e);
+  const n=w.cleared.length,x=Math.min(6.4,Math.max(.6,sx/n/cell-.5))*100,y=(sy/n/cell-.5)*100;
+  e.animate([{translate:`${x}% ${y}%`,opacity:1},{translate:`${x}% ${y-70}%`,opacity:0}],{duration:850,easing:'ease-out'}).finished.finally(()=>e.remove());
+ }
+ if(chain===3)shout('Красиво!');else if(chain===5)shout('Вот это да!');else if(chain===7)shout('Лавина!');
+ for(const b of w.born){const el=addEl(b,b.i);tone(TONES[8],.08,.5,'triangle',.8);if(!calm())el.animate([{scale:0},{scale:1.25,offset:.6},{scale:1}],{duration:280,easing:'ease-out'})}
+ if(!calm())await wait(190);else await wait(120);
+ if(me!==run_)return;
+ // born уже учтён в falls: движок сначала ставит усиление, потом роняет.
+ const drop=[];
+ for(const f of[...w.falls.map(f=>({...f,el:els.get(f.id),dy:-f.rows})),...w.fresh.map(f=>({...f,el:addEl(f,f.to),dy:-f.rows}))]){
+  const ms=150+70*Math.min(6,f.rows);
+  drop.push(move_(f.el,f.to,ms,[{translate:pos(f.to,f.dy),easing:'cubic-bezier(.45,0,.9,.6)'},{translate:pos(f.to),scale:'1 1',offset:.8},{translate:pos(f.to,.04),scale:'1.06 .93',offset:.9},{translate:pos(f.to),scale:'1 1'}]));
+ }
+ await Promise.all(drop);
+}
+const won=()=>!L.record&&snowLeft<=0&&Object.values(need).every(n=>n<=0);
+async function tryMove(a,b){
+ if(busy||over)return;const me=run_;busy=true;quietHint();setPick(-1);
+ const ea=els.get(B.g[a].id),eb=els.get(B.g[b].id),w=B.swap(a,b);
+ if(!w){
+  tone(170,0,.16,'sine',.8);say('Так ходить нельзя: ряд не получится.');
+  if(!calm()){ea.style.zIndex=3;await Promise.all([[ea,a,b],[eb,b,a]].map(([e,i,j])=>e.animate([{translate:pos(i)},{translate:pos(j),offset:.45},{translate:pos(i)}],{duration:260,easing:'ease-in-out'}).finished.catch(()=>{})));ea.style.zIndex=''}
+  if(me===run_){busy=false;hintLater()}return;
+ }
+ left--;hud();tone(520,0,.08,'sine',.4);tip('');
+ await Promise.all([move_(ea,b,140),move_(eb,a,140)]);if(me!==run_)return;
+ await waves(w,me);if(me!==run_)return;
+ if(won())return finish(me);
+ if(left<=0){over=true;hud();await wait(350);if(me===run_)lose();return}
+ if(!B.moves().length){tip('Ходов не осталось, фишки перемешались.');await mixUp();if(me!==run_)return}
+ say(`Очки: ${score}. Осталось ходов: ${left}.`);busy=false;hintLater();
+}
+async function waves(w,me){for(let n=1;w;n++){await show(w,n,me);if(me!==run_)return;w=B.next()}}
+async function mixUp(){B.shuffle();gust();const jobs=B.g.map((p,i)=>{const el=els.get(p.id);dress(el,p);return move_(el,i,450,null,'ease-in-out')});await Promise.all(jobs)}
+// Победа: оставшиеся ходы превращаются в порывы ветра и приносят очки.
+async function finish(me){
+ over=true;const spare=left,stars=spare>=L.moves*.25?3:spare>=L.moves*.1?2:1;
+ save.stars[lv]=Math.max(save.stars[lv]||0,stars);keep();
+ if(spare||B.charged().length){
+  shout('Салют!');if(!calm())await wait(650);if(me!==run_)return;
+  for(const[i,s]of B.salute(Math.min(spare,12))){dress(els.get(B.g[i].id),{...B.g[i],s});left--;hud();tone(TONES[4+left%6],0,.2);spark(i,'#fff',5);if(!calm())await wait(80);if(me!==run_)return}
+  left=0;hud();await waves(B.burst(B.charged()),me);if(me!==run_)return;
+ }
+ [5,6,8,10].forEach((n,i)=>tone(TONES[n],i*.12,.6));
+ const top=lv===LEVELS.length-1;
+ card(`<p class="stars" role="img" aria-label="Звёзд: ${stars} из 3">${[1,2,3].map(i=>`<i class="${i>stars?'no':''}">★</i>`).join('')}</p><h2 id="boxT">${top?'Вы на вершине!':'Уровень пройден'}</h2><p>${score.toLocaleString('ru')} ${plural(score,'очко','очка','очков')}. ${spare?`В запасе ${plural(spare,'оставался','оставалось','оставалось')} ${spare} ${plural(spare,'ход','хода','ходов')}.`:'Последний ход решил всё.'}</p><p class="fact ${L.color}">${L.fact} <a href="${L.href}" target="_blank" rel="noopener">Подробнее</a></p>`,
+  [top?['Поделиться',()=>share('Я на вершине Минги-Тау! Попробуй и ты пройти все двенадцать уровней:'),true]:['Дальше',()=>open_(lv+1)],['Ещё раз',()=>open_(lv)],['К карте',toMap]],toMap);
+ if(!calm()){box.querySelectorAll('.stars i:not(.no)').forEach((s,i)=>{s.animate([{scale:0,rotate:'-40deg'},{scale:1.35,offset:.6},{scale:1}],{duration:420,delay:150+i*200,fill:'backwards',easing:'ease-out'})})}
+}
+function lose(){
+ if(L.record){
+  const fresh=score>save.best;if(fresh){save.best=score;keep();[5,6,8,10].forEach((n,i)=>tone(TONES[n],i*.12,.6))}
+  card(`<h2 id="boxT">${fresh?'Новый рекорд!':'Ходы закончились'}</h2><p class="stars" style="font:500 52px/1.2 var(--display);letter-spacing:0">${score.toLocaleString('ru')}</p><p>${fresh?'Это ваш лучший результат.':`Ваш рекорд: ${save.best.toLocaleString('ru')}.`}</p>`,[['Ещё раз',()=>open_(-1)],['Поделиться',()=>share(`Мой результат в игре «Дорога на Минги-Тау»: ${score.toLocaleString('ru')}. Побьёшь?`),true],['К карте',toMap]],toMap);
+ }else{
+  tone(330,0,.4);tone(262,.18,.6);
+  card(`<h2 id="boxT">Ходы закончились</h2><p>Осталось собрать:</p><ul class="goals"></ul>`,[['Ещё раз',()=>open_(lv)],['К карте',toMap]],toMap);goals(box.querySelector('.goals'));box.querySelectorAll('.ok').forEach(e=>e.remove());
+ }
+}
+let esc_=null;
+function card(html,buttons,onEsc){
+ box.innerHTML=html+'<div class="btns"></div>';esc_=onEsc;
+ buttons.forEach(([t,fn,stay],i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i?' line':'');b.textContent=t;b.addEventListener('click',()=>{wake();if(!stay)box.close();fn(b)});box.lastChild.append(b)});
+ if(!box.open)box.showModal();box.querySelector('.btn').focus();
+ if(!calm())box.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'ease-out'});
+}
+box.addEventListener('cancel',e=>{e.preventDefault();box.close();esc_?.()});
+async function share(text){
+ const url=new URL('game.html',location.href).href,b=[...box.querySelectorAll('.btn')].find(x=>x.textContent==='Поделиться');
+ if(navigator.share)try{await navigator.share({text:`${text} ${url}`});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(`${text} ${url}`);if(b)b.textContent='Ссылка скопирована'}catch(e){if(b)b.textContent=url}
+}
+
+function open_(n){
+ wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];B=new Match3({kinds:L.kinds,snow:(L.snow||[]).join('')});
+ left=L.moves;score=shown=0;need={...L.goal};snowLeft=B.snow.reduce((a,b)=>a+b,0);over=false;busy=true;pick=-1;cursor=27;quietHint();bits=[];rays=[];
+ if(game.hidden){intro.hidden=true;game.hidden=false;if(history.state!=='play')history.pushState('play','')}
+ $('.hud').className='hud '+L.color;boardEl.className='field2 '+L.color;$('#where').textContent=L.name;$('#pts').textContent=0;tip('');
+ layout();hud();scrollTo({top:Math.max(0,game.offsetTop),behavior:'instant'});
+ const go=()=>{const me=run_;busy=false;boardEl.focus({preventScroll:true});if(n===0&&!save.stars[0]){tip('Сдвиньте фишку к соседней так, чтобы три одинаковые встали в ряд.');idle=setTimeout(()=>hint(me),1500)}else hintLater()};
+ card(L.record?`<h2 id="boxT">Игра на рекорд</h2><p>Тридцать ходов и все шесть цветов. Чем длиннее цепочка, тем дороже каждый цветок.</p>`:`<p style="margin:0">Уровень ${n+1} из ${LEVELS.length}</p><h2 id="boxT">${L.name}</h2><ul class="goals"></ul><p>${L.snow?`Чтобы растопить снег, соберите ряд прямо на нём.${/2/.test(L.snow.join(''))?' Толстый снег тает за два раза.':''} `:''}На всё ${L.moves} ${plural(L.moves,'ход','хода','ходов')}.</p>`,[['Начать',go],['К карте',toMap]],go);
+ if(!L.record)goals(box.querySelector('.goals'));
+}
+function toMap(){if(history.state==='play')history.back();else home()}
+function home(){run_++;quietHint();if(box.open)box.close();game.hidden=true;intro.hidden=false;map();scrollTo({top:0,behavior:'instant'})}
+addEventListener('popstate',()=>{if(history.state==='play'){if(game.hidden)history.back()}else if(!game.hidden)home()});
+if(history.state==='play')history.replaceState(null,'');
+
+// Подсказка: через несколько секунд раздумий качается пара, которой можно сходить.
+let nudged=[];
+function quietHint(){clearTimeout(idle);nudged.forEach(a=>a.cancel());nudged=[]}
+function hintLater(){clearTimeout(idle);const me=run_;idle=setTimeout(()=>hint(me),7000)}
+function hint(me){
+ if(me!==run_||busy||over||calm())return;const m=B.moves();if(!m.length)return;const[a,b]=m[Math.floor(Math.random()*m.length)],dx=b-a===1?8:0,dy=dx?0:8;
+ nudged=[[a,1],[b,-1]].map(([i,s])=>els.get(B.g[i].id).firstChild.animate([{translate:'0 0'},{translate:`${dx*s}% ${dy*s}%`},{translate:'0 0'}],{duration:620,iterations:4,easing:'ease-in-out'}));
+ idle=setTimeout(()=>hint(me),8000);
+}
+
+// Управление: сдвиг пальцем или мышью, два нажатия, стрелки и Enter.
+function setPick(i,keys){pick=i;if(i>=0)cursor=i;cur.classList.toggle('pick',i>=0);cur.hidden=i<0&&!keys;cur.style.translate=pos(cursor)}
+const cellAt=e=>{const r=boardEl.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);return x<0||y<0||x>=N||y>=N?-1:y*N+x};
+let drag=null;
+boardEl.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button)return;wake();if(busy||over)return;const i=cellAt(e);if(i<0)return;quietHint();hintLater();
+ try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
+ if(pick>=0&&B.near(pick,i)){const a=pick;drag=null;tryMove(a,i);return}
+ drag={i,x:e.clientX,y:e.clientY,same:pick===i};setPick(i);
+});
+boardEl.addEventListener('pointermove',e=>{
+ if(!drag||busy)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.max(Math.abs(dx),Math.abs(dy))<cell*.35)return;
+ const{i}=drag,x=i%N,y=Math.floor(i/N);drag=null;let u=x,v=y;Math.abs(dx)>Math.abs(dy)?u+=Math.sign(dx):v+=Math.sign(dy);
+ if(u<0||v<0||u>=N||v>=N){setPick(-1);return}tryMove(i,v*N+u);
+});
+boardEl.addEventListener('pointerup',()=>{if(drag?.same)setPick(-1);drag=null});
+boardEl.addEventListener('pointercancel',()=>{drag=null;setPick(-1)});
+const nameAt=i=>{const p=B.g[i];return`${p.s==='sun'?'Солнце':KINDS[p.k].one}${{h:', ветер вдоль ряда',v:', ветер вдоль столбца',b:', гроза'}[p.s]||''}${B.snow[i]?', снег':''}. Ряд ${Math.floor(i/N)+1}, место ${i%N+1}`};
+boardEl.addEventListener('keydown',e=>{
+ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(d){
+  e.preventDefault();wake();if(busy||over)return;const x=cursor%N+d[0],y=Math.floor(cursor/N)+d[1];if(x<0||y<0||x>=N||y>=N)return;const to=y*N+x;
+  if(pick>=0){const a=pick;cursor=to;tryMove(a,to).then(()=>{if(!over&&!game.hidden)setPick(-1,true)});return}
+  cursor=to;setPick(-1,true);say(nameAt(to));
+ }else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(busy||over)return;if(pick>=0)setPick(-1,true);else{setPick(cursor);say('Взято: '+nameAt(cursor))}}
+ else if(e.key==='Escape'&&pick>=0){e.preventDefault();setPick(-1,true)}
+});
+
+$('#toMap').addEventListener('click',toMap);
+const muted=()=>{$('#sound').textContent=save.mute?'Без звука':'Звук';$('#sound').setAttribute('aria-pressed',!save.mute)};
+$('#sound').addEventListener('click',()=>{save.mute=!save.mute;keep();muted();wake();tone(TONES[5])});muted();
+$('#start').addEventListener('click',()=>open_(opened()));$('#endless').addEventListener('click',()=>open_(-1));
+
+function map(){
+ const now=opened(),got=save.stars.reduce((a,b)=>a+(b||0),0);
+ $('.stops').innerHTML=LEVELS.map((l,i)=>{const s=save.stars[i]||0,shut=i>now;return`<li style="left:${l.at[0]/4}%;top:${l.at[1]/5}%"><button type="button" class="${s?'done':i===now?'now':''}"${shut?' aria-disabled="true"':''} aria-label="Уровень ${i+1}, ${l.name}${s?`, звёзд: ${s}`:shut?', ещё закрыт':''}" title="${l.name}">${i+1}${s?`<small aria-hidden="true">${'★'.repeat(s)}</small>`:''}</button></li>`}).join('');
+ $('.stops').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=opened())open_(i)}));
+ $('#start').textContent=got?(save.stars.filter(Boolean).length===LEVELS.length?'Играть':`Продолжить: ${LEVELS[now].name}`):'Играть';
+ const b=$('#best');b.hidden=!got&&!save.best;b.textContent=[got?`Звёзд: ${got} из ${LEVELS.length*3}.`:'',save.best?`Рекорд: ${save.best.toLocaleString('ru')}.`:''].filter(Boolean).join(' ');
+}
+$('#way').setAttribute('d','M'+LEVELS.map(l=>l.at.join(' ')).join('L'));
+const kit=(pic,name,text)=>`<li>${pic}<div><b>${name}</b><p>${text}</p></div></li>`,layer=(...u)=>`<span class="ic" style='background-image:${u.join()}'></span>`;
+$('#powers').innerHTML=kit(layer(WIND,KINDS[1].url),'Ветер','Четыре в ряд. Сдувает целый ряд или столбец.')
+ +kit(`<span class="ic" style='background:${BOLT} right bottom/40% no-repeat,${KINDS[0].url} center/70% no-repeat,radial-gradient(closest-side,#eef7fc 40%,#6f9fbde0 74%,#6f9fbd00 100%)'></span>`,'Гроза','Пять углом или крестом. Проливается на всё вокруг себя.')
+ +kit(layer(SUN),'Солнце','Пять в ряд. Собирает все фишки того вида, с которым его поменяли.')
+ +`<li style="grid-column:1/-1;grid-template-columns:minmax(0,1fr)"><p style="margin:0">Два усиления рядом можно поменять друг с другом, и они сработают вместе, намного сильнее.</p></li>`;
+$('#pieces').innerHTML=KINDS.map(k=>kit(layer(k.url),k.one,`${k.text} <small>${k.mark}</small>`)).join('');
+map();
+}
+</script></body></html>
