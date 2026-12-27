@@ -2,6 +2,7 @@
 // Клетка поля: null (пусто или дыра) либо фишка {id, k, s, ice, stone}.
 //   k — цвет (−1 у усилений и камней); stone — сколько ударов выдержит камень; ice — цветок вмёрз в лёд и не двигается.
 //   s — усиление: h и v ветер (ряд, столбец), p тур Апсаты, t гроза, l солнце.
+// Кроме усилений поле умеет удар нарта (fx n) и проделки соперника (curse).
 // Время событий волны (t) — в миллисекундах от её начала: по нему страница показывает, как удар бежит по полю.
 {
 const POWERS='hvptl';
@@ -191,6 +192,8 @@ class Match3{
  // Усиление на случайный цветок: подарок в начале уровня и салют в конце.
  plant(s){const spots=this.cells(p=>!p.s&&!p.stone&&!p.ice);if(!spots.length)return null;const i=spots[Math.floor(this.random()*spots.length)];this.g[i].s=s;this.g[i].k=-1;return i}
  blast(){return this.burst(this.cells(p=>p.s).map((i,j)=>({i,t:j*90})))}
+ // Нарт вышел из расколотого камня: бьёт свою клетку и восемь соседних.
+ nart(i){return this.burst(this.around(i,1).map(([j,d])=>({i:j,t:d*70})),[],[{type:'n',at:i,t:0}])}
  // Проделка соперника: цветок превращается в камень или вмерзает в лёд. В задание это не добавляется.
  curse(kind){
   const spots=this.cells(p=>!p.s&&!p.stone&&!p.ice);if(spots.length<12)return null;
