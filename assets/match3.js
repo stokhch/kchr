@@ -1,141 +1,204 @@
-// Правила игры «три в ряд» для game.html. Здесь только поле и ходы, без рисования, поэтому файл можно проверить в Node.
-// Фишка: {id, k, s}. k — номер вида, s — усиление: '' нет, 'h' и 'v' ветер, 'b' костёр, 'sun' солнце (вида не имеет, k = -1).
+// Правила игры для game.html: поле, ходы, усиления и препятствия. Рисования здесь нет, поэтому файл можно проверить в Node.
+// Клетка поля: null (пусто или дыра) либо фишка {id, k, s, ice, stone}.
+//   k — цвет (−1 у усилений и камней); stone — сколько ударов выдержит камень; ice — цветок вмёрз в лёд и не двигается.
+//   s — усиление: h и v ветер (ряд, столбец), p бабочка, t гроза, l солнце.
+// Время событий волны (t) — в миллисекундах от её начала: по нему страница показывает, как удар бежит по полю.
 {
+const POWERS='hvptl';
 class Match3{
- constructor({size=8,kinds=6,snow='',random=Math.random}={}){
-  Object.assign(this,{n:size,kinds,random,id:0});
-  this.snow=Array.from({length:size*size},(_,i)=>+(snow[i]||0));
+ // map: 8 строк, «.» цветок, «#» дыра, 1–3 камень, «i» цветок во льду. snow: слои снега под фишками.
+ constructor({map,snow,set=[0,1,2,3],goal={},random=Math.random}={}){
+  const n=this.n=8,m=(map||[]).join('')||'.'.repeat(n*n);
+  Object.assign(this,{set,random,id:0});
+  this.hole=[...m].map(c=>c==='#');this.snow=Array.from({length:n*n},(_,i)=>+((snow||[]).join('')[i]||0));
+  this.top=Array.from({length:n},(_,x)=>{for(let y=0;y<n;y++)if(!this.hole[y*n+x])return y;return n});
   do{
-   this.g=[];
-   for(let i=0;i<size*size;i++){
-    const x=i%size,ban=new Set();
-    if(x>1&&this.g[i-1].k===this.g[i-2].k)ban.add(this.g[i-1].k);
-    if(i>=2*size&&this.g[i-size].k===this.g[i-2*size].k)ban.add(this.g[i-size].k);
-    let k;do k=this.roll();while(ban.has(k));
-    this.g.push(this.make(k));
+   this.g=Array(n*n).fill(null);
+   for(let i=0;i<n*n;i++){
+    const c=m[i];if(c==='#')continue;
+    if(+c){this.g[i]={id:++this.id,k:-1,s:'',stone:+c};continue}
+    let tries=0;do this.g[i]=this.make(this.roll(),'',c==='i');while(this.lined(i)&&++tries<40);
    }
-  }while(!this.moves().length);
+  }while(this.groups().length||!this.moves().length);
+  const count=f=>this.g.filter(f).length;
+  this.need={...goal};
+  if(count(p=>p?.stone))this.need.stone=count(p=>p?.stone);
+  if(count(p=>p?.ice))this.need.ice=count(p=>p?.ice);
+  if(this.snow.some(Boolean))this.need.snow=this.snow.filter(Boolean).length;
  }
- roll(){return Math.floor(this.random()*this.kinds)}
- make(k,s=''){return{id:++this.id,k,s}}
- near(a,b){const n=this.n;return a!==b&&Math.abs(a%n-b%n)+Math.abs(Math.floor(a/n)-Math.floor(b/n))===1}
+ get done(){return Object.values(this.need).every(v=>v<=0)}
+ roll(){return this.set[Math.floor(this.random()*this.set.length)]}
+ make(k,s='',ice=false){return{id:++this.id,k:s?-1:k,s,ice}}
+ near(a,b){const n=this.n;return Math.abs(a%n-b%n)+Math.abs(Math.floor(a/n)-Math.floor(b/n))===1}
+ free(i){const p=this.g[i];return!!p&&!p.stone&&!p.ice}
+ color(x,y){const n=this.n;if(x<0||y<0||x>=n||y>=n)return-1;const p=this.g[y*n+x];return p&&!p.s&&!p.stone?p.k:-1}
 
- // Ряды из трёх и больше. Пересекающиеся ряды одного вида складываются в одну группу.
+ // Совпадения: ряды от трёх и квадраты два на два. Общие клетки одного цвета объединяют их в одну группу.
  groups(){
-  const{n,g}=this,runs=[];
-  for(const across of[true,false])for(let a=0;a<n;a++){
-   const at=b=>across?a*n+b:b*n+a;
-   for(let b=0;b<n;){
-    const k=g[at(b)].k;let e=b+1;while(e<n&&g[at(e)].k===k)e++;
-    if(k>=0&&e-b>2)runs.push({k,across,cells:Array.from({length:e-b},(_,i)=>at(b+i))});
-    b=e;
-   }
+  const{n}=this,shapes=[];
+  for(const across of[true,false])for(let a=0;a<n;a++)for(let b=0;b<n;){
+   const at=j=>across?a*n+j:j*n+a,col=j=>across?this.color(j,a):this.color(a,j),k=col(b);let e=b+1;while(e<n&&col(e)===k)e++;
+   if(k>=0&&e-b>2)shapes.push({k,kind:across?'row':'col',cells:Array.from({length:e-b},(_,i)=>at(b+i))});
+   b=e;
   }
+  for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const k=this.color(x,y);if(k>=0&&this.color(x+1,y)===k&&this.color(x,y+1)===k&&this.color(x+1,y+1)===k){const i=y*n+x;shapes.push({k,kind:'square',cells:[i,i+1,i+n,i+n+1]})}}
   const out=[];
-  for(const r of runs){
-   const hit=out.filter(o=>o.k===r.k&&o.cells.some(c=>r.cells.includes(c)));
-   const one={k:r.k,cells:new Set(r.cells),runs:[r]};
-   for(const o of hit){o.cells.forEach(c=>one.cells.add(c));one.runs.push(...o.runs);out.splice(out.indexOf(o),1)}
-   one.cells=[...one.cells];out.push(one);
+  for(const s of shapes){
+   const one={k:s.k,cells:new Set(s.cells),shapes:[s]};
+   for(const o of out.filter(o=>o.k===s.k&&s.cells.some(c=>o.cells.has(c)))){o.cells.forEach(c=>one.cells.add(c));one.shapes.push(...o.shapes);out.splice(out.indexOf(o),1)}
+   out.push(one);
   }
-  return out;
+  return out.map(o=>({...o,cells:[...o.cells]}));
  }
- // Что вырастает из группы и в какой клетке.
+ // Усиление, которое вырастает из группы: пять в ряд — солнце, угол или крест — гроза, четыре в ряд — ветер, квадрат — бабочка.
  gift(group,prefer=[]){
-  const long=group.runs.reduce((a,b)=>b.cells.length>a.cells.length?b:a),turn=group.runs.some(r=>r.across)&&group.runs.some(r=>!r.across);
-  const s=long.cells.length>4?'sun':turn?'b':long.cells.length===4?(long.across?'h':'v'):'';
+  const rows=group.shapes.filter(s=>s.kind==='row'),cols=group.shapes.filter(s=>s.kind==='col'),lines=[...rows,...cols];
+  const long=lines.reduce((a,b)=>!a||b.cells.length>a.cells.length?b:a,null);
+  let cross;for(const r of rows)for(const c of cols)cross??=r.cells.find(i=>c.cells.includes(i));
+  const square=group.shapes.find(s=>s.kind==='square');
+  const s=long?.cells.length>4?'l':cross!==undefined?'t':long?.cells.length===4?(long.kind==='row'?'h':'v'):square?'p':'';
   if(!s)return null;
-  const cross=group.cells.find(c=>group.runs.filter(r=>r.cells.includes(c)).length>1);
-  const at=prefer.find(c=>group.cells.includes(c))??(s==='b'?cross:undefined)??long.cells[long.cells.length>>1];
-  return{at,s,k:s==='sun'?-1:group.k};
- }
- swapCells(a,b){[this.g[a],this.g[b]]=[this.g[b],this.g[a]]}
- power(a,b){const A=this.g[a],B=this.g[b];return A.s==='sun'||B.s==='sun'||!!(A.s&&B.s)}
- legal(a,b){
-  if(!this.near(a,b))return false;if(this.power(a,b))return true;
-  this.swapCells(a,b);const ok=this.lined(a)||this.lined(b);this.swapCells(a,b);return ok;
+  const ok=group.cells.filter(i=>!this.g[i].ice);
+  const at=[...prefer,cross,long?.cells[long.cells.length>>1]].find(i=>ok.includes(i))??ok[0];
+  return at===undefined?null:{at,s,from:group.cells};
  }
  lined(i){
-  const{n,g}=this,k=g[i].k,x=i%n,y=(i-x)/n;if(k<0)return false;
-  const run=(dx,dy)=>{let c=0,u=x+dx,v=y+dy;while(u>=0&&v>=0&&u<n&&v<n&&g[v*n+u].k===k){c++;u+=dx;v+=dy}return c};
-  return run(1,0)+run(-1,0)>1||run(0,1)+run(0,-1)>1;
+  const x=i%this.n,y=(i-x)/this.n,k=this.color(x,y);if(k<0)return false;const same=(u,v)=>this.color(x+u,y+v)===k;
+  const run=(u,v)=>{let c=0;while(same(u*(c+1),v*(c+1)))c++;return c};
+  if(run(1,0)+run(-1,0)>1||run(0,1)+run(0,-1)>1)return true;
+  return[-1,1].some(u=>[-1,1].some(v=>same(u,0)&&same(0,v)&&same(u,v)));
  }
+ swapCells(a,b){[this.g[a],this.g[b]]=[this.g[b],this.g[a]]}
+ legal(a,b){
+  if(!this.near(a,b)||!this.free(a)||!this.free(b))return false;
+  if(this.g[a].s||this.g[b].s)return true;
+  this.swapCells(a,b);const ok=this.lined(a)||this.lined(b);this.swapCells(a,b);return ok;
+ }
+ // Все ходы парами [откуда, куда]; пара [i, i] значит нажатие на усиление.
  moves(){
   const{n}=this,out=[];
-  for(let i=0;i<n*n;i++){if(i%n<n-1&&this.legal(i,i+1))out.push([i,i+1]);if(i+n<n*n&&this.legal(i,i+n))out.push([i,i+n])}
+  for(let i=0;i<n*n;i++){if(this.g[i]?.s)out.push([i,i]);if(i%n<n-1&&this.legal(i,i+1))out.push([i,i+1]);if(i+n<n*n&&this.legal(i,i+n))out.push([i,i+n])}
   return out;
  }
- row(i){const{n}=this,y=Math.floor(i/n);return Array.from({length:n},(_,x)=>y*n+x)}
- col(i){const{n}=this;return Array.from({length:n},(_,y)=>y*n+i%n)}
- area(i,r){const{n}=this,x=i%n,y=(i-x)/n,out=[];for(let v=y-r;v<=y+r;v++)for(let u=x-r;u<=x+r;u++)if(u>=0&&v>=0&&u<n&&v<n)out.push(v*n+u);return out}
- all(k){return this.g.flatMap((p,i)=>p.k===k?[i]:[])}
- common(){const c=Array(this.kinds).fill(0);for(const p of this.g)if(p.k>=0)c[p.k]++;return c.indexOf(Math.max(...c))}
+ cells(f){return this.g.flatMap((p,i)=>p&&f(p,i)?[i]:[])}
+ common(){const c={};for(const p of this.g)if(p&&p.k>=0&&!p.ice)c[p.k]=(c[p.k]||0)+1;return+(Object.keys(c).sort((a,b)=>c[b]-c[a])[0]??-1)}
 
- // Ход. Возвращает null, если так ходить нельзя, иначе первую волну; следующие даёт next().
+ // Ход. Возвращает первую волну или null, если так нельзя. Остальные волны даёт next().
  swap(a,b){
-  if(!this.legal(a,b))return null;
-  const power=this.power(a,b);this.swapCells(a,b);
-  if(!power)return this.next([b,a]);
-  const A=this.g[b],B=this.g[a],fx=[],{n}=this;let cells=[a,b]; // A та фишка, которую двигали, теперь она в клетке b
-  const sunny=[A,B].filter(p=>p.s==='sun').length;
-  if(sunny===2){cells=this.g.map((_,i)=>i);fx.push({type:'sun',at:b,to:cells})}
-  else if(sunny){
-   const sun=A.s==='sun'?b:a,other=this.g[sun===a?b:a],to=this.all(other.k),s=other.s;
-   if(s)for(const i of to)if(!this.g[i].s)this.g[i].s=s==='b'?'b':this.random()<.5?'h':'v';
-   fx.push({type:'sun',at:sun,to,grow:s?to.map(i=>[i,this.g[i].s]):null});cells=[sun,...to];this.g[sun].s='';
-   return this.burst(cells,[],fx);
-  }else{
-   const bombs=[A,B].filter(p=>p.s==='b').length;
-   if(bombs===2){cells=this.area(b,2);fx.push({type:'b',at:b,r:2})}
-   else if(bombs)for(const i of this.area(b,1)){
-    if(i%n===b%n){cells.push(...this.row(i));fx.push({type:'h',at:i})}
-    if(Math.floor(i/n)===Math.floor(b/n)){cells.push(...this.col(i));fx.push({type:'v',at:i})}
-   }else{cells.push(...this.row(b),...this.col(b));fx.push({type:'h',at:b},{type:'v',at:b})}
+  if(!this.legal(a,b))return null;this.swapCells(a,b);
+  const A=this.g[b],B=this.g[a]; // A двигали, теперь она в клетке b
+  if(A.s&&B.s)return this.combo(a,b,A,B);
+  if(A.s||B.s){
+   const at=A.s?b:a,other=A.s?B:A,p=this.g[at];
+   if(p.s==='l')return this.burst([{i:at,t:0,color:other.k}]);
+   const groups=this.groups();
+   return this.burst([{i:at,t:0},...groups.flatMap(g=>g.cells.map(i=>({i,t:0,match:true})))],groups.map(g=>this.gift(g,[a,b])).filter(Boolean));
   }
-  A.s=B.s='';
-  return this.burst(cells,[],fx);
+  return this.next([b,a]);
  }
- // Следующая волна: null, когда на поле больше нечему совпасть.
+ tap(i){return this.g[i]?.s?this.burst([{i,t:0}]):null}
+ // Помощники из сумки: кирка бьёт одну клетку, стрела ряд, сосулька столбец. Ход не тратится.
+ tool(name,i){
+  const{n}=this,x=i%n,y=(i-x)/n;
+  const hits=name==='pick'?[{i,t:0}]:name==='arrow'?Array.from({length:n},(_,u)=>({i:y*n+u,t:u*35})):Array.from({length:n},(_,v)=>({i:v*n+x,t:v*35}));
+  return this.burst(hits,[],name==='pick'?[]:[{type:name==='arrow'?'h':'v',at:name==='arrow'?y*n:x,t:0}]);
+ }
+ combo(a,b,A,B){
+  const pair=[A.s,B.s].map(s=>s==='v'?'h':s).sort().join(''),hits=[{i:a,t:0},{i:b,t:0}],fx=[],{n}=this,x=b%n,y=(b-x)/n;
+  const add=(s,i,t)=>this.blow(s,i,t,hits,fx),power=A.s==='l'||A.s==='p'?B.s:A.s;
+  A.s=B.s='';
+  if(pair==='ll'){fx.push({type:'l',at:b,t:0,to:this.cells(()=>true)});for(const i of this.all())hits.push({i,t:200+70*Math.max(Math.abs(i%n-x),Math.abs(Math.floor(i/n)-y))})}
+  else if(pair.includes('l')){
+   const to=this.cells(p=>p.k===this.common()&&!p.ice),grow=to.map(i=>[i,power==='h'||power==='v'?(this.random()<.5?'h':'v'):power]);
+   for(const[i,s]of grow)this.g[i].s=s;
+   fx.push({type:'l',at:b,t:0,to,grow});to.forEach((i,j)=>hits.push({i,t:620+j*70}));
+  }
+  else if(pair==='tt'){fx.push({type:'t',at:b,t:0,r:4});this.around(b,4).forEach(([i,d])=>hits.push({i,t:60*d}))}
+  else if(pair==='ht')for(let d=-1;d<2;d++){if(y+d>=0&&y+d<n)add('h',(y+d)*n+x,60);if(x+d>=0&&x+d<n)add('v',y*n+x+d,60)}
+  else if(pair==='hh'){add('h',b,0);add('v',b,0)}
+  else{ // бабочка с кем-то: две бабочки дают три, остальных она уносит к цели
+   const many=pair==='pp'?3:1;this.around(b,1,true).forEach(([i])=>hits.push({i,t:0}));
+   for(let j=0;j<many;j++)hits.push({fly:b,t:j*120,carry:pair==='pp'?'':power});
+  }
+  return this.burst(hits,[],fx);
+ }
+ all(){return this.g.flatMap((p,i)=>p?[i]:[])}
+ around(i,r,cross){const{n}=this,x=i%n,y=(i-x)/n,out=[];for(let v=Math.max(0,y-r);v<=Math.min(n-1,y+r);v++)for(let u=Math.max(0,x-r);u<=Math.min(n-1,x+r);u++){const d=Math.max(Math.abs(u-x),Math.abs(v-y));if(!cross||u===x||v===y)out.push([v*n+u,d])}return out}
+ blow(s,i,t,hits,fx,color){
+  const{n}=this,x=i%n,y=(i-x)/n;
+  if(s==='h'||s==='v'){fx.push({type:s,at:i,t});for(let j=0;j<n;j++)hits.push(s==='h'?{i:y*n+j,t:t+35*Math.abs(j-x)}:{i:j*n+x,t:t+35*Math.abs(j-y)})}
+  else if(s==='t'){fx.push({type:'t',at:i,t,r:2});for(const[j,d]of this.around(i,2))hits.push({i:j,t:t+50*d})}
+  else if(s==='p'){for(const[j]of this.around(i,1,true))hits.push({i:j,t});hits.push({fly:i,t,carry:''})}
+  else if(s==='l'){const k=color>=0?color:this.common(),to=this.cells(p=>p.k===k);fx.push({type:'l',at:i,t,to});to.forEach((j,m)=>hits.push({i:j,t:t+260+m*30}))}
+ }
+ // Куда лететь бабочке: сначала препятствия из задания, потом нужные цветы.
+ aim(busy){
+  let best=-1,at=-1;
+  for(const i of this.all()){
+   if(busy.has(i))continue;const p=this.g[i],{need}=this;
+   const v=(p.stone&&need.stone>0?6:p.ice&&need.ice>0?6:this.snow[i]&&need.snow>0?5:p.k>=0&&need[p.k]>0?3:p.s?0:1)+this.random()*.9;
+   if(v>best){best=v;at=i}
+  }
+  return at;
+ }
  next(prefer=[]){
   const groups=this.groups();if(!groups.length)return null;
-  return this.burst(groups.flatMap(g=>g.cells),groups.map(g=>this.gift(g,prefer)).filter(Boolean));
+  return this.burst(groups.flatMap(g=>g.cells.map(i=>({i,t:0,match:true}))),groups.map(g=>this.gift(g,prefer)).filter(Boolean));
  }
- // Убирает клетки, запускает попавшие под удар усиления, роняет фишки и досыпает новые.
- burst(cells,gifts=[],fx=[]){
-  const{n,g}=this,gone=new Set(),queue=[...cells];
-  while(queue.length){
-   const i=queue.shift();if(gone.has(i))continue;gone.add(i);const{s}=g[i];
-   if(s==='h'||s==='v'){fx.push({type:s,at:i});queue.push(...(s==='h'?this.row(i):this.col(i)))}
-   else if(s==='b'){fx.push({type:'b',at:i,r:1});queue.push(...this.area(i,1))}
-   else if(s==='sun'){const to=this.all(this.common());fx.push({type:'sun',at:i,to});queue.push(...to)}
+ // Одна волна: удары по времени, затем падение.
+ burst(hits,gifts=[],fx=[]){
+  const{n,g,need}=this,gone=new Set(),aimed=new Set(),out={cleared:[],snow:[],stone:[],thaw:[],fx,born:[],end:0};
+  const less=k=>{if(need[k]>0)need[k]--};
+  while(hits.length){
+   let m=0;for(let j=1;j<hits.length;j++)if(hits[j].t<hits[m].t)m=j;
+   const h=hits.splice(m,1)[0],{t}=h;out.end=Math.max(out.end,t);
+   if(h.fly!==undefined){const to=this.aim(new Set([...gone,...aimed]));if(to<0)continue;aimed.add(to);fx.push({type:'fly',at:h.fly,to,t,ms:560,carry:h.carry});hits.push({i:to,t:t+560,carry:h.carry});continue}
+   const{i}=h;if(h.carry)this.blow(h.carry,i,t,hits,fx);
+   if(h.match&&!h.side)for(const[j]of this.around(i,1,true))if(g[j]?.stone)hits.push({i:j,t,side:true});
+   if(gone.has(i)||!g[i])continue;gone.add(i);const p=g[i];
+   if(p.stone){p.stone--;out.stone.push({i,id:p.id,left:p.stone,t});if(!p.stone){g[i]=null;less('stone')}continue}
+   if(p.ice){p.ice=false;less('ice');out.thaw.push({i,id:p.id,t});continue}
+   if(this.snow[i]){this.snow[i]--;if(!this.snow[i])less('snow');out.snow.push({i,left:this.snow[i],t})}
+   if(p.k>=0)less(p.k);out.cleared.push({i,id:p.id,k:p.k,s:p.s,t});
+   if(p.s)this.blow(p.s,i,t,hits,fx,h.color);
+   g[i]=null;
   }
-  const cleared=[...gone].map(i=>({i,id:g[i].id,k:g[i].k})),melted=cleared.map(c=>c.i).filter(i=>this.snow[i]>0);
-  for(const i of melted)this.snow[i]--;
-  for(const i of gone)g[i]=null;
-  const born=gifts.map(({at,s,k})=>{g[at]=this.make(k,s);return{i:at,...g[at]}});
-  const falls=[],fresh=[];
-  for(let x=0;x<n;x++){
-   let to=n-1;
-   for(let y=n-1;y>=0;y--){const p=g[y*n+x];if(!p)continue;if(y!==to){g[to*n+x]=p;g[y*n+x]=null;falls.push({id:p.id,from:y*n+x,to:to*n+x,rows:to-y})}to--}
-   const rows=to+1;for(;to>=0;to--){const p=g[to*n+x]=this.make(this.roll());fresh.push({...p,to:to*n+x,rows})}
+  // Усиления, которые выросли из совпадений этой волны.
+  for(const{at,s,from}of gifts)if(!g[at]){const p=g[at]=this.make(-1,s);out.born.push({i:at,id:p.id,s,from})}
+  out.drops=this.fall();return out;
+ }
+ // Падение по тактам. Под камнем и льдом фишки соскальзывают сбоку. Возвращает путь каждой фишки: [клетка, такт].
+ fall(){
+  const{n,g}=this,way=new Map(),fresh=new Set();
+  const go=(p,from,to,tick)=>{let w=way.get(p.id);if(!w)way.set(p.id,w=[[from,tick-1]]);if(w.at(-1)[1]<tick-1)w.push([w.at(-1)[0],tick-1]);w.push([to,tick])};
+  const fed=(x,y)=>{for(let v=y-1;v>=this.top[x];v--){const i=v*n+x;if(this.hole[i])return false;const p=g[i];if(p)return this.free(i)}return true};
+  for(let tick=1;tick<200;tick++){
+   const moved=new Set();
+   for(let y=n-1;y>=0;y--)for(let x=0;x<n;x++){
+    const i=y*n+x;if(g[i]||this.hole[i])continue;
+    if(y===this.top[x]){const p=g[i]=this.make(this.roll());fresh.add(p.id);go(p,i-n,i,tick);moved.add(p.id)}
+    else if(y>0&&this.free(i-n)&&!moved.has(g[i-n].id)){const p=g[i]=g[i-n];g[i-n]=null;go(p,i-n,i,tick);moved.add(p.id)}
+   }
+   for(let y=n-1;y>0;y--)for(let x=0;x<n;x++){
+    const i=y*n+x;if(g[i]||this.hole[i]||fed(x,y))continue;
+    const side=(this.random()<.5?[-1,1]:[1,-1]).find(d=>{const u=x+d,j=i-n+d;return u>=0&&u<n&&this.free(j)&&!moved.has(g[j].id)&&(g[i+d]||this.hole[i+d])});
+    if(side){const j=i-n+side,p=g[i]=g[j];g[j]=null;go(p,j,i,tick);moved.add(p.id)}
+   }
+   if(!moved.size)break;
   }
-  return{cleared,melted,born,falls,fresh,fx};
+  return[...way].map(([id,path])=>({id,path,fresh:fresh.has(id)?g.find(p=>p?.id===id):null}));
  }
- // Салют после победы: count обычных фишек становятся ветром. Возвращает [клетка, усиление].
- salute(count){
-  const plain=this.g.flatMap((p,i)=>p.s?[]:[i]);
-  for(let i=plain.length-1;i>0;i--){const j=Math.floor(this.random()*(i+1));[plain[i],plain[j]]=[plain[j],plain[i]]}
-  return plain.slice(0,count).map(i=>[i,this.g[i].s=this.random()<.5?'h':'v']);
- }
- charged(){return this.g.flatMap((p,i)=>p.s?[i]:[])}
- // Ходов не осталось: фишки меняются местами, усиления сохраняются.
+ // Усиление на случайный цветок: подарок в начале уровня и салют в конце.
+ plant(s){const spots=this.cells(p=>!p.s&&!p.stone&&!p.ice);if(!spots.length)return null;const i=spots[Math.floor(this.random()*spots.length)];this.g[i].s=s;this.g[i].k=-1;return i}
+ blast(){return this.burst(this.cells(p=>p.s).map((i,j)=>({i,t:j*90})))}
+ // Ходов не осталось или надета папаха: свободные цветы меняются местами.
  shuffle(){
-  let tries=0;
+  const spots=this.cells(p=>!p.s&&!p.stone&&!p.ice);let tries=0;
   do{
-   if(++tries>200){for(const p of this.g)if(!p.s)p.k=this.roll()}
-   for(let i=this.g.length-1;i>0;i--)this.swapCells(i,Math.floor(this.random()*(i+1)));
-  }while(this.groups().length||!this.moves().length);
+   if(++tries>150)for(const i of spots)this.g[i].k=this.roll();
+   for(let i=spots.length-1;i>0;i--)this.swapCells(spots[i],spots[Math.floor(this.random()*(i+1))]);
+  }while(tries<600&&(this.groups().length||!this.moves().length));
  }
 }
-globalThis.Match3=Match3;
+Match3.POWERS=POWERS;globalThis.Match3=Match3;
 }
