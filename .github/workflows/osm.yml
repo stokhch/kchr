@@ -1,6 +1,12 @@
 name: Данные OpenStreetMap (ручной запуск)
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Что обновить"
+        type: choice
+        default: fetch_osm.py
+        options: [fetch_osm.py, fetch_map_game.py]
 concurrency:
   group: osm
   cancel-in-progress: false
@@ -18,7 +24,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install shapely==2.*
-      - run: python -B scripts/fetch_osm.py
+      - run: python -B "scripts/${SCRIPT}"
+        env:
+          SCRIPT: ${{ inputs.script }}
       - name: Коммит данных
         run: |
           git config user.name "github-actions[bot]"
