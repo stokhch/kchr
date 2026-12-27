@@ -161,7 +161,7 @@
 </main>
 <footer class="foot"><a href="index.html#home">На главную</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
 <script src="assets/portal.js"></script>
-<script src="assets/match3.js?v=3"></script>
+<script src="assets/match3.js?v=4"></script>
 <script>
 {
 // УРОВНИ
@@ -263,13 +263,13 @@ const steps=n=>`${n} ${plural(n,'ход','хода','ходов')}`,drops=n=>`${
 const TEXT={
  ru:{game:'Дорога на Минги-Тау',play:'Играть',go:'Продолжить',record:'Игра на рекорд',map:'К карте',moves:'Ходы',dew:'Росинки',pts:'Очки',start:'Начать',next:'Дальше',again:'Ещё раз',share:'Поделиться',copied:'Ссылка скопирована',
   won:'Уровень пройден',top:'Вы на вершине!',lost:'Ходы закончились',fresh:'Новый рекорд!',hard:'Трудный',rest:'Осталось собрать:',most:'Наберите побольше очков',
-  nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
+  nart:'Сосурук!',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
   level:(n,all)=>`Уровень ${n} из ${all}`,high:m=>`${m} м над уровнем моря`,dare:n=>`Уложитесь в <b>${n}</b> ${plural(n,'ход','хода','ходов')}`,par:(a,b)=>`★★★ за ${a}, ★★ за ${b}.`,
   used:(n,m)=>`Вы уложились в ${steps(n)}${n<=m?` из ${m}`:''}.`,mine:n=>`Ваш рекорд: ${num(n)}.`,need:(s,n)=>`Для ${s===3?'трёх':'двух'} звёзд нужно ${n} или меньше.`,gift:(d,t)=>`Награда: ${drops(d)}${t?` и ${t[1].toLowerCase()}`:''}.`,
   have:n=>`У вас ${drops(n)}.`,more:n=>`Ещё 5 ходов за ${n}`,best:(g,all,d,r)=>[g?`Звёзд: ${g} из ${all}, росинок: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')},
  krc:{game:'Минги-Таугъа джол',play:'Ойна',go:'Алгъа',record:'Рекордха оюн',map:'Карта',moves:'Атламла',dew:'Чыкъ',pts:'Эсеб',start:'Башла',next:'Алгъа',again:'Энтда бир',share:'Тенглеринге айт',copied:'Болду',
   won:'Хорладынг!',top:'Минги-Тауну башына чыкъдынг!',lost:'Атламла бошалдыла',fresh:'Джангы рекорд!',hard:'Къыйын',rest:'Къалгъаны:',most:'Эсеб',
-  nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
+  nart:'Сосуркъа!',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
   level:(n,all)=>`Оюн ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
   used:(n,m)=>`${n<=m?`${n} / ${m}`:n} атлам.`,mine:n=>`Рекорд: ${num(n)}.`,need:(s,n)=>`${'★'.repeat(s)} ${n} атлам.`,gift:(d,t)=>`Саугъа: ${d} чыкъ${t?` + <span class="ic gift" role="img" aria-label="${t[3]}" style='background-image:${ART[t[0]]}'></span>`:''}`,
   have:n=>`Чыкъ: ${num(n)}.`,more:n=>`Энтда 5 атлам (${n} чыкъ)`,best:(g,all,d,r)=>[g?`★ ${g} / ${all}. Чыкъ: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')}};
@@ -336,6 +336,8 @@ const ART={
 const FOES={
  stone:{name:'Эмеген',text:'Великан-людоед, главный враг нартов. Тейри создал нартов, чтобы очистить от эмегенов землю. Гроза Элии и солнце Тейри отгоняют его: счёт ходов начинается заново.',href:'spirits.html#beasts',art:svg(`<defs>${lin('a','#c9a27a','#8a5f42','#4f3324')}${lin('b','#7a4a2a','#4a2a1a','#24120c')}</defs><path d="M6 58C1 30 8 8 32 5S63 30 58 58Q32 66 6 58Z" fill="url(#b)" stroke="#1d0e08" stroke-width="1.200"/><path d="M14 40C12 22 20 15 32 15S52 22 50 40Q48 56 32 57Q16 56 14 40Z" fill="url(#a)" stroke="#3a2216" stroke-width="1"/><path d="M14 27Q23 21 30 29L15 31ZM50 27Q41 21 34 29L49 31Z" fill="#24120c"/><circle cx="23" cy="33" r="4.200" fill="#ffe45a"/><circle cx="41" cy="33" r="4.200" fill="#ffe45a"/><circle cx="23.500" cy="33.500" r="1.900" fill="#8f0018"/><circle cx="40.500" cy="33.500" r="1.900" fill="#8f0018"/><path d="M28 40Q32 36 36 40Q35 43 32 43Q29 43 28 40Z" fill="#5a3726"/><path d="M20 47Q32 43 44 47Q42 54 32 54Q22 54 20 47Z" fill="#3a0a0a"/><path d="M23 46.500L25.500 52L28 46ZM36 46L38.500 52L41 46.500Z" fill="#fff"/>`)},
  ice:{name:'Къызыл Фук',text:'Рыжий Фук запер дожди в небесном дворце, а Ёрюзмека вморозил в лёд. Гроза Элии и солнце Тейри отгоняют его: счёт ходов начинается заново.',href:'narts.html#tales',art:svg(`<defs>${lin('a','#ffe2c4','#f2b48a','#c97a52')}${lin('b','#ff9a4a','#ec4a1a','#a32005')}${lin('c','#ffffff','#a8e6ff','#3f9fe0')}</defs><path d="M10 34C8 16 18 11 32 11S56 16 54 34L50 50Q42 63 32 63Q22 63 14 50Z" fill="url(#b)" stroke="#7a1804" stroke-width="1.200"/><path d="M17 32Q17 22 32 22T47 32Q47 46 32 48Q17 46 17 32Z" fill="url(#a)" stroke="#a35a34" stroke-width=".9"/><path d="M12 21L10 4L21 12L32 1L43 12L54 4L52 21Q32 13 12 21Z" fill="url(#c)" stroke="#2a7fc0" stroke-width="1.200" stroke-linejoin="round"/><path d="M19 28L28 31M45 28L36 31" stroke="#8a1c04" stroke-width="2.600" stroke-linecap="round"/><circle cx="24" cy="33" r="2.600" fill="#1b6fd0"/><circle cx="40" cy="33" r="2.600" fill="#1b6fd0"/><path d="M17 41Q25 36 32 41Q39 36 47 41Q42 50 32 47Q22 50 17 41Z" fill="url(#b)" stroke="#7a1804" stroke-width=".8"/><path d="M27 49Q32 47 37 49" stroke="#7a1804" stroke-width="1.500" fill="none" stroke-linecap="round"/><path d="M22 53L24 58M32 55V61M42 53L40 58" stroke="#ffc08a" stroke-width="1.400" stroke-linecap="round"/>${twinkle(32,9,4)}`)}};
+// Сосурук рождается из камня. Первый раз он приходит обязательно, потом примерно на каждом третьем уровне с камнями.
+const NART={text:'Сатанай унесла домой камень, который шевелился и подавал голос. Через девять месяцев он раскололся, и родился Сосурук. Позже он добыл нартам огонь.',href:'narts-tales.html#c3',art:svg(`<defs>${lin('a','#ffe0bd','#eab183','#bd7a50')}${lin('b','#f3f6fa','#b3bcc8','#707b8a')}${lin('c','#e8f2ff','#8fb0d6','#4a6a99')}<radialGradient id="f" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fffbd0"/><stop offset=".45" stop-color="#ffc933"/><stop offset="1" stop-color="#ff5a14"/></radialGradient>${glow('#ffc861')}</defs>${halo()}<path d="M49 45L53 22" stroke="#6b3d1e" stroke-width="3.600" stroke-linecap="round"/><path d="M53 24C45 21 46 13 51 9Q51 13 53 13Q53 6 57 2Q57 9 60 13C63 19 60 24 53 24Z" fill="url(#f)" stroke="#d8480a" stroke-width=".8"/><path d="M12 58C12 44 20 39 30 39S47 44 48 58Z" fill="url(#c)" stroke="#2f4a73" stroke-width="1.100"/><path d="M17 48Q30 55 44 48M15 54Q30 61 46 54" fill="none" stroke="#e9f3ff" stroke-width="1.200" opacity=".8"/><path d="M40 47Q46 49 49 44" fill="none" stroke="#2f4a73" stroke-width="6.500" stroke-linecap="round"/><path d="M40 47Q46 49 49 44" fill="none" stroke="#8fb0d6" stroke-width="4.500" stroke-linecap="round"/><circle cx="50" cy="41" r="3.600" fill="url(#a)" stroke="#8a5230" stroke-width=".8"/><path d="M17 26C17 15 22 11 30 11S43 15 43 26Q42 41 30 42Q18 41 17 26Z" fill="url(#a)" stroke="#8a5230" stroke-width="1"/><path d="M16 27C13 12 21 5 28 7Q27 2 34 2Q31 5 34 7C43 7 47 16 44 27Q42 20 38 17Q30 21 22 17Q18 21 16 27Z" fill="#3a2114" stroke="#1f1009" stroke-width=".9"/><path d="M21 24.500Q24 22.500 27 24.500M33 24.500Q36 22.500 39 24.500" fill="none" stroke="#3a2114" stroke-width="1.700" stroke-linecap="round"/><circle cx="24.300" cy="28.500" r="2" fill="#24344f"/><circle cx="35.700" cy="28.500" r="2" fill="#24344f"/><circle cx="23.700" cy="27.800" r=".7" fill="#fff"/><circle cx="35.100" cy="27.800" r=".7" fill="#fff"/><path d="M25 34.500Q30 39 35 34.500" fill="#fff" stroke="#8a3d28" stroke-width="1.200" stroke-linejoin="round"/><path d="M3 63L2 47L10 41L14 47L19 45L22 53L28 52L31 63Z" fill="url(#b)" stroke="#566171" stroke-width="1.200" stroke-linejoin="round"/><path d="M61 63L62 50L54 46L50 51L45 49L41 56L34 55L31 63Z" fill="url(#b)" stroke="#566171" stroke-width="1.200" stroke-linejoin="round"/><path d="M4 48L10 43L12 50M61 51L54 48L51 54" fill="none" stroke="#fff" stroke-width="1.300" opacity=".8"/>`)};
 const GODS={p:['Апсаты','Хозяин диких зверей, старик с белой бородой и посохом. Следит, чтобы охотник не брал лишнего. Его тур прыгает туда, где нужнее.','spirits.html#gods'],h:['Джел','Ветер. По поверью, мать ветра Химикки живёт в пещере и иногда выпускает сыновей порезвиться, тогда начинается буря. Сметает ряд или столбец.','spirits.html#gods'],t:['Элия','Повелитель молнии, покровитель воинов. Имя пришло из христианства, это святой Илья. Бьёт на две клетки вокруг.','spirits.html#gods'],l:['Тейри','Верховный бог, владыка неба. Без его воли ничего не случается. Поменяйте солнце с цветком, и оно соберёт весь его вид.','spirits.html#gods']};
 const NAMES={h:'Джел',v:'Джел',p:'Апсаты',t:'Элия',l:'Тейри',stone:'Камень',ice:'Лёд',snow:'Снег'};
 const style=document.documentElement.style;style.setProperty('--ice',ART.ice);style.setProperty('--star',ART.star);
@@ -355,7 +357,7 @@ const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>calmQ.matches
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const num=n=>n.toLocaleString('ru');
-let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc'}catch(e){}
+let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],nart:false,bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc'}catch(e){}
 const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
 const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i};
 
@@ -419,7 +421,7 @@ function paint(now){
 function shake(k=1){if(calm())return;navigator.vibrate?.(k>1?60:25);const d=cell*.07*k;boardEl.animate([0,1,-1,.7,-.5,.2,0].map((q,i)=>({translate:`${q*d}px ${(i%2?-q:q)*d*.7}px`})),{duration:300+k*60})}
 
 // Состояние партии. run_ меняется при выходе, чтобы недоигранные анимации старой партии остановились.
-let lv=0,L=null,B=null,left=0,score=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,idle=0,over=false,shown=0,tool='',salute=false,extra=0,used=0,lateT=[],threat=0,scared=false;
+let lv=0,L=null,B=null,left=0,score=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,idle=0,over=false,shown=0,tool='',salute=false,extra=0,used=0,lateT=[],threat=0,scared=false,rocks=0,born=-1;
 const pos=(i,dy=0)=>`${col(i)*100}% ${(row(i)+dy)*100}%`;
 const cur=document.createElement('div');cur.className='cur';
 // Действие через t миллисекунд от начала волны; при уходе с поля отменяется.
@@ -486,6 +488,7 @@ async function show(w,chain,me){
  for(const f of w.fx)later(f.t,()=>{
   if(f.type==='h'||f.type==='v'){ray({kind:'gust',i:f.at,v:f.type==='v',life:480});gust(500,3200,.4,.8)}
   else if(f.type==='t'){ray({kind:'boom',i:f.at,r:f.r,life:560,seed:Math.random()*6});shake(f.r>2?2.2:1.2);gust(300,60,.55,2.4);tone(80,0,.4,'sine',1.6)}
+  else if(f.type==='n'){ray({kind:'boom',i:f.at,r:1.3,life:520,seed:Math.random()*6});shake(1.4);gust(400,90,.45,1.8)}
   else if(f.type==='fly')flutter(f);
   else{
    f.to.forEach((j,n)=>later(n*28,()=>{ray({kind:'beam',i:f.at,j,life:f.grow?620:460});const p=w.cleared.find(q=>q.i===j),el=p&&els.get(p.id);if(slow)el?.firstChild.animate([0,7,-7,6,-6,0].map(r=>({rotate:r+'deg',scale:1.1})),{duration:260});if(n%2===0)chime(TONES[Math.min(11,3+(n>>1))])}));
@@ -531,7 +534,21 @@ async function show(w,chain,me){
  if(w.drops.length)later(end-20,()=>tone(196,0,.08,'sine',.35));
  await wait(end+(end?60:0));
 }
-async function waves(w,me){for(let n=1;w;n++){if(w.fx.some(f=>f.type==='t'||f.type==='l'))scared=true;await show(w,n,me);if(me!==run_)return;w=B.next()}}
+async function waves(w,me){for(let n=1;w;n++){if(w.fx.some(f=>f.type==='t'||f.type==='l'))scared=true;for(const s of w.stone)if(!s.left&&--rocks===0)born=s.i;
+ await show(w,n,me);if(me!==run_)return;w=B.next();
+ if(!w&&born>=0&&!B.done){const i=born;born=-1;await nart(i);if(me!==run_)return;w=B.nart(i)}}}
+// Камень раскололся, и вышел Сосурук. Соперник пугается, а сказание показывается только в первый раз.
+async function nart(i){
+ const e=document.createElement('div');e.className='bug nart';e.style.backgroundImage=NART.art;boardEl.append(e);
+ const x=Math.min(6,Math.max(1,col(i)))*100,y=Math.min(6,Math.max(1,row(i)))*100;e.style.translate=`${x}% ${y}%`;e.style.scale=2.6;
+ scared=true;shout(t('nart'));say('Камень раскололся, вышел Сосурук и расчищает клетки вокруг.');
+ if(!save.nart){save.nart=true;keep();note(NART.art,called('Сосурук','Сосуркъа'),NART.text,NART.href)}
+ spark(i,'#b7c0cb',14,1.6,1);spark(i,'#ffd27a',12,1.4,4);tone(110,0,.3,'square',.35);[0,4,7,9].forEach((n,j)=>chime(TONES[n],.12+j*.09));
+ if(calm())await wait(800);
+ else{shake(.9);await e.animate([{translate:`${col(i)*100}% ${row(i)*100}%`,scale:.3,filter:'brightness(2)'},{translate:`${x}% ${y-18}%`,scale:2.9,filter:'brightness(1.2)',offset:.22},{translate:`${x}% ${y}%`,scale:2.6,filter:'brightness(1)',offset:.34},{translate:`${x}% ${y}%`,scale:2.6,offset:.8},{translate:`${x}% ${y-12}%`,scale:2.8},{translate:`${x}% ${y}%`,scale:2.4}],{duration:1250,easing:'ease-out'}).finished.catch(()=>{});
+  e.animate([{opacity:1,scale:2.4},{opacity:0,scale:3.4}],{duration:260,fill:'forwards'}).finished.finally(()=>e.remove());return}
+ e.remove();
+}
 const slide=(el,i,ms,z)=>{const a=el.style.translate;el.style.translate=pos(i);if(calm())return Promise.resolve();return el.animate([{translate:a,scale:1},{scale:z,offset:.5},{translate:pos(i),scale:1}],{duration:ms,easing:'ease-in-out'}).finished.catch(()=>{})};
 async function play(a,b){
  if(busy||over||!B.g[a]||!B.g[b])return;const me=run_;busy=true;quietHint();setPick(-1);
@@ -641,7 +658,7 @@ async function share(text){const label=t('share');
 
 function open_(n){
  wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];KINDS=belt(n<0?Math.floor(Math.random()*BELTS.length):BELTS.findIndex(b=>L.up<b.to));if(n<0)L={...RECORD,set:KINDS[6]?[0,6,2,1,4]:[0,1,2,3,4]};$('#note').hidden=true;KINDS.forEach(k=>{new Image().src=`photos/flora/${k.pic}.jpg`});B=new Match3(L);
- left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;threat=L.foe?.[1]||0;scared=false;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
+ left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;threat=L.foe?.[1]||0;scared=false;born=-1;rocks=!save.nart||Math.random()<1/3?1+Math.floor(Math.random()*4):0;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
  if(game.hidden){intro.hidden=true;game.hidden=false;if(history.state!=='play')history.pushState('play','')}
  $('.hud').className='hud '+L.color;boardEl.className='field2 '+L.color;signs();$('#pts').textContent=0;tip('');
  layout();hud();goals($('#goals'));bag();scrollTo({top:Math.max(0,game.offsetTop),behavior:'instant'});
@@ -746,7 +763,7 @@ const kit=(url,name,text,pic='')=>`<li${pic&&' class="flora"'}>${pic||`<span cla
 function rules(){
 $('#powers').innerHTML=kit(ART.p,'Апсаты','Хозяин диких зверей. Четыре квадратом. Его тур прыгает туда, где нужнее всего.')+kit(ART.h,'Джел','Ветер. Четыре в ряд. Сметает целый ряд или столбец.')+kit(ART.t,'Элия','Повелитель молнии. Пять углом или крестом. Бьёт на две клетки во все стороны.')+kit(ART.l,'Тейри','Владыка неба. Пять в ряд. Собирает все цветы одного вида.')
  +kit(ART.t,'Два вместе','Поменяйте два усиления местами. Джел и Элия сметут три ряда и три столбца, а два солнца Тейри расчистят всё поле.')+kit(ART.star,'Нажать или сдвинуть','Усиление срабатывает от нажатия или от обмена с любым соседом. Это стоит одного хода. Если держать палец дольше, появится рассказ о божестве.');
-$('#blocks').innerHTML=kit(ART.stone(2),named('Камень','Таш'),'Раскалывается от ряда, собранного по соседству. Держит от одного до трёх ударов.')+kit(ART.ice,named('Лёд','Буз'),'Держит цветок на месте. Тает, когда цветок попадает в ряд.')+kit(ART.snow,named('Снег','Къар'),'Лежит под цветами. Тает, если собрать ряд на нём.')
+$('#blocks').innerHTML=kit(ART.stone(2),named('Камень','Таш'),'Раскалывается от ряда, собранного по соседству. Держит от одного до трёх ударов.')+kit(NART.art,named('Сосурук','Сосуркъа'),'Иногда выходит из расколотого камня, расчищает девять клеток и отпугивает соперника.')+kit(ART.ice,named('Лёд','Буз'),'Держит цветок на месте. Тает, когда цветок попадает в ряд.')+kit(ART.snow,named('Снег','Къар'),'Лежит под цветами. Тает, если собрать ряд на нём.')
  +Object.entries(FOES).map(([k,f])=>kit(f.art,f.name,f.text+(k==='ice'?' Сковывает цветы льдом.':' Бросает на поле камни.'))).join('')+TOOLS.map(([k,ru,d,krc])=>kit(ART[k],named(ru,krc),d[0].toUpperCase()+d.slice(1)+', ход не тратится.')).join('')+kit(ART.dew,named('Росинки','Чыкъ'),'Их дают за победы. На росинки можно взять помощника или ещё пять ходов.')+kit(ART.l,'Победы подряд','За одну, две и три победы подряд уровень начинается с подарками: сначала Джел, потом ещё Элия и Тейри.');
 }
 $('#pieces').innerHTML=BELTS.map((b,i)=>`<h3>${b.name}</h3><ul class="kit">${belt(i).map(k=>kit(k.url,k.one,`${habitat(k)}<br>${k.text} <small>${k.mark}</small>`,photo(k))).join('')}</ul>`).join('');
