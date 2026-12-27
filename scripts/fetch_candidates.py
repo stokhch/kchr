@@ -288,6 +288,100 @@ def species():
         json.dump(credits, f, ensure_ascii=False, indent=1)
 
 
+# Растения игры (game.html): латинские имена с синонимами, первое считается основным.
+FLORA = {
+    "liliya": ["Lilium monadelphum"],
+    "pervotsvet": ["Primula renifolia"],
+    "pion-kavkazskiy": ["Paeonia caucasica", "Paeonia daurica coriifolia"],
+    "krestovnik": ["Tephroseris caucasigena", "Senecio caucasigenus"],
+    "muskari": ["Muscari coeruleum", "Pseudomuscari coeruleum"],
+    "shafran-dolinnyy": ["Crocus vallicola"],
+    "adonis": ["Adonis vernalis"],
+    "yatryshnik": ["Orchis purpurea"],
+    "pion-tonkolistnyy": ["Paeonia tenuifolia"],
+    "proleska": ["Scilla siberica"],
+    "podsnezhnik": ["Galanthus woronowii"],
+    "ryabchik": ["Fritillaria latifolia"],
+    "prostrel": ["Pulsatilla aurea", "Anemone aurea"],
+    "molodilo": ["Sempervivum caucasicum"],
+    "shafran-sharoyana": ["Crocus scharojanii"],
+    "gorechavka": ["Gentiana septemfida"],
+    "rododendron": ["Rhododendron caucasicum"],
+    "tis": ["Taxus baccata"],
+    "bereza-radde": ["Betula raddeana"],
+}
+
+
+def inaturalist(name, limit=6):
+    """Снимки iNaturalist со свободной лицензией; вид подтверждён сообществом (research grade)."""
+    q = urllib.parse.urlencode({"taxon_name": name, "quality_grade": "research", "photos": "true",
+                                "photo_license": "cc0,cc-by,cc-by-sa", "order_by": "votes", "per_page": 30})
+    out = []
+    for o in json.loads(get(f"https://api.inaturalist.org/v1/observations?{q}", tries=3)).get("results", []):
+        for ph in o.get("photos", [])[:2]:
+            code = ph.get("license_code")
+            if code not in ("cc0", "cc-by", "cc-by-sa"):
+                continue
+            out.append({
+                "thumb": ph["url"].replace("/square.", "/large."), "title": f"iNaturalist {ph['id']}",
+                "taxon": o["taxon"]["name"], "author": o["user"].get("name") or o["user"]["login"],
+                "license": "CC0" if code == "cc0" else code.upper().replace("CC-", "CC ") + " 4.0",
+                "licenseUrl": "https://creativecommons.org/" + ("publicdomain/zero/1.0/" if code == "cc0" else f"licenses/{code[3:]}/4.0/"),
+                # Ссылка на снимок, а не на наблюдение: там карта с местом находки.
+                "page": f"https://www.inaturalist.org/photos/{ph['id']}",
+            })
+    return out[:limit]
+
+
+def commons(query, latin, limit=6):
+    """Файлы Commons, у которых латинское имя стоит в названии, описании или категориях."""
+    out = []
+    for p in search(query, 20):
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata", {})
+        lic = plain(md.get("LicenseShortName", {}).get("value"))
+        about = " ".join([p["title"], plain(md.get("ImageDescription", {}).get("value")), md.get("Categories", {}).get("value", "")])
+        if latin.lower() not in about.lower() or ii.get("mime") != "image/jpeg" or not OK.match(lic) or ii.get("width", 0) < 800:
+            continue
+        out.append({
+            "thumb": ii.get("thumburl") or ii["url"], "title": p["title"], "taxon": latin,
+            "author": plain(md.get("Artist", {}).get("value")) or "автор не указан", "license": lic,
+            "licenseUrl": md.get("LicenseUrl", {}).get("value", ""), "page": ii.get("descriptionurl", ""),
+            "description": plain(md.get("ImageDescription", {}).get("value"))[:300],
+        })
+    return out[:limit]
+
+
+def flora():
+    """Кандидаты фото растений для игры: photos/candidates/fl-<вид>-N.jpg и fl-credits.json."""
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "fl-credits.json")
+    credits = {}
+    for key, names in FLORA.items():
+        found = {}
+        for latin in names:
+            for source in (lambda: commons(("cat", latin), latin), lambda: commons(f'"{latin}"', latin), lambda: inaturalist(latin)):
+                try:
+                    for c in source():
+                        found.setdefault(c["title"], c)
+                except Exception as e:
+                    print(latin, "ошибка:", e)
+                time.sleep(1)
+        print(key, "→", len(found))
+        for n, c in enumerate(list(found.values())[:12], 1):
+            time.sleep(1)
+            try:
+                data = get(c.pop("thumb"), tries=2)
+            except Exception as e:
+                print(key, "ошибка загрузки:", e)
+                continue
+            with open(os.path.join(OUT, f"fl-{key}-{n}.jpg"), "wb") as f:
+                f.write(data)
+            credits[f"fl-{key}-{n}"] = c
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(credits, f, ensure_ascii=False, indent=1)
+
+
 GEOCODE = ["Кумыш, Карачаево-Черкесия", "Кумыш"]
 
 
@@ -408,4 +502,4 @@ def final():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "cherkessk"
-    species() if arg == "species" else geocode() if arg == "coords" else route() if arg == "route" else final() if arg == "final" else main(arg)
+    species() if arg == "species" else flora() if arg == "flora" else geocode() if arg == "coords" else route() if arg == "route" else final() if arg == "final" else main(arg)
