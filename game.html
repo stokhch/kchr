@@ -23,8 +23,8 @@
 .kp .stops [aria-disabled]{cursor:default;background:light-dark(#e7eeef,#2a363c);color:var(--mute);box-shadow:none}
 .kp .stops em{position:absolute;bottom:calc(100% - 9px);left:50%;translate:-50% 0;font:400 14px/1 var(--text);color:#f2a900;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
 .kp .stops .hard:not(.now){border-color:#ff8a5c}
-.kp .stops small{position:absolute;top:calc(100% - 5px);left:50%;translate:-50% 0;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap;border-radius:9px;padding:0 6px;background:light-dark(#fcfcfa,#1a2022);color:var(--ink)}
-@media(max-width:760px){.kp .cover.start{grid-template-columns:minmax(0,1fr)}}
+.kp .stops small{position:absolute;top:calc(100% - 6px);left:50%;translate:-50% 0;width:max-content;max-width:86px;font-size:12.5px;line-height:1.15;font-weight:500;text-align:center;border-radius:8px;padding:2px 5px;background:light-dark(#fcfcfa,#1a2022);color:var(--ink)}
+@media(max-width:760px){.kp .road{aspect-ratio:400/600}.kp .cover.start{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:761px) and (max-width:1000px){.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,400px)}}
 .kp .kit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .kp .kit li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:14px 16px}
@@ -80,6 +80,9 @@
 .fly{position:fixed;z-index:50;pointer-events:none;top:0;left:0}
 .kp .bag{display:flex;justify-content:center;gap:10px}
 .kp .bag button{position:relative;width:58px;height:56px;border:1px solid var(--edge);border-radius:14px;background:var(--soft);cursor:pointer;padding:4px 10px 6px;color:var(--ink)}
+.kp .under{position:relative;min-height:64px}
+.kp .note{position:absolute;z-index:7;inset:0 0 auto;margin:0;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;padding:10px 12px;border-radius:14px;background:light-dark(#fcfcfa,#1f2a2e);border:1px solid var(--edge);box-shadow:0 6px 22px #1a2a3340;font-size:15px;line-height:1.35}.kp .note[hidden]{display:none}
+.kp .note .ic{width:52px;height:52px;border-radius:12px;background-color:#235b82;background-size:88%}.kp .note b{display:block;font:500 20px/1.2 var(--display)}.kp .note p{margin:3px 0 0}.kp .note small{display:block;margin-top:3px;font-size:14px;color:var(--link);font-weight:500}.kp .note b{padding-right:34px}.kp .note button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
 .kp .bag button .ic{width:36px;height:42px;margin:auto}
 .kp .bag button[aria-pressed=true]{background:var(--f);box-shadow:inset 0 0 0 2px var(--accent)}
 .kp .bag small{position:absolute;right:-6px;bottom:-4px;min-width:23px;padding:0 6px;border-radius:12px;background:var(--accent);color:#fff;font:600 14px/23px var(--text)}
@@ -135,7 +138,7 @@
 <path d="M0 446Q110 404 220 428T400 410V500H0Z" fill="light-dark(#cbdfb6,#54704f)"/>
 <path id="way" d="" fill="none" stroke="light-dark(#fcfcfa,#e3e7e3)" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>
 </svg><ol class="stops" aria-label="Уровни"></ol></div></div>
-<section class="block" id="rules"><div class="in"><h2>Как играть</h2><p class="say">Меняйте местами соседние фишки, чтобы три одинаковых цветка встали в ряд или четыре сложились квадратом. На телефоне фишку можно просто сдвинуть пальцем, на компьютере подойдут мышь или стрелки и Enter. Соберите всё, что просит уровень, уложившись в отведённые ходы. Чем меньше потратите, тем больше звёзд: отметки видны на шкале над полем.</p>
+<section class="block" id="rules"><div class="in"><h2>Как играть</h2><p class="say">Меняйте местами соседние фишки, чтобы три одинаковых цветка встали в ряд или четыре сложились квадратом. Нажмите на цветок, и под полем появится справка о нём. На телефоне фишку можно просто сдвинуть пальцем, на компьютере подойдут мышь или стрелки и Enter. Соберите всё, что просит уровень, уложившись в отведённые ходы. Чем меньше потратите, тем больше звёзд: отметки видны на шкале над полем.</p>
 <ul class="kit" id="powers"></ul><p style="margin-top:20px">Имена взяты из карачаевской мифологии: <a href="spirits.html#gods">боги и духи</a>, <a href="beliefs.html">древние верования</a>.</p><h2 style="margin:clamp(40px,5vw,64px) 0 .45em">Что мешает и что помогает</h2><ul class="kit" id="blocks"></ul><h2>Какие цветы на поле</h2><p class="say">Все шесть растут в Тебердинском нацпарке. В горах их нельзя рвать, а здесь можно собирать сколько угодно.</p><ul class="kit" id="pieces"></ul><p style="margin-top:20px"><a href="nature-karachay.html">Флора и фауна Карачая</a></p>
 <details class="refs" id="sources" style="margin-top:20px"><summary style="font-weight:600;min-height:44px">Источники</summary><ol><li>Д. С. Салпагаров. <a href="https://elbrusoid.org/upload/iblock/dd6/gf8ekcogharoqsaqji75u9s1ugaass0l.pdf">Тебердинский государственный биосферный заповедник</a>: таблица 1 (виды Красной книги) и приложение 1 (эндемики Кавказа).</li><li><a href="https://bastak-eao.ru/f/krasnaya_kniga_rf_rasteniya_perechen_vidov_2023.pdf">Перечень растений Красной книги России</a>, 2023 год.</li><li>Окраска первоцвета почколистного: <a href="https://flora.kadel.cz/cb/kvCard8789.html">Rock Garden Plants</a>.</li><li>Высоты: Черкесск, Усть-Джегута и Карачаевск по Википедии, Теберда по <a href="https://nashaplaneta.net/europe/russia/karachaevo-cherkessiya-teberda">«Нашей планете»</a>, Домбай и Мусса-Ачитара по <a href="index.html#dombay">путеводителю портала</a>. Остальные селения: координаты <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> и модель рельефа <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, с округлением до 10 метров. В самом селении высота меняется от улицы к улице.</li><li>Карачаевские надписи: <a href="language.html">разговорник под редакцией М. А. Хабичева</a>, 1990; А. К. Аппоев. <a href="https://elbrusoid.org/upload/iblock/0c7/wl9j4s04ji1vpw6wtubaek42phx1k6s7.doc">Русско-карачаево-балкарский разговорник</a>, 2008; Х. М. Акбаев. <a href="https://elbrusoid.org/upload/iblock/b0e/664r3466oylq08l8up9aj763ozr3jryz.pdf">Карачаево-балкарские детские игры</a>, 2012.</li></ol></details></div></section>
 </div>
@@ -143,7 +146,7 @@
 <div class="bar"><button type="button" id="toMap" data-t="map">К карте</button><h2 id="where"></h2><button type="button" id="swapLang"></button><button type="button" id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
 <div class="hud"><div id="mv"><small data-t="moves">Ходы</small><b></b></div><ul class="goals" id="goals"></ul><div class="pts"><small id="ptsName">Очки</small><b id="pts">0</b></div><div class="limit" id="limit" aria-hidden="true"></div></div>
 <div class="field2" id="board" tabindex="0" role="application" aria-label="Поле 8 на 8. Стрелки двигают рамку, Enter берёт фишку, потом стрелка меняет её с соседней. Enter ещё раз запускает усиление."></div>
-<div class="bag" id="bag" role="group" aria-label="Помощники"></div>
+<div class="under"><div class="bag" id="bag" role="group" aria-label="Помощники"></div><div class="note" id="note" role="note" aria-label="О растении" hidden></div></div>
 <p class="tip" id="tip"></p><p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
 </div></section>
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
@@ -157,21 +160,73 @@
 // set: какие цветы на поле (номера из KINDS); goal: сколько каких собрать; map и snow описаны в assets/match3.js,
 // up: высота над уровнем моря; par: за сколько ходов дают две и три звезды; камни, лёд и снег попадают в задание сами. fresh: что нового объяснить перед уровнем. Число ходов подобрано прогоном партий.
 const LEVELS=[
-{name:'Черкесск',up:530,color:'c-pasture',at:[56,452],set:[0,1,2,4],moves:16,par:[9,6],goal:{0:55,4:55},fresh:'p',fact:'Столица республики начиналась как станица Баталпашинская. Нынешнее имя город носит с 1939 года.',href:'index.html#cherkessk'},
-{name:'Усть-Джегута',krc:'Джёгетей Аягъы',up:620,color:'c-clay',at:[150,462],set:[0,1,2,3],moves:20,par:[13,10],goal:{},map:['........','........','........','........','........','11111111','22222222','22222222'],fresh:'stone',fact:'Город стоит на Кубани. Через него проходит главная дорога в горы: к Домбаю, Теберде и верховьям Кубани.',href:'index.html#cities'},
-{name:'Карачаевск',krc:'Къарачай шахар',up:870,color:'c-sun',at:[244,450],set:[0,2,3,4],moves:16,par:[12,9],goal:{2:65,3:65},map:['##....##','#......#','........','........','........','........','#......#','##....##'],fresh:'h',fact:'Отсюда дорога уходит в Тебердинское ущелье и дальше к Домбаю. Рядом с городом стоит Шоанинский храм.',href:'index.html#cities'},
-{name:'Нижняя Теберда',krc:'Тёбен Теберди',up:1030,color:'c-wool',at:[338,430],set:[0,1,3,4,5],moves:17,par:[14,11],goal:{},snow:['00000000','01111110','12222221','12222221','12222221','12222221','01111110','00000000'],fresh:'snow',fact:'Над аулом стоит Сентинский храм. Греческая надпись называет точный день его освящения: 2 апреля 965 года.',href:'index.html#senty'},
-{name:'Кызыл-Кала',krc:'Къызыл Къала',up:1130,color:'c-sky',at:[342,352],set:[1,2,3,4,5],moves:17,par:[14,10],goal:{},map:['........','........','i......i','.i.ii.i.','i.i..i.i','.i.ii.i.','i.i..i.i','.i....i.'],fresh:'ice',fact:'Название аула переводится как «Красная крепость». Недалеко от него на скале стоит башня Гошаях-Кала.',href:'index.html#kyzylkala'},
-{name:'Теберда',krc:'Теберди',up:1280,color:'c-pasture',at:[248,362],set:[0,1,2,3,4],moves:16,par:[13,10],hard:true,goal:{1:36},map:['........','........','........','...11...','..1221..','.122221.','........','........'],fresh:'t',fact:'В черте города течёт ручей Айюлю-Къулакъ. Это значит «Медвежья балка».',href:'nature-karachay.html#map'},
-{name:'Учкулан',up:1370,color:'c-night',at:[154,374],set:[0,1,2,3,4],moves:20,par:[16,13],goal:{1:42,0:42},map:['.......#','........','........','........','........','........','........','#.......'],fresh:'l',fact:'У аула сходятся Уллукам и Учкулан. После их слияния река называется Кубанью.',href:'index.html#uchkulan'},
-{name:'Архыз',up:1460,color:'c-madder',at:[60,354],set:[0,2,3,4,5],moves:19,par:[16,12],goal:{2:40},map:['........','........','........','........','.22..22.','.22..22.','........','........'],snow:['00000000','00000000','00000000','11111111','10011001','10011001','11111111','00000000'],fresh:'mix',fact:'Рядом с посёлком сохранились остатки аланского города X века с тремя храмами, а по соседству работает астрофизическая обсерватория.',href:'index.html#arkhyz'},
-{name:'Хурзук',krc:'Хурзукъ',up:1480,color:'c-wool',at:[62,274],set:[0,1,2,3,4],moves:19,par:[16,13],goal:{},map:['........','........','........','..2332..','..3ii3..','..3ii3..','..3333..','........'],fact:'Над дорогой к аулу стоит боевая башня Мамия-Кала. По преданию, в раствор для неё добавляли яичную скорлупу.',href:'index.html#uchkulan'},
-{name:'Домбай',krc:'Доммай',up:1650,color:'c-clay',at:[158,272],set:[0,1,2,3,5],moves:17,par:[14,12],hard:true,goal:{3:40},map:['........','........','........','2......2','.3....3.','..3..3..','...33...','........'],fact:'Домбай назван в честь зубра: по-карачаевски «доммай» и есть зубр.',href:'nature-karachay.html#map'},
-{name:'Мусса-Ачитара',up:3200,color:'c-pasture',at:[296,216],set:[0,2,3,4,5],moves:15,par:[13,10],goal:{4:40},map:['........','........','........','i......i','ii....ii','i......i','........','........'],snow:['00000000','00000000','00000000','00111100','01122110','01122110','00111100','00000000'],fact:'На эту гору поднимаются канатки Домбая. Сверху открывается панорама Главного Кавказского хребта.',href:'index.html#dombay'},
-{name:'Минги-Тау',up:5642,color:'c-sky',at:[250,76],set:[0,1,2,3,4],moves:19,par:[16,13],hard:true,goal:{1:42},map:['........','........','........','...ii...','..i22i..','.i2..2i.','i2....2i','........'],snow:['00000000','00000000','00000000','00011000','00100100','01011010','10111101','11111111'],fact:'Минги-Тау — карачаевское имя Эльбруса. Выше в России ничего нет.',href:'spirits.html#world'}];
+{name:'Черкесск',up:530,color:'c-pasture',at:[56,430],set:[0,1,2,4],moves:16,par:[9,6],goal:{0:55,4:55},fresh:'p'},
+{name:'Усть-Джегута',krc:'Джёгетей Аягъы',up:620,color:'c-clay',at:[150,444],set:[0,1,2,3],moves:20,par:[13,10],goal:{},map:['........','........','........','........','........','11111111','22222222','22222222'],fresh:'stone'},
+{name:'Карачаевск',krc:'Къарачай шахар',up:870,color:'c-sun',at:[246,432],set:[0,2,3,4],moves:16,par:[12,9],goal:{2:65,3:65},map:['##....##','#......#','........','........','........','........','#......#','##....##'],fresh:'h'},
+{name:'Нижняя Теберда',krc:'Тёбен Теберди',up:1030,color:'c-wool',at:[342,414],set:[0,1,3,4,5],moves:17,par:[14,11],goal:{},snow:['00000000','01111110','12222221','12222221','12222221','12222221','01111110','00000000'],fresh:'snow'},
+{name:'Кызыл-Кала',krc:'Къызыл Къала',up:1130,color:'c-sky',at:[342,318],set:[1,2,3,4,5],moves:17,par:[14,10],goal:{},map:['........','........','i......i','.i.ii.i.','i.i..i.i','.i.ii.i.','i.i..i.i','.i....i.'],fresh:'ice'},
+{name:'Теберда',krc:'Теберди',up:1280,color:'c-pasture',at:[248,330],set:[0,1,2,3,4],moves:16,par:[13,10],hard:true,goal:{1:36},map:['........','........','........','...11...','..1221..','.122221.','........','........'],fresh:'t'},
+{name:'Учкулан',up:1370,color:'c-night',at:[152,342],set:[0,1,2,3,4],moves:20,par:[16,13],goal:{1:42,0:42},map:['.......#','........','........','........','........','........','........','#.......'],fresh:'l'},
+{name:'Архыз',up:1460,color:'c-madder',at:[58,328],set:[0,2,3,4,5],moves:19,par:[16,12],goal:{2:40},map:['........','........','........','........','.22..22.','.22..22.','........','........'],snow:['00000000','00000000','00000000','11111111','10011001','10011001','11111111','00000000'],fresh:'mix'},
+{name:'Хурзук',krc:'Хурзукъ',up:1480,color:'c-wool',at:[58,230],set:[0,1,2,3,4],moves:19,par:[16,13],goal:{},map:['........','........','........','..2332..','..3ii3..','..3ii3..','..3333..','........']},
+{name:'Домбай',krc:'Доммай',up:1650,color:'c-clay',at:[156,226],set:[0,1,2,3,5],moves:17,par:[14,12],hard:true,goal:{3:40},map:['........','........','........','2......2','.3....3.','..3..3..','...33...','........']},
+{name:'Мусса-Ачитара',up:3200,color:'c-pasture',at:[300,190],set:[0,2,3,4,5],moves:15,par:[13,10],goal:{4:40},map:['........','........','........','i......i','ii....ii','i......i','........','........'],snow:['00000000','00000000','00000000','00111100','01122110','01122110','00111100','00000000']},
+{name:'Минги-Тау',up:5642,color:'c-sky',at:[250,62],set:[0,1,2,3,4],moves:19,par:[16,13],hard:true,goal:{1:42},map:['........','........','........','...ii...','..i22i..','.i2..2i.','i2....2i','........'],snow:['00000000','00000000','00000000','00011000','00100100','01011010','10111101','11111111']}];
 // КОНЕЦ
 const RECORD={name:'Игра на рекорд',krc:'Рекордха оюн',color:'c-night',set:[0,1,2,3,4],moves:30,goal:{},record:true};
 
+// ФАКТЫ после уровня: [текст, страница портала]. Выпадают вперемешку и не повторяются, пока не кончится список.
+const FACTS=[
+['Черкесск начинался как станица Баталпашинская. Нынешнее имя город носит с 1939 года.','index.html#cherkessk'],
+['Усть-Джегута стоит на Кубани. Через неё проходит главная дорога в горы: к Домбаю, Теберде и верховьям Кубани.','index.html#cities'],
+['От Карачаевска дорога уходит в Тебердинское ущелье и дальше к Домбаю. Рядом с городом стоит Шоанинский храм.','index.html#cities'],
+['Над Нижней Тебердой стоит Сентинский храм. Греческая надпись называет точный день его освящения: 2 апреля 965 года.','index.html#senty'],
+['Название аула Кызыл-Кала переводится как «Красная крепость». Недалеко от него на скале стоит башня Гошаях-Кала.','index.html#kyzylkala'],
+['В черте Теберды течёт ручей Айюлю-Къулакъ. Это значит «Медвежья балка».','nature-karachay.html#map'],
+['У аула Учкулан сходятся две реки, Уллукам и Учкулан. После их слияния поток называется Кубанью.','index.html#uchkulan'],
+['Рядом с Архызом сохранились остатки аланского города X века с тремя храмами, а по соседству работает астрофизическая обсерватория.','index.html#arkhyz'],
+['Над дорогой к Хурзуку стоит боевая башня Мамия-Кала. По преданию, в раствор для неё добавляли яичную скорлупу.','index.html#uchkulan'],
+['Домбай назван в честь зубра: по-карачаевски «доммай» и есть зубр.','nature-karachay.html#map'],
+['На Мусса-Ачитару поднимаются канатки Домбая. Сверху открывается панорама Главного Кавказского хребта.','index.html#dombay'],
+['Минги-Тау — карачаевское имя Эльбруса. Выше в России ничего нет.','spirits.html#world'],
+['Порог карачаевского дома почитали: через него не здоровались и не разговаривали.','customs.html#home'],
+['Заводя свой дом, сын брал из отцовского очага горящее полено и зажигал от него свой огонь.','customs.html#home'],
+['На собственной свадьбе жених не показывался. Он ждал в доме друга.','customs.html#wedding'],
+['В новую колыбель первой укладывали кошку, чтобы малыш спал так же крепко.','customs.html#birth'],
+['Если по дороге идут трое, старший идёт посередине, младший справа.','customs.html#elders'],
+['Гостя сначала кормили и только потом расспрашивали о новостях.','customs.html#guests'],
+['Обменяться шапками значило стать близкими друзьями.','customs.html#after'],
+['Молодая невестка молчала при старших мужа. Чтобы она заговорила, ей делали подарки.','customs.html#after'],
+['Звёзды, по нартскому сказанию, — это искры из кузницы Дебета, прилипшие к небу.','narts.html#debet'],
+['Конь Гемуда говорит, летает и плавает. На скачках он прикидывался хромой клячей, а потом приходил первым.','narts.html#heroes'],
+['Богатырь Сосурук родился из камня, а Ёрюзмек появился из упавшей хвостатой звезды.','narts.html#heroes'],
+['Сильнейший из нартов, Карашауай, вырос в расщелине ледника на Эльбрусе и вместо молока пил воду с сосулек.','narts.html#heroes'],
+['Мудрая Сатанай — дочь Солнца и Луны. Это она научила людей варить мясо.','narts.html#heroes'],
+['Когда сверкает молния, это нарт Ёрюзмек бросает на небе аркан.','narts.html#tales'],
+['Тонкий балкарский хычын в Карачае в шутку зовут «бумажным».','cuisine.html#hychyn'],
+['Есть поговорка: «Отлучи горца от веры, но не от айрана».','cuisine.html#airan'],
+['Дарить и продавать кефирные зёрна запрещалось. Их полагалось тайком унести, и дурным делом это не считалось.','cuisine.html#airan'],
+['Баранью тушу к празднику делили на 16 почётных долей. По своей доле гость сразу понимал, как его уважают.','cuisine.html#table'],
+['Старший за столом начинал есть первым, но никогда первым не заканчивал, чтобы успели поесть младшие.','cuisine.html#table'],
+['Творог в Карачае называли «русским сыром»: он появился здесь только во второй половине XIX века.','cuisine.html#cheese'],
+['Хлеб ломали руками и не резали: ему приписывали магическую силу.','cuisine.html#bread'],
+['Тур по-карачаевски «джугъутур». По скалам он спускается прыжками в три-четыре метра.','nature-karachay.html#beasts'],
+['Горная индейка улар не может взлететь с ровного места. Она бросается со скалы и планирует через ущелье.','nature-karachay.html#birds'],
+['Название Учкулан обычно переводят как «три ущелья»: здесь сходятся три долины.','index.html#uchkulan'],
+['В 1878 году из Хурзука, Учкулана и Карт-Джурта вывезли шестнадцать тысяч бурок. Все их сделали женщины.','crafts.html#wool'],
+['Если гость заходил во двор, где валяли ковёр, женщины бросали работу, пока он не откупится конфетами или деньгами.','crafts.html#making'],
+['Полностью расшитый шёлковый платок мог стоить десять коров.','crafts.html#shawls'],
+['Женский серебряный пояс ценился как несколько прекрасных верховых лошадей.','crafts.html#silver'],
+['В 1998 году всадники на карачаевских лошадях поднялись на восточную вершину Эльбруса, а через год и на западную.','sport.html#horse'],
+['Борьба на поясах по-карачаевски «тутуш». Ренат Акбаев, выросший на ней, пять раз становился чемпионом мира.','sport.html#belts'],
+['В 1990 году борцы из Карачаевска поехали на чемпионат Москвы по армрестлингу попробовать силы и выиграли его.','sport.html#arm'],
+['Девять из десяти карачаевских овец были чёрными. За лето в хвосте накапливалось пять-шесть килограммов жира.','horse-sheep.html#sheep'],
+['После депортации 1943 года карачаевских лошадей записывали как кабардинских. Имя породе вернули через сорок с лишним лет.','horse-sheep.html#name'],
+['Словом «къобуз» раньше называли смычковый инструмент, а теперь и гармонику.','music.html#instruments'],
+['В старинной карачаевской песне один ведёт рассказ, а остальные тянут низкий подголосок, эжиу.','music.html#singing'],
+['В 1885 году композитор Сергей Танеев записал в горах двадцать песен. Напечатали их только в 1947-м.','music.html#record'],
+['На празднике танцами управлял бегеуль с длинной палкой. Он вставал перед парой и не пускал дальше без выкупа.','music.html#manners'],
+['Тамга — родовой знак. На портале собраны знаки 82 родов.','tamga.html#all']];
 // НАДПИСИ. Правила и пояснения в обоих режимах русские, переключаются возгласы, кнопки и короткие подписи.
 // Слова сверены с разговорником под ред. М. А. Хабичева (1990), разговорником А. К. Аппоева (2008) и книгой Х. М. Акбаева о карачаево-балкарских детских играх (2012).
 const steps=n=>`${n} ${plural(n,'ход','хода','ходов')}`,drops=n=>`${num(n)} ${plural(n,'росинка','росинки','росинок')}`;
@@ -242,7 +297,7 @@ const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>calmQ.matches
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const num=n=>n.toLocaleString('ru');
-let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc'}catch(e){}
+let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc'}catch(e){}
 const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
 const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i};
 
@@ -465,6 +520,10 @@ function petals(){ // дождь из лепестков на весь экра�
  for(let j=0;j<46;j++){const e=document.createElement('span'),k=KINDS[L.set[j%L.set.length]],s=14+Math.random()*20,x=Math.random()*W;e.className='ic fly';e.style.cssText=`width:${s}px;height:${s}px;background-image:${k.url}`;document.body.append(e);
   e.animate([{translate:`${x}px -40px`,rotate:'0deg'},{translate:`${x+(Math.random()-.5)*140}px ${H*.5}px`,rotate:'200deg'},{translate:`${x+(Math.random()-.5)*240}px ${H+30}px`,rotate:'460deg'}],{duration:2200+Math.random()*1900,delay:Math.random()*900,fill:'backwards',easing:'linear'}).finished.finally(()=>e.remove())}
 }
+function fact(){
+ let rest=FACTS.map((_,i)=>i).filter(i=>!save.told.includes(i));if(!rest.length){rest=FACTS.map((_,i)=>i).filter(i=>i!==save.told.at(-1));save.told=[]}
+ const i=rest[Math.floor(Math.random()*rest.length)];save.told.push(i);keep();return FACTS[i];
+}
 // Победа: каждый оставшийся ход бросает на поле усиление, а собранное салютом превращается в росинки.
 async function finish(me){
  over=true;const spare=left,stars=medal(used),first=!save.stars[lv],was=save.least[lv]||0,fast=was&&used<was;save.least[lv]=Math.min(was||99,used);save.fails[lv]=0;
@@ -478,8 +537,8 @@ async function finish(me){
  }
  const dew=20+Math.min(100,extra);save.dew+=dew;const gift=first?TOOLS[lv%4]:null;if(gift)save.bag[gift[0]]++;keep();hud();bag();
  [5,6,8,10].forEach((n,i)=>chime(TONES[n],i*.12));
- const top=lv===LEVELS.length-1;
- card(`<p class="stars" role="img" aria-label="Звёзд: ${stars} из 3">${[1,2,3].map(i=>`<i class="${i>stars?'no':''}">★</i>`).join('')}</p><h2 id="boxT" lang="${save.lang}">${t(top?'top':'won')}</h2><p lang="${save.lang}"><b>${t('used',used,L.moves)}</b> ${fast?t('fresh'):was?t('mine',save.least[lv]):''} ${stars<3?t('need',stars+1,L.par[stars===2?1:0]):''}</p><p lang="${save.lang}">${t('gift',dew,gift)}</p><p class="fact ${L.color}">${L.fact} <a href="${L.href}" target="_blank" rel="noopener">Подробнее</a></p>`,
+ const top=lv===LEVELS.length-1,story=fact();
+ card(`<p class="stars" role="img" aria-label="Звёзд: ${stars} из 3">${[1,2,3].map(i=>`<i class="${i>stars?'no':''}">★</i>`).join('')}</p><h2 id="boxT" lang="${save.lang}">${t(top?'top':'won')}</h2><p lang="${save.lang}"><b>${t('used',used,L.moves)}</b> ${fast?t('fresh'):was?t('mine',save.least[lv]):''} ${stars<3?t('need',stars+1,L.par[stars===2?1:0]):''}</p><p lang="${save.lang}">${t('gift',dew,gift)}</p><p class="fact ${L.color}">${story[0]} <a href="${story[1]}" target="_blank" rel="noopener">Подробнее</a></p>`,
   [top?[t('share'),()=>share('Я на вершине Минги-Тау! Попробуй и ты пройти все двенадцать уровней:'),true]:[`${t('next')}: ${place(LEVELS[lv+1])}, ${num(LEVELS[lv+1].up)} м`,()=>open_(lv+1)],[t('again'),()=>open_(lv)],[t('map'),toMap]],toMap);
  if(!calm())box.querySelectorAll('.stars i:not(.no)').forEach((s,i)=>s.animate([{scale:0,rotate:'-140deg'},{scale:1.6,rotate:'12deg',offset:.6,filter:'brightness(1.5)'},{scale:1,rotate:'0deg'}],{duration:480,delay:150+i*220,fill:'backwards',easing:'ease-out'}));
 }
@@ -508,7 +567,7 @@ async function share(text){const label=t('share');
 }
 
 function open_(n){
- wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];B=new Match3(L);
+ wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];$('#note').hidden=true;B=new Match3(L);
  left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
  if(game.hidden){intro.hidden=true;game.hidden=false;if(history.state!=='play')history.pushState('play','')}
  $('.hud').className='hud '+L.color;boardEl.className='field2 '+L.color;signs();$('#pts').textContent=0;tip('');
@@ -545,13 +604,19 @@ setInterval(()=>{
 },420);
 
 // Управление: сдвиг пальцем или мышью, два нажатия, нажатие на усиление, стрелки и Enter.
-function setPick(i,keys){pick=i;if(i>=0)cursor=i;cur.classList.toggle('pick',i>=0);cur.hidden=i<0&&!keys;cur.style.translate=pos(cursor)}
+// Справка о цветке лежит под полем, чтобы не мешать ходу вторым нажатием.
+function about(i){
+ const n=$('#note'),p=i>=0&&B.g[i];if(!p||p.k<0||p.s||p.stone){n.hidden=true;return}
+ const k=KINDS[p.k];n.innerHTML=`<span class="ic" style='background-image:${k.url}'></span><div><b>${k.one}</b><p>${p.ice?'Цветок во льду: соберите его в ряд с такими же. ':''}${k.text}</p><small>${k.mark}</small></div><button type="button" aria-label="Закрыть справку">×</button>`;
+ n.lastChild.addEventListener('click',()=>{n.hidden=true;boardEl.focus({preventScroll:true})});n.hidden=false;tip('');say(`${k.one}. ${k.text}`);
+}
+function setPick(i,keys){if(i<0)$('#note').hidden=true;pick=i;if(i>=0)cursor=i;cur.classList.toggle('pick',i>=0);cur.hidden=i<0&&!keys;cur.style.translate=pos(cursor)}
 const cellAt=e=>{const r=boardEl.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);return x<0||y<0||x>=N||y>=N?-1:y*N+x};
 let drag=null;
 boardEl.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button)return;wake();if(busy||over)return;const i=cellAt(e);if(i<0||!B.g[i])return;
+ if(!e.isPrimary||e.button)return;wake();if(busy||over)return;const i=cellAt(e);if(i<0||!B.g[i])return;$('#note').hidden=true;
  if(tool){useTool(i);return}
- if(!B.free(i)){tip(B.g[i].stone?'Камень не сдвинуть. Соберите ряд рядом с ним.':'Цветок во льду не сдвинуть. Соберите его в ряд с такими же.');return}
+ if(!B.free(i)){tip(B.g[i].stone?'Камень не сдвинуть. Соберите ряд рядом с ним.':'');about(i);return}
  quietHint();hintLater();try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
  if(pick>=0&&B.near(pick,i)){const a=pick;drag=null;play(a,i);return}
  drag={i,x:e.clientX,y:e.clientY,same:pick===i};setPick(i);
@@ -562,7 +627,7 @@ boardEl.addEventListener('pointermove',e=>{
  const{i}=drag;drag=null;let u=col(i),v=row(i);Math.abs(dx)>Math.abs(dy)?u+=Math.sign(dx):v+=Math.sign(dy);const to=v*N+u;
  if(u<0||v<0||u>=N||v>=N||!B.g[to]||!B.free(to)){setPick(-1);return}play(i,to);
 });
-boardEl.addEventListener('pointerup',()=>{if(!drag)return;const{i,same}=drag;drag=null;if(B.g[i]?.s)play(i,i);else if(same)setPick(-1)});
+boardEl.addEventListener('pointerup',()=>{if(!drag)return;const{i,same}=drag;drag=null;if(B.g[i]?.s)play(i,i);else if(same)setPick(-1);else about(i)});
 boardEl.addEventListener('pointercancel',()=>{drag=null;setPick(-1)});
 const nameAt=i=>{const p=B.g[i];return`${!p?'Пусто':p.stone?`Камень, ударов: ${p.stone}`:p.s?`${NAMES[p.s]}${{h:' вдоль ряда',v:' вдоль столбца'}[p.s]||''}`:KINDS[p.k].one+(p.ice?', во льду':'')}${B.snow[i]?', на снегу':''}. Ряд ${row(i)+1}, место ${col(i)+1}`};
 boardEl.addEventListener('keydown',e=>{
@@ -572,7 +637,7 @@ boardEl.addEventListener('keydown',e=>{
   if(pick>=0){const a=pick;cursor=to;const me=run_;if(!B.g[to])setPick(-1,true);else play(a,to).then(()=>{if(!over&&me===run_)setPick(-1,true)});return}
   cursor=to;setPick(-1,true);say(nameAt(to));
  }else if(e.key==='Enter'||e.key===' '){
-  e.preventDefault();if(busy||over||!B.g[cursor])return;if(tool)useTool(cursor);else if(pick>=0){if(B.g[pick].s)play(pick,pick);else setPick(-1,true)}else if(B.free(cursor)){setPick(cursor);say('Взято: '+nameAt(cursor))}
+  e.preventDefault();if(busy||over||!B.g[cursor])return;if(tool)useTool(cursor);else if(pick>=0){if(B.g[pick].s)play(pick,pick);else setPick(-1,true)}else if(B.free(cursor)){setPick(cursor);about(cursor);say('Взято: '+nameAt(cursor))}
  }else if(e.key==='Escape'&&(pick>=0||tool)){e.preventDefault();tool='';bag();tip('');setPick(-1,true)}
 });
 
@@ -594,7 +659,7 @@ $('#start').addEventListener('click',()=>open_(opened()));$('#endless').addEvent
 
 function map(){
  const now=opened(),got=save.stars.reduce((a,b)=>a+(b||0),0);
- $('.stops').innerHTML=LEVELS.map((l,i)=>{const s=save.stars[i]||0,shut=i>now;return`<li style="left:${l.at[0]/4}%;top:${l.at[1]/5}%"><button type="button" class="${s?'done':i===now?'now':''}${l.hard?' hard':''}"${shut?' aria-disabled="true"':''} aria-label="Уровень ${i+1}, ${l.name}, высота ${l.up} метров${s?`, звёзд: ${s}`:shut?', ещё закрыт':''}" title="${place(l)}">${i+1}${s?`<em aria-hidden="true">${'★'.repeat(s)}</em>`:''}<small aria-hidden="true">${num(l.up)} м</small></button></li>`}).join('');
+ $('.stops').innerHTML=LEVELS.map((l,i)=>{const s=save.stars[i]||0,shut=i>now;return`<li style="left:${l.at[0]/4}%;top:${l.at[1]/5}%"><button type="button" class="${s?'done':i===now?'now':''}${l.hard?' hard':''}"${shut?' aria-disabled="true"':''} aria-label="Уровень ${i+1}, ${l.name}, высота ${l.up} метров${s?`, звёзд: ${s}`:shut?', ещё закрыт':''}" title="${place(l)}">${i+1}${s?`<em aria-hidden="true">${'★'.repeat(s)}</em>`:''}<small aria-hidden="true"><span lang="${save.lang}">${place(l)}</span><br>${num(l.up)}&nbsp;м</small></button></li>`}).join('');
  $('.stops').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=opened())open_(i)}));
  $('#start').lang=save.lang;$('#start').textContent=got&&save.stars.filter(Boolean).length<LEVELS.length?`${t('go')}: ${place(LEVELS[now])}`:t('play');
  const b=$('#best');b.hidden=!got&&!save.best;b.lang=save.lang;b.textContent=t('best',got,LEVELS.length*3,save.dew,save.best);
