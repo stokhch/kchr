@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Собери карту республики. Игра · Карачаево-Черкесия</title>
+<meta name="description" content="Поставьте на место районы, города, реки, вершины и древние башни Карачаево-Черкесии. Карта точная, с рельефом, а о каждом месте есть короткий рассказ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/portal.css?v=8">
+<style>
+.kp [hidden]{display:none!important}
+.kp{--sea:light-dark(#d9eef0,#1d3038);--blank:light-dark(#fbf7ec,#2c3f47);--rim:light-dark(#5b7f8c,#8fb3bd)}
+.kp .lang{display:flex;gap:4px;width:max-content;padding:3px;border:1px solid var(--edge);border-radius:12px}
+.kp .lang button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.kp .lang button[aria-pressed=true]{background:var(--ink);color:light-dark(#fcfcfa,#1a2022)}
+/* начало */
+.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+.kp .start .globe{padding:clamp(8px,2vw,24px)}.kp .start .globe svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.kp .cover.start{grid-template-columns:minmax(0,1fr)}.kp .start .globe{order:-1;padding:12px 12px 0;align-items:center}.kp .start .globe svg{max-width:440px}.kp .cover.start>div:first-child{padding-top:14px}}
+.kp .rounds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kp .rounds button{position:relative;width:100%;height:100%;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:0;border-radius:16px;background:var(--c);color:#17303a;text-align:left;font:400 15px/1.35 var(--text);cursor:pointer}
+.kp .rounds svg{width:44px;height:44px;margin-bottom:auto}
+.kp .rounds b{font:600 21px/1.15 var(--display)}
+.kp .rounds .got{font-size:17px;letter-spacing:2px;line-height:1.2}
+@media(hover:hover){.kp .rounds button:hover b{text-decoration:underline;text-underline-offset:.12em}}
+@media(max-width:900px){.kp .rounds{grid-template-columns:minmax(0,1fr);gap:8px}.kp .rounds button{min-height:72px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:12px 16px}.kp .rounds svg{margin:0;grid-row:span 2}.kp .rounds .got{grid-column:3;grid-row:1/3}.kp .rounds b{align-self:end}.kp .rounds i{align-self:start}}
+.kp .rounds i{font-style:normal}
+/* игра */
+.kp #game{outline:0;padding:4px 0 24px}
+.kp .desk{--side:min(100vw - 12px,(100svh - 334px)*1.093);--side:min(100vw - 12px,max(300px,(100svh - 334px)*1.093));width:min(1240px,100% - 12px);margin-inline:auto;display:grid;justify-content:center;grid-template-columns:var(--side);gap:8px}
+.kp .bar{display:flex;align-items:center;gap:6px}
+.kp .bar button{flex:none;min-height:44px;min-width:44px;padding:0 11px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer;display:grid;place-items:center}
+.kp .bar h2{flex:1;font-size:19px;line-height:1.15;text-align:center;outline:0}.kp .bar h2 small{display:block;font:500 14px/1.3 var(--text);color:var(--mute);font-variant-numeric:tabular-nums}
+.kp #sound .off,.kp #sound[aria-pressed=false] .on{display:none}.kp #sound[aria-pressed=false] .off{display:inline}
+.kp .board{position:relative;width:var(--side);aspect-ratio:1000/915;border-radius:16px;overflow:hidden;background:var(--sea);touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.kp .board:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kp .board>svg{display:block;width:100%;height:100%}
+.around{font:500 var(--t) var(--text);fill:light-dark(#50717d,#9dbbc4);text-anchor:middle}
+.blank{fill:var(--blank)}
+.edge{fill:none;stroke:var(--rim);stroke-width:3.5;stroke-linejoin:round}
+.slot{fill:none;stroke:var(--rim);stroke-width:2.2;stroke-dasharray:3 7;stroke-linecap:round;stroke-linejoin:round}
+.ar{stroke:light-dark(#fffdf6,#22353d);stroke-width:2.4;stroke-linejoin:round}
+.pale .ar{opacity:.62}
+.town{fill:light-dark(#4c6069,#c9d6da)}
+.rv{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rv.bed{stroke:light-dark(#fff,#0f1f27);stroke-width:11;opacity:.85}.rv.run{stroke:#1487d4;stroke-width:6.5}
+.rv.dim{stroke:#1487d4;stroke-width:2.6;opacity:.5}
+.rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:4;stroke-dasharray:2 9}
+.hole{fill:light-dark(#fffdf6d9,#1a2c34d9);stroke:light-dark(#2f5f70,#b9d5dd);stroke-width:2.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.lab{font:600 var(--t) var(--text);fill:#14303a;stroke:#fffdf6;stroke-width:calc(var(--t)*.26);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.lab.main{font-size:calc(var(--t)*1.12)}
+.glow{animation:glow .8s ease-in-out infinite alternate}
+.slot.glow,.rv.glow{stroke:#ff6f3c;stroke-width:7;stroke-dasharray:none}.hole.glow{fill:#ffb35c;stroke:#ff6f3c}
+@keyframes glow{from{opacity:.35}to{opacity:1}}
+.cross{fill:none;stroke:#ff6f3c;stroke-width:3;vector-effect:non-scaling-stroke}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) backwards;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(1.22)}}
+.kp .board.no{animation:no .3s}@keyframes no{25%{translate:-5px 0}75%{translate:5px 0}}
+.kp .say2{margin:0;min-height:24px;font-size:16px;line-height:24px;text-align:center;max-width:none;font-weight:500}
+.kp .say2.bad{color:light-dark(#96502f,#eab08b)}
+.kp .hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:104px}
+.kp .hand button{display:grid;grid-template-rows:56px auto;gap:4px;align-items:center;justify-items:center;height:104px;padding:7px 6px;border:1px solid var(--edge);border-radius:14px;background:var(--soft);color:var(--ink);font:500 14px/1.15 var(--text);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.kp .hand button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--bg)}
+.kp .hand button.held{opacity:.35}
+.kp .hand svg{width:100%;height:56px;display:block;pointer-events:none}
+.held-piece{position:fixed;left:0;top:0;z-index:60;pointer-events:none;overflow:visible;filter:drop-shadow(0 8px 10px #12303a66)}
+.kp .info{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;align-items:start;padding:10px;border-radius:16px;background:var(--soft);min-height:96px}
+.kp .info.plain{grid-template-columns:minmax(0,1fr);padding:12px 14px}
+.kp .info img{border-radius:10px;aspect-ratio:3/2;object-fit:cover}
+.kp .info h3{font-size:21px}.kp .info h3 span{font:500 15px var(--text);color:var(--link)}
+.kp .info p{margin:3px 0 0;font-size:15.5px;line-height:1.4;max-width:none}.kp .info .cred{margin-top:4px;font-size:12px}
+.kp .layers{display:flex;flex-wrap:wrap;gap:8px}.kp .layers button{min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:12px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer}.kp .layers button[aria-pressed=true]{background:var(--ink);color:light-dark(#fcfcfa,#1a2022)}
+@media(min-width:1000px){.kp .desk{--side:min(100svh - 84px,100vw - 420px,840px);--side:min((100svh - 84px)*1.093,100vw - 420px,840px);grid-template-columns:var(--side) 330px;grid-template-rows:auto auto auto auto 1fr;gap:14px 26px}
+ .kp .board{grid-column:1;grid-row:1/6}.kp .bar{flex-wrap:wrap}.kp .bar h2{order:-1;flex:1 0 100%;text-align:left;font-size:32px}.kp .bar h2 small{font-size:17px;margin-top:4px}.kp .bar #sound{margin-right:auto}
+ .kp .say2{text-align:left;font-size:17px;min-height:48px}.kp .hand{min-height:124px}.kp .hand button{height:124px;grid-template-rows:72px auto}.kp .hand svg{height:72px}
+ .kp .info{grid-template-columns:minmax(0,1fr);gap:10px}.kp .info img{aspect-ratio:2/1}.kp .info p{font-size:17px}.kp .info h3{font-size:25px}}
+.kp .card-box{width:min(420px,100% - 24px);border:0;border-radius:22px;padding:28px 24px 24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 12px 60px #1a202255}
+.kp .card-box::backdrop{background:#22323a70}
+.kp .card-box h2{font-size:33px;outline:0}.kp .card-box p{margin:10px auto 0;font-size:17px;line-height:1.5}.kp .card-box .stars{font-size:46px;line-height:1.1;letter-spacing:4px;margin:0 0 8px;color:#f2a900}
+.kp .stars .z,.kp .got .z{opacity:.28}
+.kp .card-box .btns{display:grid;gap:10px;margin-top:20px}
+.kp #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+@media(prefers-reduced-motion:reduce){.pop,.glow,.kp .board.no{animation:none}}.fx-off :is(.pop,.glow),.fx-off .kp .board.no{animation:none}
+</style>
+<!-- site-meta -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://stokhch.github.io/kchr/map-game.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Собери карту республики. Игра · Карачаево-Черкесия">
+<meta property="og:description" content="Поставьте на место районы, города, реки, вершины и древние башни Карачаево-Черкесии. Карта точная, с рельефом, а о каждом месте есть короткий рассказ.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/map-game.html">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/map-game.jpg">
+<meta property="og:image:alt" content="Игра «Собери карту республики»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/effects.css">
+<script src="assets/effects.js" defer></script>
+<!-- /site-meta -->
+</head>
+<body id="top" class="kp">
+<header class="site"><a href="index.html#home">Карачаево-Черкесия</a><a href="index.html#map">Карта</a><a href="search.html">Поиск</a></header>
+<main>
+<div id="intro">
+<div class="cover start field c-sky"><div><div class="lang" role="group" aria-label="Язык игры"><button type="button" data-l="ru">Русский</button><button type="button" data-l="krc" lang="krc">Къарачай</button></div><h1 data-t="game">Собери карту республики</h1><p>Районы, города, реки, горы и древние башни перепутались. Поставьте каждое место туда, где оно находится на самом деле, и узнайте о нём что-то новое.</p>
+<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="look" hidden data-t="look">Рассмотреть карту</button></div><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
+<div class="globe"><svg id="art" viewBox="25 20 960 885" role="img" aria-label="Карта Карачаево-Черкесии: десять районов разного цвета с рельефом гор"></svg></div></div>
+<section class="block" id="levels" style="padding-bottom:clamp(20px,3vw,40px)"><div class="in"><h2 data-t="five">Пять слоёв карты</h2><ol class="rounds" id="rounds"></ol>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px"><div class="lang" id="mode" role="group" aria-label="Сложность"><button type="button" data-m="easy" data-t="easy">С контурами</button><button type="button" data-m="hard" data-t="hard">Без подсказок</button></div><span id="modeSay"></span></div></div></section>
+<section class="block" id="rules" style="padding-top:clamp(20px,3vw,40px)"><div class="in"><h2>Как играть</h2><p class="say">Перетащите деталь на карту. Можно и проще: нажмите на деталь, а потом на место на карте. Если промахнётесь, игра подскажет, в какую сторону искать. Чем меньше промахов, тем больше звёзд.</p>
+<details class="refs" id="sources" style="margin-top:20px"><summary style="font-weight:600;min-height:44px">Откуда данные</summary><ol>
+<li>Границы районов, реки, города и вершины: <a href="https://www.openstreetmap.org/copyright">© участники OpenStreetMap</a>, лицензия ODbL, выгрузка 27 декабря 2026 года. Линии немного упрощены. Площади районов посчитаны по этим же границам и могут отличаться от официальных на 1–2 %.</li>
+<li>Рельеф: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Tilezen, в основе спутниковая съёмка SRTM и набор GMTED2010).</li>
+<li>Карачаевские названия и часть сведений: <a href="https://elbrusoid.org/upload/iblock/2a7/hfiev33571pyxd4rk52synkiie29lmv5.pdf">С. А. Хапаев. Географические названия Карачая и Балкарии</a>. М.: Эльбрусоид, 2013. Названия нескольких районов взяты из OpenStreetMap.</li>
+<li>Высоты, телескопы, храмы и башни: <a href="index.html#places">страницы портала</a>, там же указаны источники.</li></ol></details></div></section>
+</div>
+<section id="game" tabindex="-1" aria-label="Игра" hidden><div class="desk">
+<div class="bar"><button type="button" id="back" data-t="back">Назад</button><h2 id="where" tabindex="-1"></h2><button type="button" id="swap"></button><button type="button" id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
+<div class="board" id="board" tabindex="0" role="application" aria-label="Карта. Стрелки двигают прицел, Enter ставит выбранную деталь."><svg id="map" viewBox="0 0 1000 915"></svg></div>
+<p class="say2" id="hint"></p>
+<div class="hand" id="hand" role="group" aria-label="Детали"></div>
+<div class="layers" id="layers" role="group" aria-label="Слои карты" hidden></div>
+<div class="info" id="info" hidden></div>
+<p id="live" aria-live="polite"></p>
+</div></section>
+<dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
+</main>
+<footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
+<script src="assets/map-data.js?v=1"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+// Надписи на двух языках.
+const TEXT={
+ ru:{game:'Собери карту республики',play:'Играть',go:'Продолжить',look:'Рассмотреть карту',five:'Пять слоёв карты',easy:'С контурами',hard:'Без подсказок',back:'Назад',next:'Дальше',again:'Ещё раз',done:'Слой готов!',all:'Карта собрана!',map:'Готовая карта',
+  modeSay:{easy:'Места отмечены на карте, осталось понять, где какое.',hard:'На карте только граница республики.'},
+  first:'Перетащите деталь на её место',miss:(a,over)=>`${over?`Здесь ${over}. `:''}Ищите ${a[1]} ${a[0]}`,close:'Совсем рядом, попробуйте ещё',tap:'Нажмите на любое место, чтобы узнать о нём',
+  used:n=>n?`Промахов: ${n}.`:'Ни одного промаха.',areas:'районы'},
+ krc:{game:'Къарачай-Черкесияны картасы',play:'Ойна',go:'Алгъа',look:'Картагъа къара',five:'Картаны беш къаты',easy:'Контурла бла',hard:'Къыйын',back:'Артха',next:'Алгъа',again:'Энтда бир',done:'Аперим!',all:'Машалла!',map:'Карта',
+  modeSay:{easy:'',hard:''},first:'',miss:(a,over)=>`Огъай${over?`, бу ${over}`:''}. ${a[0]}`,close:'Огъай, энтда бир',tap:'',used:n=>`✕ ${n}`}};
+const DIRS=[['→','восточнее'],['↘','юго-восточнее'],['↓','южнее'],['↙','юго-западнее'],['←','западнее'],['↖','северо-западнее'],['↑','севернее'],['↗','северо-восточнее']];
+const xy=(lon,lat)=>{const[a,b,c,d]=GEO.frame;return[(lon-a)/(b-a)*GEO.w,(d-lat)/(d-c)*GEO.h]};
+
+// Фото: [файл, автор, лицензия, страница снимка]. Без автора — снимки портала.
+const BY='https://creativecommons.org/licenses/',CC='https://commons.wikimedia.org/wiki/File:';
+const PIC={
+ c_elbrus:['LxAndrew','by-sa/3.0','%D0%AD%D0%BB%D1%8C%D0%B1%D1%80%D1%83%D1%81_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%93%D1%83%D0%BC%D0%B1%D0%B0%D1%88%D0%B8.JPG'],
+ c_ulgen:['Александр Байдуков','by-sa/4.0','Perspective_of_the_Dombay-Ulgen_gorge_in_the_south-eastern_direction.jpg'],
+ c_belalakaya:['Ted.ns','by-sa/4.0','%D0%91%D0%B5%D0%BB%D0%B0%D0%BB%D0%B0%D0%BA%D0%B0%D1%8F.jpg'],
+ c_dombay2:['Vyacheslav Argenberg','by/4.0','Dombay_peaks,_Dombay-Ulgen_and_Dzhuguturlyuchat,_Caucasus_Mountains,_Karachay-Cherkessia.jpg'],
+ c_arkhyz:['Alexxx1979','by-sa/4.0','Arkhyz,_mountains_P5090146_2350.jpg'],
+ c_teberda2:['Vyacheslav Argenberg','by/4.0','Teberda_Valley,_Karachay-Cherkessia.jpg'],
+ k_gumbashi:['Koatcue','by-sa/4.0','https://commons.wikimedia.org/w/index.php?curid=91632161'],
+ c_mamiya:['Kemal KOZBAEV','by-sa/4.0','%D0%91%D0%B0%D1%88%D0%BD%D1%8F_%D0%B1%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F_%D0%9C%D0%B0%D0%BC%D0%B8%D1%8F-%D0%9A%D0%B0%D0%BB%D0%B0.jpg'],
+ c_ratan2:['Александр с Кавказа','by/3.0','%D0%A0%D0%B0%D1%82%D0%B0%D0%BD_600_-_panoramio.jpg'],
+ c_honey:['NiaPol','by-sa/4.0','Medovyj_vodopad_1.jpg'],
+ c_kuban:['PhotoZuZ','by-sa/3.0','%D0%A0%D0%B5%D0%BA%D0%B0_%D0%9A%D1%83%D0%B1%D0%B0%D0%BD%D1%8C_-_panoramio.jpg']};
+
+// Слои. Место: [ключ или координаты, русское имя, карачаевское имя, рассказ, снимок, вид значка].
+const LAYERS=[
+{id:'areas',ru:'Районы',krc:'Районла',about:'Десять районов республики',c:'#ffc866',list:[
+ ['karachay','Карачаевский район','Къарачай район','Самый большой район. Здесь начинается Кубань, а на его границе стоит Эльбрус. Центр, город Карачаевск, в сам район не входит.','c_kuban','#35b89f'],
+ ['zelenchuk','Зеленчукский район','Зеленчук район','Здесь курорт Архыз и два знаменитых телескопа. Центр района — станица Зеленчукская.','c_arkhyz','#ff9f5a'],
+ ['urup','Урупский район','Уруп район','Самый западный район. Центр — станица Преградная на реке Уруп, а посёлок Медногорский вырос у медного рудника.','','#9a86ec'],
+ ['malo','Малокарачаевский район','Гитче Къарачай район','Самый восточный район, сосед Кисловодска. Центр — село Учкекен. Отсюда поднимаются на плато Бермамыт.','','#ffcb45'],
+ ['prikuban','Прикубанский район','','Район предгорной равнины вокруг Черкесска. Центр — посёлок Кавказский.','','#f283ad'],
+ ['dzheguta','Усть-Джегутинский район','','Горы здесь только начинаются. Центр — город Усть-Джегута на Кубани, а в долине Джегуты стоит аул Кызыл-Кала.','u_kzaul','#5fa8f5'],
+ ['khabez','Хабезский район','Хабез район','Район черкесских аулов по Малому Зеленчуку. Центр — аул Хабез.','','#93d465'],
+ ['adyge','Адыге-Хабльский район','Адыге-Хабль район','Лежит на севере и состоит из двух отдельных частей. Центр — аул Адыге-Хабль.','','#ff7d6e'],
+ ['abaza','Абазинский район','Абаза район','Создан в 2006 году после референдума. Две его части не касаются друг друга. Центр — аул Инжич-Чукун.','','#cb83e4'],
+ ['nogay','Ногайский район','Ногъай район','Самый маленький и самый северный район. Создан в 2007 году. Центр — посёлок Эркен-Шахар.','','#2cc3cf']]},
+{id:'towns',ru:'Города и аулы',krc:'Шахарла бла элле',about:'От столицы до аулов в горах',c:'#ff9d8c',list:[
+ [[42.0483,44.2285],'Черкесск','','Столица республики на берегу Кубани. В 1825 году здесь появилась казачья станица Баталпашинская.','u_ck','town'],
+ [[41.912,43.7716],'Карачаевск','Къарачай шахар','Город у слияния Теберды и Кубани. Его построили в 1920-е годы как центр Карачая и назвали Микоян-Шахар.','','town'],
+ [[41.9723,44.0859],'Усть-Джегута','Джёгетей-Аягъы','Название значит «устье Джегуты»: здесь эта река впадает в Кубань. Станицу основали в 1861 году.','','town'],
+ [[41.7437,43.4411],'Теберда','Теберди','Город-курорт среди сосновых лесов. Здесь управление Тебердинского национального парка и музей природы.','c_teberda2','town'],
+ [[42.5148,43.9466],'Учкекен','Ючкёкен','Имя переводится как «три куста». Первые жители построили здесь землянки в 1923 году.','','aul'],
+ [[41.5854,43.855],'Зеленчукская','Зеленчук-Стансе','Самая крупная станица республики. От неё дорога уходит в Архыз.','','aul'],
+ [[41.1918,43.9529],'Преградная','','Станицу на реке Уруп заложили 14 октября 1860 года, в праздник Покрова.','','aul'],
+ [[41.7696,44.0461],'Хабез','Хабез','Черкесский аул на Малом Зеленчуке. Основан в 1830-е годы, до революции носил имя князя Касаева.','','aul'],
+ [[41.2804,43.5631],'Архыз','Архыз','Горный посёлок. Ниже по долине сохранились храмы аланского города X века, выше работает большой курорт.','c_arkhyz','ski'],
+ [[41.6269,43.2905],'Домбай','Доммай','Горнолыжный курорт на высоте около 1650 м. «Доммай» по-карачаевски значит «зубр».','c_dombay2','ski'],
+ [[42.0962,43.454],'Учкулан','Учкулан','Старинный аул Большого Карачая. Рядом сливаются Уллукам и Учкулан, и дальше течёт уже Кубань.','c_kuban','aul']]},
+{id:'rivers',ru:'Реки',krc:'Суула',about:'Девять рек и речных долин',c:'#7cc9f7',list:[
+ ['kuban','Кубань','Къобан','Главная река республики. Рождается у подножия Эльбруса и течёт до Азовского моря.','c_kuban'],
+ ['teberda','Теберда','Теберди','Её дают Аманауз и Гоначхир, реки Главного хребта. Впадает в Кубань у Карачаевска.','c_teberda2'],
+ ['bz','Большой Зеленчук','Уллу-Инджик','Начинается в Архызе, где сливаются Псыш и Кизгыч. Впадает в Кубань у Невинномысска.',''],
+ ['mz','Малый Зеленчук','Гитче-Инджик','Его образуют две реки, Аксаут и Маруха. На берегах стоят абазинские и черкесские аулы.',''],
+ ['aksaut','Аксаут','Схауат','Восточный исток Малого Зеленчука. Течёт с ледников Главного хребта.',''],
+ ['marukha','Маруха','Морх','Западный исток Малого Зеленчука. Начинается у Марухского ледника.',''],
+ ['urup','Уруп','Уруп','По одной из версий, имя значит «бурная». Начинается на хребте Абишира-Ахуба и течёт на север, к Кубани.',''],
+ ['laba','Большая Лаба','Уллу-Лаба','Течёт по западному краю республики. Дальше сливается с Малой Лабой, и вместе они дают реку Лабу.',''],
+ ['podkumok','Подкумок','Тёбен-Гум','Начинается у перевала Гумбаши и бежит к Кисловодску. Впадает не в Кубань, а в Куму.','']]},
+{id:'peaks',ru:'Горы и озёра',krc:'Таула бла кёлле',about:'Вершины, перевалы и вода',c:'#8fdc9b',list:[
+ [[42.4378,43.3524],'Эльбрус','Минги-Тау','Высочайшая гора России, 5642 м. Это спящий вулкан с двумя вершинами, он стоит на границе с Кабардино-Балкарией.','c_elbrus','peak'],
+ [[41.7258,43.2439],'Домбай-Ульген','Доммай-Ёлген','Самая высокая вершина над Домбаем, 4047 м. Имя переводят как «убитый зубр».','c_ulgen','peak'],
+ [[41.5824,43.2648],'Белалакая','Бели-Ала-Къая','Острый пик над Домбайской поляной, около 3860 м. Впервые на него поднялись в 1904 году.','c_belalakaya','peak'],
+ [[41.2694,43.4215],'Гора София','София','Высота 3637 м. Ледники горы питают Софийские водопады, главный из них падает с 70 м.','u_sofia2','peak'],
+ [[42.4412,43.7048],'Бермамыт','Бурмабут','Вершина плато, 2592 м. Отсюда до Эльбруса около 30 км по прямой, и видно его целиком.','','peak'],
+ [[42.1841,43.7756],'Перевал Гумбаши','Гум-Башы','Высота около 2040 м. Здесь дорога из Карачаевска переваливает к Кисловодску, рядом начинается Подкумок.','k_gumbashi','pass'],
+ [[41.8668,43.2441],'Клухорский перевал','Клухор','Высота 2781 м. Через него шла старая Военно-Сухумская дорога, за перевалом Абхазия.','','pass'],
+ [[41.7435,43.437],'Озеро Кара-Кёль','Къара-Кёл','«Чёрное озеро» прямо в городе Теберда. Летом здесь купаются.','u_karakel','lake'],
+ [[42.5872,43.884],'Медовые водопады','','Пять водопадов в ущелье Аликоновки. Самый высокий, Большой Медовый, около 18 м.','c_honey','fall'],
+ [[42.2743,44.2308],'Кубанское водохранилище','','Самый большой водоём республики, почти 49 км². Лежит рядом с Черкесском.','','lake']]},
+{id:'sights',ru:'Башни, храмы, телескопы',krc:'Къалала, клисала, телескопла',about:'Семь мест, где стоит побывать',c:'#d3a2f2',list:[
+ [[41.4408,43.6467],'Телескоп БТА','БТА','Зеркало диаметром 6 м на высоте 2070 м. До 1993 года это был крупнейший оптический телескоп мира.','u_bta','dome'],
+ [[41.5871,43.8259],'РАТАН-600','РАТАН-600','Радиотелескоп в виде кольца шириной 576 м. Слушает космос у станицы Зеленчукской.','c_ratan2','ring'],
+ [[41.8659,43.6369],'Сентинский храм','Сынты клиса','Аланский храм над Тебердой. Надпись на стене называет точный день: 2 апреля 965 года.','u_senty2','church'],
+ [[41.8896,43.8044],'Шоанинский храм','Чууана клиса','Аланский храм конца X или начала XI века. Стоит на уступе горы Шоана над Кубанью.','u_shoana','church'],
+ [[41.4,43.79],'Лесо-Кяфарское городище','','Аланский город X–XIV веков. На каменных склепах, похожих на дольмены, видны рисунки.','','ruin'],
+ [[42.1493,43.4382],'Башня Мамия-Кала','Мамия-Къала','Боевая башня на скале над дорогой к аулу Хурзук.','c_mamiya','tower'],
+ [[42.024,43.894],'Башня Гошаях-Кала','','Сторожевая башня высотой 10 м у аула Кызыл-Кала. Стоит на скалистом мысу над долиной Джегуты.','','tower']]}];
+
+// Значки мест, рисунок в клетке 40 на 40 с центром в нуле.
+const ICON={
+ town:['#ff6f61','M-11 9V-3H-4V-10H5V9ZM5 9V0H12V9Z'],aul:['#ff9a3d','M-11 0L0 -10L11 0H8V9H-8V0ZM-3 9V3H3V9Z'],ski:['#e85fa0','M-12 9L-3 -9L2 0L5 -4L12 9Z'],
+ peak:['#7b6cf0','M-12 9L-1 -10L4 -2L6 -5L13 9Z'],pass:['#e98a2e','M-13 8V-8Q-7 -8 -4 -1Q0 5 4 -1Q7 -8 13 -8V8Z'],lake:['#159bd8','M-12 0Q0 -11 12 0Q10 9 0 9T-12 0Z'],fall:['#14a7b8','M-10 -10H10V-5H7V9H3V-5H-1V9H-5V-5H-10Z'],
+ dome:['#4f7df0','M-10 9V2A10 10 0 0 1 10 2V9ZM-2 -7L3 -8L5 1H0Z'],ring:['#0fa58f','M0 -10A10 10 0 1 0 .1 -10ZM0 -5A5 5 0 1 1 -.1 -5Z'],church:['#a05fe0','M-9 9V1H-5V-4Q0 -9 5 -4V1H9V9ZM-1 -13H1V-6H-1Z'],ruin:['#b98044','M-11 9V-5H-6V9ZM-2 9V-9H3V9ZM7 9V-1H11V9Z'],tower:['#d65a4a','M-6 10L-5 -7H-7V-11H-3V-9H-1V-11H1V-9H3V-11H7V-7H5L6 10Z']};
+const pin=(kind,k=1)=>{const[c,d]=ICON[kind];return`<g transform="scale(${k})"><circle r="19" fill="${c}" stroke="#fffdf6" stroke-width="3"/><path d="${d}" fill="#fffdf6" fill-rule="evenodd" transform="scale(.88)"/></g>`};
+
+const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
+ const it={id:li+'-'+i,li,ru,krc,text,pic,type:li===0?'area':li===2?'river':'point'};
+ if(it.type==='area')Object.assign(it,GEO.areas[key],{color:look});
+ else if(it.type==='river')Object.assign(it,GEO.rivers[key],{color:'#1487d4'});
+ else{it.at=xy(...key);it.kind=look;it.color=ICON[look][0]}
+ return it;
+}));
+// Центр и размер контура нужны, чтобы вести деталь за пальцем.
+const gauge=document.createElementNS('http://www.w3.org/2000/svg','svg');gauge.setAttribute('viewBox','0 0 1000 915');gauge.style.cssText='position:absolute;width:1000px;height:915px;left:-3000px;top:0;visibility:hidden';gauge.setAttribute('aria-hidden','true');document.body.append(gauge);
+for(const it of items.flat())if(it.d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',it.d);p.setAttribute('fill-rule','evenodd');gauge.append(p);const b=p.getBBox();it.box=[b.x,b.y,b.width,b.height];it.mid=[b.x+b.width/2,b.y+b.height/2];it.path=p}else it.mid=it.at;
+
+let save={lang:'ru',mode:'easy',easy:[],hard:[],mute:false};
+try{const s=JSON.parse(localStorage.getItem('mapgame'));if(s)save={...save,...s};if(!TEXT[save.lang])save.lang='ru';if(save.mode!=='hard')save.mode='easy'}catch(e){}
+const keep=()=>{try{localStorage.setItem('mapgame',JSON.stringify(save))}catch(e){}};
+const t=k=>TEXT[save.lang][k],name=it=>save.lang==='krc'&&it.krc||it.ru,title=L=>L[save.lang];
+const langOf=it=>save.lang==='krc'&&it.krc?'krc':'ru';
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('fx-off');
+
+// Звук: короткие ноты без файлов.
+let audio;const beep=(notes,type='triangle',vol=.09)=>{
+ if(save.mute)return;try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();
+ notes.forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.085;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+.22);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+.24)})}catch(e){}};
+
+const map=$('#map'),board=$('#board'),hand=$('#hand'),info=$('#info'),hint=$('#hint');
+let li=-1,placed=new Set,queue=[],cards=[],picked=null,misses=0,tries=new Map,free=false,last=null,drag=null,cursor=null,over=false;
+const relief=(id,d)=>`<clipPath id="${id}"><path d="${d}" clip-rule="evenodd"/></clipPath><image href="assets/images/map_relief.webp" width="1000" height="915" clip-path="url(#${id})" preserveAspectRatio="none" pointer-events="none"/>`;
+const unit=()=>1000/(board.clientWidth||1000);
+
+const AROUND=[[215,110,'Краснодарский край'],[810,58,'Ставропольский край'],[140,800,'Абхазия'],[900,868,'Кабардино-'],[900,0,'Балкария'],[590,905,'Грузия']];
+function draw(pop){
+ const u=unit(),easy=save.mode==='easy',on=it=>placed.has(it.id),full=n=>free||li>n||n<li;
+ const areas=items[0],areasOn=li===0&&!free?areas.filter(on):areas,L=items[li];
+ const k=Math.max(.62,u*.62),fx=it=>pop===it?' class="pop"':'';
+ let s=`<style>.around,.lab{--t:${((board.clientWidth>560?15:12.5)*u).toFixed(1)}px}</style>`;
+ s+=AROUND.map(([x,y,n])=>`<text class="around" x="${x}" y="${y||868+14*u}">${n}</text>`).join('');
+ s+=`<path class="blank" d="${GEO.border}"/>`;
+ if(areasOn.length){s+=`<g class="${li?'pale':''}">`+areasOn.map(a=>`<path class="ar${pop===a?' pop':''}" d="${a.d}" fill="${a.color}" fill-rule="evenodd"/>`).join('')+'</g>'+relief('cut',areasOn.length===10?GEO.border:areasOn.map(a=>a.d).join(''))}
+ if(!li&&!free&&easy)s+=areas.filter(a=>!on(a)).map(a=>`<path class="slot${hot(a)}" d="${a.d}"/>`).join('');
+ else if(!li&&!free)s+=areas.filter(a=>!on(a)&&hot(a)).map(a=>`<path class="slot glow" d="${a.d}"/>`).join('');
+ if(li!==1)s+=['ck','kch'].map(c=>`<path class="town" d="${GEO.areas[c].d}" fill-rule="evenodd" opacity=".75"/>`).join('');
+ const rv=items[2];
+ if(li===2){
+  if(easy||free)s+=rv.filter(r=>!free&&!on(r)).map(r=>`<path class="rv dry${hot(r)}" d="${r.d}"/>`).join('');
+  else s+=rv.filter(r=>!on(r)&&hot(r)).map(r=>`<path class="rv dry glow" d="${r.d}"/>`).join('');
+  const shown=rv.filter(r=>free||on(r));
+  s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"${last===r?' style="stroke:#0a5fb0;stroke-width:9"':''}/>`).join('');
+ }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}"/>`).join('');
+ s+=`<path class="edge" d="${GEO.border}"/>`;
+ if(L?.[0].type==='point'){
+  if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${p.at[0]}" cy="${p.at[1]}" r="${(9.5*u).toFixed(1)}"/>`).join('');
+  s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${p.at})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
+ }
+ if(cursor)s+=`<path class="cross" d="M${cursor[0]-22} ${cursor[1]}h44M${cursor[0]} ${cursor[1]-22}v44"/><circle class="cross" cx="${cursor[0]}" cy="${cursor[1]}" r="12"/>`;
+ map.innerHTML=s;labels(k*19);
+}
+const hot=it=>!free&&!placed.has(it.id)&&(tries.get(it.id)||0)>=2&&picked===it?' glow':'';
+
+// Подписи ставятся там, где не заденут соседние подписи и значки; лишние не показываются.
+function labels(r){
+ const L=items[li],u=unit(),shown=L.filter(i=>free||placed.has(i.id)),boxes=[];
+ if(L[0].type==='point')for(const p of L)if(free||placed.has(p.id)||save.mode==='easy')boxes.push([p.at[0]-r,p.at[1]-r,2*r,2*r]);
+ const hit=b=>b[0]<4||b[1]<4||b[0]+b[2]>996||b[1]+b[3]>911||boxes.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]);
+ for(const it of [...shown].sort((a,b)=>(b===last)-(a===last)||(b.km2||0)-(a.km2||0))){
+  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(it===last?' main':''));e.setAttribute('lang',langOf(it));
+  e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал) /,'');map.append(e);
+  const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=it.at,g=r+3*u;
+  const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g]];
+  const p=spots.find(([a,c])=>!hit([a,c,w,h]))||(it===last?spots.find(([a])=>a>4&&a+w<996)||spots[0]:null);
+  if(!p){e.remove();continue}
+  boxes.push([...p,w,h]);e.setAttribute('x',p[0]);e.setAttribute('y',p[1]+h*.82);
+ }
+}
+
+const shapeSvg=(it,cls='')=>{
+ if(it.type==='point')return`<svg viewBox="-24 -24 48 48" ${cls} aria-hidden="true">${pin(it.kind)}</svg>`;
+ const[x,y,w,h]=it.box,m=it.type==='river'?Math.max(w,h)*.09:6,sw=Math.max(w,h)*.045;
+ return`<svg viewBox="${x-m} ${y-m} ${w+2*m} ${h+2*m}" ${cls} aria-hidden="true">${it.type==='river'?`<path d="${it.d}" fill="none" stroke="#1487d4" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="${it.d}" fill="${it.color}" fill-rule="evenodd"/>`+relief('h'+it.id,it.d)}</svg>`;
+};
+function deal(){
+ while(cards.length<3&&queue.length)cards.push(queue.shift());
+ if(!cards.includes(picked))picked=cards[0]||null;
+ hand.innerHTML='';
+ for(const it of cards){
+  const b=document.createElement('button');b.type='button';b.lang=langOf(it);b.innerHTML=shapeSvg(it)+`<span>${name(it).replace(/ район$/,'')}</span>`;
+  b.setAttribute('aria-pressed',it===picked);b.addEventListener('pointerdown',e=>grab(e,it,b));
+  b.addEventListener('click',()=>pick(it));hand.append(b);
+ }
+}
+function pick(it){picked=it;[...hand.children].forEach((b,i)=>b.setAttribute('aria-pressed',cards[i]===it));draw()}
+function head(){
+ const L=LAYERS[li],h=$('#where');h.lang=save.lang;h.textContent=free?t('map'):title(L);
+ if(!free){const m=document.createElement('small');m.textContent=`${placed.size} / ${items[li].length}`;h.append(m)}
+}
+function tell(text,bad){hint.textContent=text||'';hint.lang=save.lang;hint.classList.toggle('bad',!!bad)}
+function card(it){
+ last=it;info.hidden=false;const p=it.pic,c=PIC[p];
+ info.className='info'+(p?'':' plain');
+ const two=it.krc&&it.krc!==it.ru?`<span lang="${save.lang==='krc'?'ru':'krc'}">${save.lang==='krc'?it.ru:it.krc}</span>`:'';
+ info.innerHTML=`${p?`<img src="photos/map/${p}.webp" alt="" width="480" height="320">`:''}<div><h3 lang="${langOf(it)}">${name(it)} ${two}</h3><p>${it.text}${it.km2?` Площадь ${String(it.km2).replace(/\B(?=\d{3}$)/,' ')} км².`:''}</p>${c?`<p class="cred"><a href="${c[2].startsWith('http')?c[2]:CC+c[2]}" target="_blank" rel="noopener">${c[0]}</a>, <a href="${BY+c[1]}" target="_blank" rel="noopener">CC ${c[1].replace('/',' ').toUpperCase()}</a></p>`:''}</div>`;
+}
+
+// Куда попали. Возвращает [верно, что на этом месте].
+const inside=(it,x,y)=>{const p=gauge.createSVGPoint();p.x=x;p.y=y;return it.path.isPointInFill(p)};
+const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const river=(it,x,y)=>{it.dots??=Array.from({length:161},(_,i)=>{const p=it.path.getPointAtLength(it.path.getTotalLength()*i/160);return[p.x,p.y]});return Math.min(...it.dots.map(p=>far(p,[x,y])))};
+function test(it,at,dragged){
+ const u=unit(),L=items[li],[x,y]=at;
+ if(it.type==='area'){
+  if(dragged)return[far(at,it.mid)<Math.max(50,30*u)||inside(it,x,y)&&far(at,it.mid)<100,null];
+  const under=L.find(a=>inside(a,x,y));return[under===it,under];
+ }
+ if(it.type==='river'){
+  if(dragged)return[far(at,it.mid)<Math.max(48,24*u),null];
+  const near=L.map(r=>[river(r,x,y),r]).sort((a,b)=>a[0]-b[0])[0];return[near[1]===it&&near[0]<Math.max(30,18*u),null];
+ }
+ const near=L.map(p=>[far(p.at,at),p]).sort((a,b)=>a[0]-b[0]);
+ if(save.mode==='easy'){const n=near.find(([,p])=>!placed.has(p.id));return[n[1]===it&&n[0]<Math.max(60,32*u),null]}
+ return[far(it.at,at)<Math.max(48,24*u),null];
+}
+function put(it,at,dragged){
+ if(over||free||!it)return;
+ const[ok,under]=test(it,at,dragged);
+ if(ok){
+  placed.add(it.id);cards=cards.filter(c=>c!==it);card(it);deal();cursor=null;draw(it);head();tell('');beep([523,784]);
+  $('#live').textContent=`${name(it)}. ${it.text}`;
+  if(placed.size===items[li].length){over=true;setTimeout(finish,calm()?500:1700)}
+  return;
+ }
+ misses++;tries.set(it.id,(tries.get(it.id)||0)+1);picked=it;beep([196,165],'sine',.12);
+ const goal=it.type==='river'&&!dragged?it.at:it.type==='area'&&!dragged?it.at:it.mid,d=[goal[0]-at[0],goal[1]-at[1]];
+ const dir=DIRS[(Math.round(Math.atan2(d[1],d[0])/(Math.PI/4))+8)%8];
+ tell(Math.hypot(...d)<45?t('close'):TEXT[save.lang].miss(dir,under&&name(under)),true);$('#live').textContent=hint.textContent;
+ [...hand.children].forEach((b,i)=>b.setAttribute('aria-pressed',cards[i]===it));draw();
+ board.classList.remove('no');void board.offsetWidth;board.classList.add('no');
+}
+function finish(){
+ if(li<0||!over)return;
+ const n=misses<2?3:misses<6?2:1,list=save[save.mode],all=()=>LAYERS.every((_,i)=>list[i]);
+ const had=all();list[li]=Math.max(list[li]||0,n);keep();rounds();beep([523,659,784,1047]);
+ const won=!had&&all(),next=LAYERS.findIndex((_,i)=>!list[i]);
+ const box=$('#box');box.innerHTML=`<p class="stars" role="img" aria-label="Звёзд: ${n} из 3">${stars(n)}</p><h2 id="boxT" tabindex="-1" lang="${save.lang}">${t(won?'all':'done')}</h2><p lang="${save.lang}">${TEXT[save.lang].used(misses)}</p><div class="btns"></div>`;
+ const add=(text,fn,line)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(line?' line':'');b.lang=save.lang;b.textContent=text;b.onclick=()=>{box.close();fn()};box.lastChild.append(b)};
+ if(next>=0)add(`${t('next')}: ${title(LAYERS[next])}`,()=>play(next));else add(t('look'),explore);
+ add(t('again'),()=>play(li),true);
+ box.showModal();box.querySelector('h2').focus();
+}
+const stars=n=>[1,2,3].map(i=>`<span${i>n?' class="z"':''}>★</span>`).join('');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function open_(){$('#intro').hidden=true;$('#game').hidden=false;scrollTo({top:$('#game').offsetTop-4,behavior:'instant'});if(location.hash!=='#play')history.pushState(null,'','#play')}
+function play(n){
+ li=n;free=false;over=false;placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
+ info.hidden=true;hand.hidden=false;$('#layers').hidden=true;open_();deal();head();draw();tell(t('first'));$('#where').focus({preventScroll:true});
+}
+function explore(n){
+ free=true;over=false;li=typeof n==='number'?n:0;last=null;cursor=null;info.hidden=true;hand.hidden=true;
+ const l=$('#layers');l.hidden=false;l.innerHTML='';LAYERS.forEach((L,i)=>{const b=document.createElement('button');b.type='button';b.lang=save.lang;b.textContent=title(L);b.setAttribute('aria-pressed',i===li);b.onclick=()=>explore(i);l.append(b)});
+ open_();head();draw();tell(t('tap'));
+}
+function home(){li=-1;over=false;$('#game').hidden=true;$('#intro').hidden=false;rounds();scrollTo({top:0,behavior:'instant'})}
+$('#back').onclick=()=>{if(location.hash==='#play')history.back();else home()};
+addEventListener('popstate',()=>{if(location.hash!=='#play'&&li>=0){$('#box').close();home()}});
+if(location.hash==='#play')history.replaceState(null,'',location.pathname+location.search);
+
+// Нажатие на карту.
+const point=e=>{const b=map.getBoundingClientRect();return[(e.clientX-b.left)/b.width*1000,(e.clientY-b.top)/b.height*915]};
+board.addEventListener('click',e=>{
+ if(li<0)return;const at=point(e);cursor=null;
+ if(!free){put(picked,at,false);return}
+ show(at);
+});
+function show(at){
+ const u=unit(),L=items[li],[x,y]=at;let it;
+ if(li===0)it=L.find(a=>inside(a,x,y));
+ else{const n=L.map(p=>[p.type==='river'?river(p,x,y):far(p.at,at),p]).sort((a,b)=>a[0]-b[0])[0];if(n[0]<32*u)it=n[1]}
+ if(!it)return;card(it);draw();tell('');$('#live').textContent=`${name(it)}. ${it.text}`;
+}
+board.addEventListener('keydown',e=>{
+ const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(step){e.preventDefault();cursor??=[500,450];const k=e.shiftKey?60:18;cursor=[Math.min(990,Math.max(10,cursor[0]+step[0]*k)),Math.min(905,Math.max(10,cursor[1]+step[1]*k))];draw()}
+ else if((e.key==='Enter'||e.key===' ')&&cursor){e.preventDefault();free?show(cursor):put(picked,cursor,false)}
+});
+
+// Перетаскивание: деталь в натуральном размере карты, на телефоне чуть выше пальца.
+function grab(e,it,b){
+ if(e.button||over||drag)return;
+ drag={it,b,x:e.clientX,y:e.clientY,id:e.pointerId,lift:e.pointerType==='mouse'?0:it.type==='point'?46:30,el:null};
+ b.setPointerCapture(e.pointerId);
+}
+const center=e=>[e.clientX,e.clientY-drag.lift];
+hand.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.el){
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  const u=unit(),{it}=drag,d=document.createElement('div');d.innerHTML=shapeSvg(it).replace('id="h','id="d').replace('url(#h','url(#d');
+  const el=drag.el=d.firstChild;el.classList.add('held-piece');
+  let w,h;if(it.type==='point')w=h=Math.max(.62,u*.62)*48/u*1.25;else{const v=el.viewBox.baseVal;w=v.width/u;h=v.height/u}
+  if(it.type==='river')el.firstElementChild.setAttribute('stroke-width',Math.max(8,3.5*u));
+  el.style.width=w+'px';el.style.height=h+'px';drag.w=w;drag.h=h;document.body.append(el);drag.b.classList.add('held');picked=it;
+  [...hand.children].forEach((x,i)=>x.setAttribute('aria-pressed',cards[i]===it));
+ }
+ const[x,y]=center(e);drag.el.style.transform=`translate(${x-drag.w/2}px,${y-drag.h/2}px)`;
+});
+const drop=(e,cancel)=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const{el,it,b}=drag;if(!el){drag=null;return}
+ const[x,y]=center(e),r=map.getBoundingClientRect();el.remove();b.classList.remove('held');drag=null;
+ b.addEventListener('click',e=>e.stopImmediatePropagation(),{once:true,capture:true});
+ if(!cancel&&x>r.left-20&&x<r.right+20&&y>r.top-20&&y<r.bottom+10)put(it,point({clientX:x,clientY:y}),true);
+};
+hand.addEventListener('pointerup',e=>drop(e));hand.addEventListener('pointercancel',e=>drop(e,true));
+
+function rounds(){
+ const list=save[save.mode],pics=['<path d="M4 8L16 4L28 8L40 4V34L28 40L16 34L4 40ZM16 4V34M28 8V40"/>','<path d="M6 38V20H18V8H30V38M30 38V24H40V38M2 38H42"/>','<path d="M8 4Q24 12 14 22T24 40M32 6Q22 14 32 24T36 40"/>','<path d="M3 38L18 8L26 24L31 16L42 38Z"/>','<path d="M12 40L14 16H10V6H16V10H20V6H24V10H28V6H34V16H30L32 40Z"/>'];
+ $('#rounds').innerHTML=LAYERS.map((L,i)=>`<li><button type="button" style="--c:${L.c}"><svg viewBox="0 0 44 44" fill="none" stroke="#17303a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${pics[i]}</svg><b lang="${save.lang}">${title(L)}</b><i>${save.lang==='krc'?L.ru:L.about}</i><span class="got" role="img" aria-label="Звёзд: ${list[i]||0} из 3">${stars(list[i]||0)}</span></button></li>`).join('');
+ document.querySelectorAll('#rounds button').forEach((b,i)=>b.onclick=()=>play(i));
+ const next=LAYERS.findIndex((_,i)=>!list[i]),any=LAYERS.some((_,i)=>save.easy[i]||save.hard[i]);
+ $('#start').textContent=next>0?`${t('go')}: ${title(LAYERS[next])}`:t('play');$('#start').lang=save.lang;$('#start').onclick=()=>play(Math.max(0,next));
+ $('#look').hidden=!any;
+}
+$('#look').onclick=()=>explore(0);
+function signs(){
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);e.lang=save.lang});
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===save.lang));
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===save.mode));
+ $('#modeSay').textContent=TEXT.ru.modeSay[save.mode];
+ const krc=save.lang==='krc',s=$('#swap');s.textContent=krc?'Рус':'Къар';s.lang=krc?'ru':'krc';s.setAttribute('aria-label',krc?'Русский язык':'Къарачай тил');
+ $('#sound').setAttribute('aria-pressed',!save.mute);rounds();
+}
+const speak=l=>{save.lang=l;keep();signs();if(li<0)return;head();tell('');if(last)card(last);if(free)$('#layers').querySelectorAll('button').forEach((b,i)=>{b.textContent=title(LAYERS[i]);b.lang=l});else deal();draw()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>speak(b.dataset.l));
+$('#swap').onclick=()=>speak(save.lang==='krc'?'ru':'krc');
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{save.mode=b.dataset.m;keep();signs()});
+$('#sound').onclick=()=>{save.mute=!save.mute;keep();signs();beep([659])};
+let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>li>=0&&draw(),120)});
+
+$('#art').innerHTML=items[0].map(a=>`<path class="ar" d="${a.d}" fill="${a.color}" fill-rule="evenodd"/>`).join('')+relief('artcut',GEO.border)+['ck','kch'].map(c=>`<path d="${GEO.areas[c].d}" fill="#4c6069" fill-rule="evenodd" opacity=".75"/>`).join('')+items[2].map(r=>`<path class="rv" stroke="#1487d4" stroke-width="3.4" d="${r.d}"/>`).join('')+[items[3][0],items[3][3],items[1][0],items[4][0],items[4][5]].map(p=>`<g transform="translate(${p.at})">${pin(p.kind,1.15)}</g>`).join('');
+signs();
+}
+</script></body></html>
