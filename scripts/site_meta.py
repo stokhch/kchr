@@ -12,7 +12,8 @@ SITE = "https://stokhch.github.io/kchr/"
 IMAGE = "photos/dombay.jpg"
 IMAGE_ALT = "Горы над Домбаем"
 IMAGES = {"quiz.html": ("photos/quiz.jpg", "Викторина «Знаешь ли ты Карачай?»"),
-          "game.html": ("photos/game.jpg", "Игра «Дорога на Минги-Тау»")}  # своя картинка для превью
+          "game.html": ("photos/game.jpg", "Игра «Дорога на Минги-Тау»"),
+          "map-game.html": ("photos/map-game.jpg", "Игра «Собери карту республики»")}  # своя картинка для превью
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- site-meta -->", "<!-- /site-meta -->"
 
