@@ -271,13 +271,13 @@ const steps=n=>`${n} ${plural(n,'ход','хода','ходов')}`,drops=n=>`${
 const TEXT={
  ru:{game:'Дорога на Минги-Тау',play:'Играть',go:'Продолжить',record:'Игра на рекорд',map:'К карте',moves:'Ходы',dew:'Росинки',pts:'Очки',start:'Начать',next:'Дальше',again:'Ещё раз',share:'Поделиться',copied:'Ссылка скопирована',
   won:'Уровень пройден',top:'Вы на вершине!',lost:'Ходы закончились',fresh:'Новый рекорд!',hard:'Трудный',rest:'Осталось собрать:',most:'Наберите побольше очков',
-  nart:'Сосурук!',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
+  nart:'Сосурук!',anew:'Начать заново',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
   level:(n,all)=>`Уровень ${n} из ${all}`,high:m=>`${m} м над уровнем моря`,dare:n=>`Уложитесь в <b>${n}</b> ${plural(n,'ход','хода','ходов')}`,par:(a,b)=>`★★★ за ${a}, ★★ за ${b}.`,
   used:(n,m)=>`Вы уложились в ${steps(n)}${n<=m?` из ${m}`:''}.`,mine:n=>`Ваш рекорд: ${num(n)}.`,need:(s,n)=>`Для ${s===3?'трёх':'двух'} звёзд нужно ${n} или меньше.`,gift:(d,t)=>`Награда: ${drops(d)}${t?` и ${t[1].toLowerCase()}`:''}.`,
   have:n=>`У вас ${drops(n)}.`,more:n=>`Ещё 5 ходов за ${n}`,best:(g,all,d,r)=>[g?`Звёзд: ${g} из ${all}, росинок: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')},
  krc:{game:'Минги-Таугъа джол',play:'Ойна',go:'Алгъа',record:'Рекордха оюн',map:'Карта',moves:'Атламла',dew:'Чыкъ',pts:'Эсеб',start:'Башла',next:'Алгъа',again:'Энтда бир',share:'Тенглеринге айт',copied:'Болду',
   won:'Хорладынг!',top:'Минги-Тауну башына чыкъдынг!',lost:'Атламла бошалдыла',fresh:'Джангы рекорд!',hard:'Къыйын',rest:'Къалгъаны:',most:'Эсеб',
-  nart:'Сосуркъа!',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
+  nart:'Сосуркъа!',anew:'Башындан башла',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
   level:(n,all)=>`Оюн ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
   used:(n,m)=>`${n<=m?`${n} / ${m}`:n} атлам.`,mine:n=>`Рекорд: ${num(n)}.`,need:(s,n)=>`${'★'.repeat(s)} ${n} атлам.`,gift:(d,t)=>`Саугъа: ${d} чыкъ${t?` + <span class="ic gift" role="img" aria-label="${t[3]}" style='background-image:${ART[t[0]]}'></span>`:''}`,
   have:n=>`Чыкъ: ${num(n)}.`,more:n=>`Энтда 5 атлам (${n} чыкъ)`,best:(g,all,d,r)=>[g?`★ ${g} / ${all}. Чыкъ: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')}};
@@ -673,7 +673,7 @@ async function finish(me){
  [5,6,8,10].forEach((n,i)=>chime(TONES[n],i*.12));
  const top=lv===LEVELS.length-1,story=fact();
  card(`<p class="stars" role="img" aria-label="Звёзд: ${stars} из 3">${[1,2,3].map(i=>`<i class="${i>stars?'no':''}">★</i>`).join('')}</p><h2 id="boxT" lang="${save.lang}">${t(top?'top':'won')}</h2><p lang="${save.lang}"><b>${t('used',used,L.moves)}</b> ${fast?t('fresh'):was?t('mine',save.least[lv]):''} ${stars<3?t('need',stars+1,L.par[stars===2?1:0]):''}</p><p lang="${save.lang}">${t('gift',dew,gift)}</p><p class="fact ${L.color}">${story[0]} <a href="${story[1]}" target="_blank" rel="noopener">Подробнее</a></p>`,
-  [top?[t('share'),()=>share('Я на вершине Минги-Тау! Попробуй и ты пройти все двенадцать уровней:'),true]:[`${t('next')}: ${place(LEVELS[lv+1])}, ${num(LEVELS[lv+1].up)} м`,()=>open_(lv+1)],[t('again'),()=>open_(lv)],[t('map'),toMap]],toMap);
+  [top?[t('anew'),()=>open_(0)]:[`${t('next')}: ${place(LEVELS[lv+1])}, ${num(LEVELS[lv+1].up)} м`,()=>open_(lv+1)],top?[t('share'),()=>share('Я на вершине Минги-Тау! Попробуй и ты пройти все двенадцать уровней:'),true]:[t('again'),()=>open_(lv)],[t('map'),toMap]],toMap);
  if(!calm())box.querySelectorAll('.stars i:not(.no)').forEach((s,i)=>s.animate([{scale:0,rotate:'-140deg'},{scale:1.6,rotate:'12deg',offset:.6,filter:'brightness(1.5)'},{scale:1,rotate:'0deg'}],{duration:480,delay:150+i*220,fill:'backwards',easing:'ease-out'}));
 }
 // Таблица рекордов: десять лучших игр на рекорд, хранится только в браузере игрока. Имя вводит человек, поэтому в разметку оно идёт как текст.
@@ -699,7 +699,7 @@ function lose(){
  }
  tone(330,0,.4);tone(262,.18,.6);
  const drop=f=>()=>{save.streak=0;save.fails[lv]=(save.fails[lv]||0)+1;keep();f()},rich=save.dew>=MORE;
- card(`<h2 id="boxT" lang="${save.lang}">${t('lost')}</h2><p>${tl('rest')}</p><ul class="goals"></ul>${rich?`<p>${tl('have',save.dew)}</p>`:''}`,[...(rich?[[t('more',MORE),()=>{save.dew-=MORE;keep();left=5;over=false;busy=false;hud();boardEl.focus({preventScroll:true});hintLater()}]]:[]),[t('again'),drop(()=>open_(lv))],[t('map'),drop(toMap)]],drop(toMap));
+ card(`<h2 id="boxT" lang="${save.lang}">${t('lost')}</h2><p>${tl('rest')}</p><ul class="goals"></ul>${rich?`<p>${tl('have',save.dew)}</p>`:''}`,[...(rich?[[t('more',MORE),()=>{save.dew-=MORE;keep();left=5;over=false;busy=false;hud();boardEl.focus({preventScroll:true});hintLater()}]]:[]),[t('anew'),drop(()=>open_(0))],[t('map'),drop(toMap)]],drop(toMap));
  goals(box.querySelector('.goals'));box.querySelectorAll('.ok').forEach(e=>e.remove());
 }
 let esc_=null;
@@ -809,13 +809,15 @@ function speak(l){save.lang=l;keep();signs();map();rules();if(L)bag()}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.l)));
 $('#swapLang').addEventListener('click',()=>speak(save.lang==='krc'?'ru':'krc'));
 $('#sound').addEventListener('click',()=>{save.mute=!save.mute;keep();muted();wake();chime(TONES[5])});muted();
-$('#start').addEventListener('click',()=>open_(opened()));$('#endless').addEventListener('click',()=>open_(-1));
+$('#start').addEventListener('click',()=>open_(ended()?0:opened()));$('#endless').addEventListener('click',()=>open_(-1));
 
+// Вся дорога пройдена: игра начинается заново с первого уровня, звёзды и рекорды остаются.
+const ended=()=>save.stars.filter(Boolean).length>=LEVELS.length;
 function map(){
  const now=opened(),got=save.stars.reduce((a,b)=>a+(b||0),0);
  $('.stops').innerHTML=LEVELS.map((l,i)=>{const s=save.stars[i]||0,shut=i>now;return`<li style="left:${l.at[0]/4}%;top:${l.at[1]/5}%"><button type="button" class="${s?'done':i===now?'now':''}${l.hard?' hard':''}"${shut?' aria-disabled="true"':''} aria-label="Уровень ${i+1}, ${l.name}, высота ${l.up} метров${s?`, звёзд: ${s}`:shut?', ещё закрыт':''}" title="${place(l)}">${i+1}${s?`<em aria-hidden="true">${'★'.repeat(s)}</em>`:''}<small aria-hidden="true"><span lang="${save.lang}">${place(l)}</span><br>${num(l.up)}&nbsp;м</small></button></li>`}).join('');
  $('.stops').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=opened())open_(i)}));
- $('#start').lang=save.lang;$('#start').textContent=got&&save.stars.filter(Boolean).length<LEVELS.length?`${t('go')}: ${place(LEVELS[now])}`:t('play');
+ $('#start').lang=save.lang;$('#start').textContent=ended()?t('anew'):got?`${t('go')}: ${place(LEVELS[now])}`:t('play');
  const b=$('#best');b.hidden=!got&&!save.best;b.lang=save.lang;b.textContent=t('best',got,LEVELS.length*3,save.dew,save.best);
  if(save.top.length)tops($('#tops'));else $('#tops').innerHTML='<p>Пока пусто. Нажмите «Игра на рекорд»: тридцать ходов, чтобы набрать как можно больше очков. Здесь появятся десять лучших результатов на этом устройстве.</p>';
 }
