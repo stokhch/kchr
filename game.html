@@ -84,6 +84,11 @@
 .kp .under{position:relative;min-height:64px}
 .kp .note{position:absolute;z-index:7;inset:0 0 auto;margin:0;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;padding:10px 12px;border-radius:14px;background:light-dark(#fcfcfa,#1f2a2e);border:1px solid var(--edge);box-shadow:0 6px 22px #1a2a3340;font-size:15px;line-height:1.35}.kp .note[hidden]{display:none}
 .kp .note .ic{width:52px;height:52px;border-radius:12px;background-color:#235b82;background-size:88%}.kp .note b{display:block;font:500 20px/1.2 var(--display)}.kp .note p{margin:3px 0 0}.kp .note small{display:block;margin-top:3px;font-size:14px;color:var(--link);font-weight:500}.kp .note b{padding-right:34px}.kp .note button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.kp .guest{position:absolute;z-index:6;inset:0 0 auto;display:flex;gap:10px;align-items:center;width:100%;padding:0;border:0;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:400 16px/1.35 var(--text)}.kp .guest[hidden]{display:none}
+.kp .guest .face{flex:none;width:100px;aspect-ratio:264/370;border-radius:12px;background:center/cover no-repeat #235b82;box-shadow:0 4px 14px #1a2a3340}.kp .guest .face.small{background-size:88%;aspect-ratio:1}
+.kp .guest .says{position:relative;flex:1;min-width:0;padding:10px 14px;border-radius:14px;background:light-dark(#fcfcfa,#1f2a2e);border:1px solid var(--edge)}.kp .guest .says::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;rotate:45deg;background:inherit;border:solid var(--edge);border-width:0 0 1px 1px}
+.kp .guest :is(b,q,small){display:block}.kp .guest b{font:500 19px/1.2 var(--display)}.kp .guest q{margin-top:3px}.kp .guest q::before,.kp .guest q::after{content:none}.kp .guest small{margin-top:4px;font-size:14px;color:var(--mute)}
+@media(max-height:700px){.kp .guest{font-size:15px}.kp .guest .face{width:84px}.kp .guest .says{padding:7px 12px}}
 .kp .bag button .ic{width:36px;height:42px;margin:auto}
 .kp .bag button[aria-pressed=true]{background:var(--f);box-shadow:inset 0 0 0 2px var(--accent)}
 .kp .bag small{position:absolute;right:-6px;bottom:-4px;min-width:23px;padding:0 6px;border-radius:12px;background:var(--accent);color:#fff;font:600 14px/23px var(--text)}
@@ -150,14 +155,14 @@
 </svg><ol class="stops" aria-label="Уровни"></ol></div></div>
 <section class="block" id="records"><div class="in"><h2 data-t="table">Рекорды</h2><div id="tops"></div></div></section>
 <section class="block" id="rules"><div class="in"><h2>Как играть</h2><p class="say">Меняйте местами соседние фишки, чтобы три одинаковых цветка встали в ряд или четыре сложились квадратом. Нажмите на цветок, и под полем появится справка о нём. На телефоне фишку можно просто сдвинуть пальцем, на компьютере подойдут мышь или стрелки и Enter. Соберите всё, что просит уровень, уложившись в отведённые ходы. Чем меньше потратите, тем больше звёзд: отметки видны на шкале над полем.</p>
-<ul class="kit" id="powers"></ul><p style="margin-top:20px">Герои, боги и соперники взяты из карачаевской мифологии и нартских сказаний: <a href="narts.html">нарты</a>, <a href="spirits.html#gods">боги и духи</a>, <a href="beliefs.html">древние верования</a>.</p><h2 style="margin:clamp(40px,5vw,64px) 0 .45em">Что мешает и что помогает</h2><ul class="kit" id="blocks"></ul><h2>Какие цветы и деревья на поле</h2><p class="say">Чем выше уровень, тем более высокогорные цветы. В горах их нельзя рвать, а здесь можно собирать сколько угодно.</p><div id="pieces"></div><p style="margin-top:20px"><a href="nature-karachay.html">Флора и фауна Карачая</a></p>
+<ul class="kit" id="powers"></ul><p style="margin-top:20px">Иногда герои мифов выходят под поле и говорят. Русские реплики придуманы для игры, а по-карачаевски герои говорят пословицами и строками из песен. <a href="spirits.html#faces">Кто нарисован и откуда их черты</a>.</p><p>Герои, боги и соперники взяты из карачаевской мифологии и нартских сказаний: <a href="narts.html">нарты</a>, <a href="spirits.html#gods">боги и духи</a>, <a href="beliefs.html">древние верования</a>.</p><h2 style="margin:clamp(40px,5vw,64px) 0 .45em">Что мешает и что помогает</h2><ul class="kit" id="blocks"></ul><h2>Какие цветы и деревья на поле</h2><p class="say">Чем выше уровень, тем более высокогорные цветы. В горах их нельзя рвать, а здесь можно собирать сколько угодно.</p><div id="pieces"></div><p style="margin-top:20px"><a href="nature-karachay.html">Флора и фауна Карачая</a></p>
 <details class="refs" id="sources" style="margin-top:20px"><summary style="font-weight:600;min-height:44px">Источники</summary><ol><li>Д. С. Салпагаров. <a href="https://elbrusoid.org/upload/iblock/dd6/gf8ekcogharoqsaqji75u9s1ugaass0l.pdf">Тебердинский государственный биосферный заповедник</a>: таблица 1 (виды Красной книги) и приложение 1 (эндемики Кавказа).</li><li><a href="https://bastak-eao.ru/f/krasnaya_kniga_rf_rasteniya_perechen_vidov_2023.pdf">Перечень растений Красной книги России</a>, 2023 год.</li><li>Высотные пояса: <a href="https://npsochi.ru/upload/iblock/c7f/e6rv490341peglxqkaj0241v0a6c8sd1.pdf">список редких растений Сочинского нацпарка</a> (пион, лилия, шафраны, мускари), <a href="https://ru.wikipedia.org/wiki/%D0%A0%D0%BE%D0%B4%D0%BE%D0%B4%D0%B5%D0%BD%D0%B4%D1%80%D0%BE%D0%BD_%D0%BA%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9">Википедия</a> (рододендрон), <a href="https://shipunov.depo.msu.ru/shipunov/school/books/ivanov2002_redk_ischez_rast_stavropolya.pdf">А. Л. Иванов. Редкие и исчезающие растения Ставрополья</a> (подснежник), подписи к снимкам «Плантариума»: <a href="https://www.plantarium.ru/lang/en/page/view/item/7517.html">горечавка</a>, <a href="https://www.plantarium.ru/lang/en/page/image/id/615656.html">рябчик</a>, <a href="https://www.plantarium.ru/lang/en/page/image/id/775317.html">прострел</a>, <a href="https://www.plantarium.ru/lang/en/page/image/id/658922.html">шафран Шарояна</a>, <a href="https://www.plantarium.ru/lang/en/page/image/id/443703.html">пролеска</a>, <a href="https://www.plantarium.ru/lang/en/page/view/item/44515/part/6.html">молодило</a>, <a href="https://www.plantarium.ru/lang/en/page/view/item/41358.html">мускари</a>, <a href="https://www.plantarium.ru/page/prev/for/438802.html">адонис</a>, <a href="https://www.plantarium.ru/lang/en/page/image/id/525759.html">крестовник</a>. Отдельно: <a href="https://www.binran.ru/upload/caucasian/pdf/61.1.%20Primula.pdf">первоцвет</a> (Ботанический институт РАН), <a href="https://liliumspeciesfoundation.org/lilium-monadelphum/">лилия</a>, <a href="https://cicon.ru/tissyagodny.html">тис</a>, <a href="https://cicon.ru/orchis-purpurea.html">ятрышник</a>, <a href="https://cyberleninka.ru/article/n/bereza-radde-betula-raddeana-nhautv-v-lesnyh-ekosistemah-darinskogo-hrebta">берёза Радде</a>, <a href="https://en.wikipedia.org/wiki/Paeonia_tenuifolia">пион тонколистный</a>. На «Плантариуме» есть и <a href="https://www.plantarium.ru/page/redbook/id/235.html">Красная книга Карачаево-Черкесии 1988 года</a>.</li><li>Окраска первоцвета почколистного: <a href="https://flora.kadel.cz/cb/kvCard8789.html">Rock Garden Plants</a>.</li><li>Высоты: Черкесск, Усть-Джегута и Карачаевск по Википедии, Теберда по <a href="https://nashaplaneta.net/europe/russia/karachaevo-cherkessiya-teberda">«Нашей планете»</a>, Домбай и Мусса-Ачитара по <a href="index.html#dombay">путеводителю портала</a>. Остальные селения: координаты <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> и модель рельефа <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, с округлением до 10 метров. В самом селении высота меняется от улицы к улице.</li><li>Карачаевские надписи: <a href="language.html">разговорник под редакцией М. А. Хабичева</a>, 1990; А. К. Аппоев. <a href="https://elbrusoid.org/upload/iblock/0c7/wl9j4s04ji1vpw6wtubaek42phx1k6s7.doc">Русско-карачаево-балкарский разговорник</a>, 2008; Х. М. Акбаев. <a href="https://elbrusoid.org/upload/iblock/b0e/664r3466oylq08l8up9aj763ozr3jryz.pdf">Карачаево-балкарские детские игры</a>, 2012; <a href="https://elbrusoid.org/dictionary/">словарь «Эльбрусоида»</a>.</li><li>Фотографии растений: <a href="https://commons.wikimedia.org/">Викисклад</a> и <a href="https://www.inaturalist.org/">iNaturalist</a>. Автор и лицензия указаны под каждым снимком, снимки кадрированы.</li></ol></details></div></section>
 </div>
 <section id="game" tabindex="-1" aria-label="Игра" hidden><div class="desk">
 <div class="bar"><button type="button" id="toMap" data-t="map">К карте</button><h2 id="where"></h2><button type="button" id="swapLang"></button><button type="button" id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
 <div class="hud"><div id="mv"><small data-t="moves">Ходы</small><b></b></div><ul class="goals" id="goals"></ul><div class="pts"><small id="ptsName">Очки</small><b id="pts">0</b></div><div class="limit" id="limit" aria-hidden="true"></div></div>
 <div class="field2" id="board" tabindex="0" role="application" aria-label="Поле 8 на 8. Стрелки двигают рамку, Enter берёт фишку, потом стрелка меняет её с соседней. Enter ещё раз запускает усиление."></div>
-<div class="under"><div class="bag" id="bag" role="group" aria-label="Помощники"></div><div class="note" id="note" role="note" aria-label="О растении" hidden></div></div>
+<div class="under"><div class="bag" id="bag" role="group" aria-label="Помощники"></div><div class="note" id="note" role="note" aria-label="О растении" hidden></div><button type="button" class="guest" id="guest" title="Нажмите, чтобы закрыть" hidden></button></div>
 <p class="tip" id="tip"></p><p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
 </div></section>
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
@@ -341,6 +346,21 @@ const FOES={
  ice:{name:'Къызыл Фук',text:'Рыжий Фук запер дожди в небесном дворце, а Ёрюзмека вморозил в лёд. Гроза Элии и солнце Тейри отгоняют его: счёт ходов начинается заново.',href:'narts.html#tales',art:svg(`<defs>${lin('a','#ffe2c4','#f2b48a','#c97a52')}${lin('b','#ff9a4a','#ec4a1a','#a32005')}${lin('c','#ffffff','#a8e6ff','#3f9fe0')}</defs><path d="M10 34C8 16 18 11 32 11S56 16 54 34L50 50Q42 63 32 63Q22 63 14 50Z" fill="url(#b)" stroke="#7a1804" stroke-width="1.200"/><path d="M17 32Q17 22 32 22T47 32Q47 46 32 48Q17 46 17 32Z" fill="url(#a)" stroke="#a35a34" stroke-width=".9"/><path d="M12 21L10 4L21 12L32 1L43 12L54 4L52 21Q32 13 12 21Z" fill="url(#c)" stroke="#2a7fc0" stroke-width="1.200" stroke-linejoin="round"/><path d="M19 28L28 31M45 28L36 31" stroke="#8a1c04" stroke-width="2.600" stroke-linecap="round"/><circle cx="24" cy="33" r="2.600" fill="#1b6fd0"/><circle cx="40" cy="33" r="2.600" fill="#1b6fd0"/><path d="M17 41Q25 36 32 41Q39 36 47 41Q42 50 32 47Q22 50 17 41Z" fill="url(#b)" stroke="#7a1804" stroke-width=".8"/><path d="M27 49Q32 47 37 49" stroke="#7a1804" stroke-width="1.500" fill="none" stroke-linecap="round"/><path d="M22 53L24 58M32 55V61M42 53L40 58" stroke="#ffc08a" stroke-width="1.400" stroke-linecap="round"/>${twinkle(32,9,4)}`)}};
 // Сосурук рождается из камня. Первый раз он приходит обязательно, потом примерно на каждом третьем уровне с камнями.
 const NART={text:'Сатанай унесла домой камень, который шевелился и подавал голос. Через девять месяцев он раскололся, и родился Сосурук. Позже он добыл нартам огонь.',href:'narts-tales.html#c3',art:svg(`<defs>${lin('a','#ffe0bd','#eab183','#bd7a50')}${lin('b','#f3f6fa','#b3bcc8','#707b8a')}${lin('c','#e8f2ff','#8fb0d6','#4a6a99')}<radialGradient id="f" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fffbd0"/><stop offset=".45" stop-color="#ffc933"/><stop offset="1" stop-color="#ff5a14"/></radialGradient>${glow('#ffc861')}</defs>${halo()}<path d="M49 45L53 22" stroke="#6b3d1e" stroke-width="3.600" stroke-linecap="round"/><path d="M53 24C45 21 46 13 51 9Q51 13 53 13Q53 6 57 2Q57 9 60 13C63 19 60 24 53 24Z" fill="url(#f)" stroke="#d8480a" stroke-width=".8"/><path d="M12 58C12 44 20 39 30 39S47 44 48 58Z" fill="url(#c)" stroke="#2f4a73" stroke-width="1.100"/><path d="M17 48Q30 55 44 48M15 54Q30 61 46 54" fill="none" stroke="#e9f3ff" stroke-width="1.200" opacity=".8"/><path d="M40 47Q46 49 49 44" fill="none" stroke="#2f4a73" stroke-width="6.500" stroke-linecap="round"/><path d="M40 47Q46 49 49 44" fill="none" stroke="#8fb0d6" stroke-width="4.500" stroke-linecap="round"/><circle cx="50" cy="41" r="3.600" fill="url(#a)" stroke="#8a5230" stroke-width=".8"/><path d="M17 26C17 15 22 11 30 11S43 15 43 26Q42 41 30 42Q18 41 17 26Z" fill="url(#a)" stroke="#8a5230" stroke-width="1"/><path d="M16 27C13 12 21 5 28 7Q27 2 34 2Q31 5 34 7C43 7 47 16 44 27Q42 20 38 17Q30 21 22 17Q18 21 16 27Z" fill="#3a2114" stroke="#1f1009" stroke-width=".9"/><path d="M21 24.500Q24 22.500 27 24.500M33 24.500Q36 22.500 39 24.500" fill="none" stroke="#3a2114" stroke-width="1.700" stroke-linecap="round"/><circle cx="24.300" cy="28.500" r="2" fill="#24344f"/><circle cx="35.700" cy="28.500" r="2" fill="#24344f"/><circle cx="23.700" cy="27.800" r=".7" fill="#fff"/><circle cx="35.100" cy="27.800" r=".7" fill="#fff"/><path d="M25 34.500Q30 39 35 34.500" fill="#fff" stroke="#8a3d28" stroke-width="1.200" stroke-linejoin="round"/><path d="M3 63L2 47L10 41L14 47L19 45L22 53L28 52L31 63Z" fill="url(#b)" stroke="#566171" stroke-width="1.200" stroke-linejoin="round"/><path d="M61 63L62 50L54 46L50 51L45 49L41 56L34 55L31 63Z" fill="url(#b)" stroke="#566171" stroke-width="1.200" stroke-linejoin="round"/><path d="M4 48L10 43L12 50M61 51L54 48L51 54" fill="none" stroke="#fff" stroke-width="1.300" opacity=".8"/>`)};
+// Гости: персонажи мифов выходят под поле и говорят. По-русски реплики придуманы для игры, по-карачаевски это пословицы и строки
+// со страниц language, customs, horse-sheep и music, поэтому рядом стоит перевод. Облик и его источники: spirits.html#faces.
+const GUESTS={
+ apsaty:{name:'Апсаты',ru:'Тур мой, и горы мои. Бери, но не жадничай.',krc:'Намыс болмагъан джерде насыб джокъду.',sense:'Где нет чести, нет и счастья.'},
+ eliya:{name:'Элия',ru:'Хорошо гремит! А теперь пляши!',krc:'Сёзню къысхасы ашхы, джибни узуну ашхы.',sense:'Речь хороша короткая, а верёвка — длинная.'},
+ teyri:{name:'Тейри',ru:'Я открыл солнце. Дальше иди сам.',krc:'Сёзюнг бла ашыкъма да, ишинг бла ашыкъ.',sense:'Торопись делом, а не словом.'},
+ umay:{name:'Умай-бийче',ru:'Не бойся. Я рядом с теми, кому трудно.',krc:'Бешигинги бауу бек болсун.',sense:'Пусть будут крепкими путы твоей колыбели.'},
+ baydymat:{name:'Байдымат',ru:'Этих цветов достаточно. Остальные оставь оленям.',krc:'Къонакъ келсе, къуууат келир.',sense:'Придёт гость — придёт и достаток.'},
+ choppa:{name:'Чоппа',ru:'Пляшите у моего камня, и будет дождь!',krc:'Къобуз санны ойнатмаса, къобузмуду ол?',sense:'Если кобуз не заставляет плясать, разве это кобуз? (Мусса Батчаев)'},
+ debet:{name:'Дебет',ru:'Я понимаю речь камней. Этот просит ударить ещё раз.',krc:'Сёз — кюмюш, джыр — алтын.',sense:'Слово — серебро, песня — золото.'},
+ water:{name:'Мать воды',krcName:'Суу анасы',ru:'С моих волос стекает дождь. Льду меня не удержать.',krc:'Суу тама-тама турса, ташны тешер.',sense:'Вода, капая и капая, пробьёт камень.'},
+ aymush:{name:'Аймуш',ru:'Мои овцы ходят по Млечному Пути и никуда не спешат.',krc:'Ашыбыз да, дарманыбыз да айранды.',sense:'Айран нам и еда, и лекарство.'},
+ stone:{name:'Эмеген',ru:'У меня камней на всю долину хватит!',krc:'Шох болургъа — джыл керек, джау болургъа — кюн керек.',sense:'Чтобы подружиться, нужен год, чтобы поссориться — день.',art:FOES.stone.art},
+ ice:{name:'Къызыл Фук',ru:'Дождя не будет! И цветы заморожу!',krc:'Къартха кюлме, сен да болурса къарт.',sense:'Не смейся над старым: и сам состаришься.',art:FOES.ice.art},
+ nart:{name:'Сосурук',krcName:'Сосуркъа',ru:'Я сам из камня. Камней не боюсь!',krc:'Къаллай салам берсенг, аллай джууаб алырса.',sense:'Каков привет, таков ответ.',art:NART.art}};
 const GODS={p:['Апсаты','Хозяин диких зверей, старик с белой бородой и посохом. Следит, чтобы охотник не брал лишнего. Его тур прыгает туда, где нужнее.','spirits.html#gods'],h:['Джел','Ветер. По поверью, мать ветра Химикки живёт в пещере и иногда выпускает сыновей порезвиться, тогда начинается буря. Сметает ряд или столбец.','spirits.html#gods'],t:['Элия','Повелитель молнии, покровитель воинов. Имя пришло из христианства, это святой Илья. Бьёт на две клетки вокруг.','spirits.html#gods'],l:['Тейри','Верховный бог, владыка неба. Без его воли ничего не случается. Поменяйте солнце с цветком, и оно соберёт весь его вид.','spirits.html#gods']};
 const NAMES={h:'Джел',v:'Джел',p:'Апсаты',t:'Элия',l:'Тейри',stone:'Камень',ice:'Лёд',snow:'Снег'};
 const style=document.documentElement.style;style.setProperty('--ice',ART.ice);style.setProperty('--star',ART.star);
@@ -360,7 +380,7 @@ const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>calmQ.matches
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const num=n=>n.toLocaleString('ru');
-let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],nart:false,top:[],who:'',bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
+let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],met:[],nart:false,top:[],who:'',bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
 const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
 const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i};
 
@@ -424,7 +444,7 @@ function paint(now){
 function shake(k=1){if(calm())return;navigator.vibrate?.(k>1?60:25);const d=cell*.07*k;boardEl.animate([0,1,-1,.7,-.5,.2,0].map((q,i)=>({translate:`${q*d}px ${(i%2?-q:q)*d*.7}px`})),{duration:300+k*60})}
 
 // Состояние партии. run_ меняется при выходе, чтобы недоигранные анимации старой партии остановились.
-let lv=0,L=null,B=null,left=0,score=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,idle=0,over=false,shown=0,tool='',salute=false,extra=0,used=0,lateT=[],threat=0,scared=false,rocks=0,born=-1;
+let lv=0,L=null,B=null,left=0,score=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,idle=0,over=false,shown=0,tool='',salute=false,extra=0,used=0,lateT=[],threat=0,scared=false,rocks=0,born=-1,cues=new Set(),spoke=new Set(),lastTalk=0,hush=0;
 const pos=(i,dy=0)=>`${col(i)*100}% ${(row(i)+dy)*100}%`;
 const cur=document.createElement('div');cur.className='cur';
 // Действие через t миллисекунд от начала волны; при уходе с поля отменяется.
@@ -447,7 +467,7 @@ async function strike(me){
  if(!L.foe||B.done)return;const[kind,every]=L.foe,face=$('.foe .ic');
  if(scared){scared=false;threat=every;foe();return}
  if(--threat>0){foe();return}
- threat=every;foe();const i=B.curse(kind);if(i===null)return;
+ threat=every;foe();const i=B.curse(kind);if(i===null)return;cues.add(kind);
  const p=B.g[i],hit=()=>{let el=els.get(p.id);if(!el){const old=[...els].find(([id,e])=>e.style.translate===pos(i));if(old){old[1].remove();els.delete(old[0])}el=addEl(p,i)}else dress(el,p);spark(i,kind==='ice'?'#d6f0ff':'#b7c0cb',9,1.3,4)};
  if(!calm()&&face){const a=face.getBoundingClientRect(),b=boardEl.getBoundingClientRect(),[x,y]=mid(i),e=document.createElement('span'),s=cell*.9;e.className='ic fly';e.style.cssText=`width:${s}px;height:${s}px;background-image:${kind==='ice'?ART.ice:ART.stone(1)}`;document.body.append(e);
   face.animate([{scale:1},{scale:1.5,rotate:'-12deg'},{scale:1}],320);tone(98,0,.35,'square',.3);gust(400,120,.4,.6);
@@ -537,7 +557,26 @@ async function show(w,chain,me){
  if(w.drops.length)later(end-20,()=>tone(196,0,.08,'sine',.35));
  await wait(end+(end?60:0));
 }
-async function waves(w,me){for(let n=1;w;n++){if(w.fx.some(f=>f.type==='t'||f.type==='l'))scared=true;for(const s of w.stone)if(!s.left&&--rocks===0)born=s.i;
+// Кого позвали события хода: каждый приходит на своё.
+function cue(w,n){
+ for(const f of w.fx){if(f.type==='t')cues.add('eliya');else if(f.type==='l')cues.add('teyri');else if(f.type==='fly')cues.add('apsaty')}
+ if(w.stone.length)cues.add('debet');if(w.thaw.length||w.snow.length)cues.add('water');if(n===4)cues.add('choppa');
+ if(w.cleared.some(q=>q.k>=0&&B.need[q.k]===0))cues.add('baydymat');
+}
+// Гость приходит не чаще раза в четыре хода и не дважды за уровень. Кого игрок ещё не видел, тот приходит охотнее. Ход он не задерживает.
+async function talk(me){
+ const all=[...cues].filter(k=>!spoke.has(k)),fresh=all.filter(k=>!save.met.includes(k)),from=fresh.length?fresh:all;cues.clear();
+ if(!from.length||used-lastTalk<4||!$('#note').hidden||Math.random()>(fresh.length?.9:.5))return;
+ const k=from[Math.floor(Math.random()*from.length)],g=GUESTS[k],box=$('#guest'),krc=save.lang==='krc',src=g.art?'':`assets/images/god_${k}_s.webp`;
+ spoke.add(k);lastTalk=used;if(fresh.length){save.met.push(k);keep()}
+ if(src){const i=new Image();i.src=src;await i.decode().catch(()=>{});if(me!==run_||over||!$('#note').hidden)return}
+ box.innerHTML=`<span class="face${g.art?' small':''}" style='background-image:${g.art||`url(${src})`}'></span><span class="says"><b lang="krc">${krc&&g.krcName||g.name}</b>${krc?`<q lang="krc">${g.krc}</q><small>${g.sense}</small>`:`<q>${g.ru}</q>`}</span>`;
+ box.hidden=false;chime(TONES[2],.05);chime(TONES[6],.18);
+ if(!calm()){box.firstChild.animate([{translate:'-30px 60%',rotate:'-10deg',opacity:0},{translate:'0 -6%',rotate:'2deg',opacity:1,offset:.7},{translate:'0 0',rotate:'0deg'}],{duration:420,easing:'ease-out'});box.lastChild.animate([{scale:.4,opacity:0},{scale:1.04,opacity:1,offset:.7},{scale:1}],{duration:320,delay:260,fill:'backwards',easing:'ease-out'})}
+ clearTimeout(hush);hush=setTimeout(leave,6500);
+}
+function leave(){clearTimeout(hush);$('#guest').hidden=true}
+async function waves(w,me){for(let n=1;w;n++){cue(w,n);if(w.fx.some(f=>f.type==='t'||f.type==='l'))scared=true;for(const s of w.stone)if(!s.left&&--rocks===0)born=s.i;
  await show(w,n,me);if(me!==run_)return;w=B.next();
  if(!w&&born>=0&&!B.done){const i=born;born=-1;await nart(i);if(me!==run_)return;w=B.nart(i)}}}
 // Камень раскололся, и вышел Сосурук. Соперник пугается, а сказание показывается только в первый раз.
@@ -545,7 +584,7 @@ async function nart(i){
  const e=document.createElement('div');e.className='bug nart';e.style.backgroundImage=NART.art;boardEl.append(e);
  const x=Math.min(6,Math.max(1,col(i)))*100,y=Math.min(6,Math.max(1,row(i)))*100;e.style.translate=`${x}% ${y}%`;e.style.scale=2.6;
  scared=true;shout(t('nart'));say('Камень раскололся, вышел Сосурук и расчищает клетки вокруг.');
- if(!save.nart){save.nart=true;keep();note(NART.art,called('Сосурук','Сосуркъа'),NART.text,NART.href)}
+ if(!save.nart){save.nart=true;keep();note(NART.art,called('Сосурук','Сосуркъа'),NART.text,NART.href);spoke.add('nart');lastTalk=used}else cues.add('nart');
  spark(i,'#b7c0cb',14,1.6,1);spark(i,'#ffd27a',12,1.4,4);tone(110,0,.3,'square',.35);[0,4,7,9].forEach((n,j)=>chime(TONES[n],.12+j*.09));
  if(calm())await wait(800);
  else{shake(.9);await e.animate([{translate:`${col(i)*100}% ${row(i)*100}%`,scale:.3,filter:'brightness(2)'},{translate:`${x}% ${y-18}%`,scale:2.9,filter:'brightness(1.2)',offset:.22},{translate:`${x}% ${y}%`,scale:2.6,filter:'brightness(1)',offset:.34},{translate:`${x}% ${y}%`,scale:2.6,offset:.8},{translate:`${x}% ${y-12}%`,scale:2.8},{translate:`${x}% ${y}%`,scale:2.4}],{duration:1250,easing:'ease-out'}).finished.catch(()=>{});
@@ -576,7 +615,7 @@ async function play(a,b){
 function warn(s){shout(s);tone(392,0,.2);tone(392,.22,.3)}
 async function settle(me,turn){
  if(!L.record&&B.done)return finish(me);
- if(turn&&left>0){await strike(me);if(me!==run_)return}
+ if(turn&&left>0){await strike(me);if(me!==run_)return;if(left===5&&!L.record)cues.add('umay');if(used===L.moves>>1)cues.add('aymush');talk(me)}
  if(left<=0){over=true;hud();await wait(450);if(me===run_)lose();return}
  if(!B.moves().length){tip('Ходов не осталось, цветы перемешались.');await mixUp();if(me!==run_)return}
  say(L.record?`Очки: ${score}. Осталось ходов: ${left}.`:`Осталось ходов: ${left}.`);busy=false;hintLater();
@@ -589,6 +628,7 @@ function bag(){
  $('#bag').innerHTML=TOOLS.map(([k,ru,d,krc])=>{const c=save.bag[k],n=called(ru,krc);return`<button type="button" data-k="${k}" aria-pressed="${tool===k}" title="${n}: ${d}" aria-label="${n}: ${d}. ${c?'Осталось '+c:`Купить за ${PRICE} росинок`}"><span class="ic" style='background-image:${ART[k]}'></span><small${c?'':' class="buy"'}>${c||'+'}</small></button>`}).join('');
  boardEl.classList.toggle('aim',!!tool);
 }
+$('#guest').addEventListener('click',()=>{leave();boardEl.focus({preventScroll:true})});
 $('#bag').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||busy||over)return;wake();const k=b.dataset.k,[,ru,does,krc]=TOOLS.find(t=>t[0]===k),name=called(ru,krc);quietHint();
  if(tool===k){tool='';bag();tip('');hintLater();return}
@@ -677,7 +717,7 @@ async function share(text){const label=t('share');
 
 function open_(n){
  wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];KINDS=belt(n<0?Math.floor(Math.random()*BELTS.length):BELTS.findIndex(b=>L.up<b.to));if(n<0)L={...RECORD,set:KINDS[6]?[0,6,2,1,4]:[0,1,2,3,4]};$('#note').hidden=true;KINDS.forEach(k=>{new Image().src=`photos/flora/${k.pic}.jpg`});B=new Match3(L);
- left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;threat=L.foe?.[1]||0;scared=false;born=-1;rocks=!save.nart||Math.random()<1/3?1+Math.floor(Math.random()*4):0;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
+ left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;threat=L.foe?.[1]||0;scared=false;born=-1;cues.clear();spoke.clear();lastTalk=-2;leave();rocks=!save.nart||Math.random()<1/3?1+Math.floor(Math.random()*4):0;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
  if(game.hidden){intro.hidden=true;game.hidden=false;if(history.state!=='play')history.pushState('play','')}
  $('.hud').className='hud '+L.color;boardEl.className='field2 '+L.color;signs();$('#pts').textContent=0;tip('');
  layout();hud();goals($('#goals'));bag();scrollTo({top:Math.max(0,game.offsetTop),behavior:'instant'});
@@ -691,7 +731,7 @@ function open_(n){
  if(!L.record)goals(box.querySelector('.goals'));
 }
 function toMap(){if(history.state==='play')history.back();else home()}
-function home(){run_++;quietHint();lateT.forEach(clearTimeout);if(box.open)box.close();game.hidden=true;intro.hidden=false;map();scrollTo({top:0,behavior:'instant'})}
+function home(){run_++;leave();quietHint();lateT.forEach(clearTimeout);if(box.open)box.close();game.hidden=true;intro.hidden=false;map();scrollTo({top:0,behavior:'instant'})}
 addEventListener('popstate',()=>{if(history.state==='play'){if(game.hidden)history.back()}else if(!game.hidden)home()});
 if(history.state==='play')history.replaceState(null,'');
 
@@ -715,7 +755,7 @@ setInterval(()=>{
 // Управление: сдвиг пальцем или мышью, два нажатия, нажатие на усиление, стрелки и Enter.
 // Справка о цветке лежит под полем, чтобы не мешать ходу вторым нажатием.
 function note(url,name,text,href,mark,pic){
- const n=$('#note');n.classList.toggle('flora',!!pic);n.innerHTML=`${pic||`<span class="ic" style='background-image:${url}'></span>`}<div><b>${name}</b><p>${text}${href?` <a href="${href}" target="_blank" rel="noopener">Подробнее</a>`:''}</p>${mark?`<small>${mark}</small>`:''}</div><button type="button" aria-label="Закрыть справку">×</button>`;
+ leave();const n=$('#note');n.classList.toggle('flora',!!pic);n.innerHTML=`${pic||`<span class="ic" style='background-image:${url}'></span>`}<div><b>${name}</b><p>${text}${href?` <a href="${href}" target="_blank" rel="noopener">Подробнее</a>`:''}</p>${mark?`<small>${mark}</small>`:''}</div><button type="button" aria-label="Закрыть справку">×</button>`;
  n.lastChild.addEventListener('click',()=>{n.hidden=true;boardEl.focus({preventScroll:true})});n.hidden=false;tip('');say(`${name}. ${text.replace(/<[^>]+>/g,' ')}`);
 }
 function about(i){
