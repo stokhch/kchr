@@ -2,8 +2,14 @@
 // Без скрипта страница остаётся рабочей: главы открываются нажатием, сноски ведут к списку источников.
 {
 const all=[...document.querySelectorAll('.ch details,.refs')],toggle=document.querySelector('#openall'),toc=document.querySelector('.toc');
+// Ссылка вида spirits.html#Умай-бийче ведёт к карточке с таким заголовком, даже если своего id у неё нет.
+const named=name=>{
+ for(const tag of['h3','dt'])for(const el of document.querySelectorAll('main '+tag))if(el.textContent.trim()===name){
+  const card=el.closest('.kinds>*,dl>div')||el;card.style.scrollMarginTop='72px';return card;
+ }
+};
 const reveal=(hash,behavior)=>{
- let el;try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(e){}
+ let el;try{const id=decodeURIComponent(hash.slice(1));el=document.getElementById(id)||named(id)}catch(e){}
  if(!el)return;
  for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
  requestAnimationFrame(()=>el.scrollIntoView({behavior}));
