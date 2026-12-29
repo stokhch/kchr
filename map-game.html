@@ -34,21 +34,22 @@
 .kp .bar button{flex:none;min-height:44px;min-width:44px;padding:0 11px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer;display:grid;place-items:center}
 .kp .bar h2{flex:1;font-size:19px;line-height:1.15;text-align:center;outline:0}.kp .bar h2 small{display:block;font:500 14px/1.3 var(--text);color:var(--mute);font-variant-numeric:tabular-nums}
 .kp #sound .off,.kp #sound[aria-pressed=false] .on{display:none}.kp #sound[aria-pressed=false] .off{display:inline}
-.kp .board{position:relative;width:var(--side);aspect-ratio:1000/915;border-radius:16px;overflow:hidden;background:var(--sea);touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.kp .board{position:relative;width:var(--side);aspect-ratio:1000/915;border-radius:16px;overflow:hidden;background:var(--sea);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.kp .board.zoomed{touch-action:none;cursor:grab}.kp .lens{position:absolute;right:8px;top:8px;display:grid;gap:6px}.kp .lens button{width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:500 24px/1 var(--text);cursor:pointer;opacity:.92}.kp .lens button:disabled{display:none}
 .kp .board:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .kp .board>svg{display:block;width:100%;height:100%}
 .around{font:500 var(--t) var(--text);fill:light-dark(#50717d,#9dbbc4);text-anchor:middle}
 .blank{fill:var(--blank)}
 .edge{fill:none;stroke:var(--rim);stroke-width:calc(3.5px*var(--z,1));stroke-linejoin:round}
-.slot{fill:none;stroke:var(--rim);stroke-width:2.2;stroke-dasharray:3 7;stroke-linecap:round;stroke-linejoin:round}
+.slot{fill:none;stroke:var(--rim);stroke-width:calc(2.2px*var(--z,1));stroke-dasharray:calc(3px*var(--z,1)) calc(7px*var(--z,1));stroke-linecap:round;stroke-linejoin:round}
 .ar{stroke:light-dark(#fffdf6,#22353d);stroke-width:calc(2.4px*var(--z,1));stroke-linejoin:round}
 .pale .ar{opacity:.62}
 .meadow{fill:light-dark(#c4e0a4,#8fb47a)}.way{fill:none;stroke:#fffdf6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}.way.thin{stroke-width:3.5;stroke-dasharray:9 8;opacity:.8}
 .town{fill:light-dark(#4c6069,#c9d6da)}
 .rv{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.rv.bed{stroke:light-dark(#fff,#0f1f27);stroke-width:11;opacity:.85}.rv.run{stroke:#1487d4;stroke-width:6.5}
+.rv.bed{stroke:light-dark(#fff,#0f1f27);stroke-width:calc(11px*var(--z,1));opacity:.85}.rv.run{stroke:#1487d4;stroke-width:calc(6.5px*var(--z,1))}
 .rv.dim{stroke:#1487d4;stroke-width:calc(.8px + 1.8px*var(--z,1));opacity:.5}
-.rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:4;stroke-dasharray:2 9}
+.rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:calc(4px*var(--z,1));stroke-dasharray:calc(2px*var(--z,1)) calc(9px*var(--z,1))}
 .hole{fill:light-dark(#fffdf6d9,#1a2c34d9);stroke:light-dark(#2f5f70,#b9d5dd);stroke-width:2.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
 .ridge{fill:none;stroke:#fffdf6;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ridge.top{stroke:#6a55c8;stroke-width:3.5}.lab.ridge-name{fill:#4a37a6}
 .lead{stroke:light-dark(#2f5f70,#dfeef2);stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}.true{fill:light-dark(#2f5f70,#dfeef2)}
@@ -117,7 +118,7 @@
 <div class="globe"><svg id="art" viewBox="25 20 960 885" role="img" aria-label="Карта Карачаево-Черкесии: десять районов разного цвета с рельефом гор"></svg></div></div>
 <section class="block" id="levels" style="padding-bottom:clamp(20px,3vw,40px)"><div class="in"><h2 data-t="five">Слои карты</h2><ol class="rounds" id="rounds"></ol>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px"><div class="lang" id="mode" role="group" aria-label="Сложность"><button type="button" data-m="easy" data-t="easy">С контурами</button><button type="button" data-m="hard" data-t="hard">Без подсказок</button></div><span id="modeSay"></span></div><button type="button" class="redo" id="reset" data-t="reset" hidden>Сбросить карту или слой</button></div></section>
-<section class="block" id="rules" style="padding-top:clamp(20px,3vw,40px)"><div class="in"><h2>Как играть</h2><p class="say">Перетащите деталь на карту. Можно и проще: нажмите на деталь, а потом на место на карте. Если промахнётесь, игра подскажет, в какую сторону искать. Чем меньше промахов, тем больше звёзд.</p>
+<section class="block" id="rules" style="padding-top:clamp(20px,3vw,40px)"><div class="in"><h2>Как играть</h2><p class="say">Перетащите деталь на карту. Можно и проще: нажмите на деталь, а потом на место на карте. Карту можно приблизить колёсиком мыши или двумя пальцами. Если промахнётесь, игра подскажет, в какую сторону искать. Чем меньше промахов, тем больше звёзд.</p>
 <details class="refs" id="sources" style="margin-top:20px"><summary style="font-weight:600;min-height:44px">Откуда данные</summary><ol>
 <li>Границы районов, реки, города и вершины: <a href="https://www.openstreetmap.org/copyright">© участники OpenStreetMap</a>, лицензия ODbL, выгрузка 29 декабря 2026 года. Линии немного упрощены. Площади районов посчитаны по этим же границам и могут отличаться от официальных на 1–2 %.</li>
 <li>Рельеф: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> (Tilezen, в основе спутниковая съёмка SRTM и набор GMTED2010).</li>
@@ -127,7 +128,7 @@
 </div>
 <section id="game" tabindex="-1" aria-label="Игра" hidden><div class="desk">
 <div class="bar"><button type="button" id="back" data-t="back">Назад</button><h2 id="where" tabindex="-1"></h2><button type="button" id="swap"></button><button type="button" id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
-<div class="board" id="board" tabindex="0" role="application" aria-label="Карта. Стрелки двигают прицел, Enter ставит выбранную деталь."><svg id="map" viewBox="0 0 1000 915"></svg></div>
+<div class="board" id="board" tabindex="0" role="application" aria-label="Карта. Стрелки двигают прицел, Enter ставит выбранную деталь."><svg id="map" viewBox="0 0 1000 915"></svg><div class="lens"><button type="button" id="closer" aria-label="Приблизить">+</button><button type="button" id="farther" aria-label="Отдалить" disabled>−</button></div></div>
 <p class="say2" id="hint"></p>
 <div class="hand" id="hand" role="group" aria-label="Детали"></div>
 <div class="layers" id="layers" role="group" aria-label="Слои карты" hidden></div>
@@ -177,7 +178,7 @@ const LAYERS=[
  ['urup','Урупский район','Уруп район','Самый западный район. Центр — станица Преградная на реке Уруп, а посёлок Медногорский вырос у медного рудника.','','#9a86ec'],
  ['malo','Малокарачаевский район','Гитче Къарачай район','Самый восточный район, сосед Кисловодска. Центр — село Учкекен. Отсюда поднимаются на плато Бермамыт.','','#ffcb45'],
  ['prikuban','Прикубанский район','','Район предгорной равнины вокруг Черкесска. Центр — посёлок Кавказский.','','#f283ad'],
- ['dzheguta','Усть-Джегутинский район','','Горы здесь только начинаются. Центр — город Усть-Джегута на Кубани, а в долине Джегуты стоит аул Кызыл-Кала.','u_kzaul','#5fa8f5'],
+ ['dzheguta','Усть-Джегутинский район','Джёгетей район','Горы здесь только начинаются. Центр — город Усть-Джегута на Кубани, а в долине Джегуты стоит аул Кызыл-Кала.','u_kzaul','#5fa8f5'],
  ['khabez','Хабезский район','Хабез район','Район черкесских аулов по Малому Зеленчуку. Центр — аул Хабез.','','#93d465'],
  ['adyge','Адыге-Хабльский район','Адыге-Хабль район','Лежит на севере и состоит из двух отдельных частей. Центр — аул Адыге-Хабль.','','#ff7d6e'],
  ['abaza','Абазинский район','Абаза район','Создан в 2006 году после референдума. Две его части не касаются друг друга. Центр — аул Инжич-Чукун.','','#cb83e4'],
@@ -360,7 +361,9 @@ let audio;const beep=(notes,type='triangle',vol=.09)=>{
 const map=$('#map'),board=$('#board'),hand=$('#hand'),info=$('#info'),hint=$('#hint');
 let li=-1,placed=new Set,queue=[],cards=[],picked=null,misses=0,tries=new Map,free=false,last=null,drag=null,cursor=null,over=false;
 const relief=(id,d,big)=>`<clipPath id="${id}"><path d="${d}" clip-rule="evenodd"/></clipPath><image href="assets/images/map_relief${big?'_big':''}.webp" width="1000" height="915" clip-path="url(#${id})" preserveAspectRatio="none" pointer-events="none"/>`;
-const FULL=[0,0,1000],view=()=>LAYERS[li]?.view||FULL,zoom=()=>view()[2]/1000;
+// base: карта слоя целиком, cam: приближенный кусок, если игрок приблизил.
+let cam=null;
+const FULL=[0,0,1000],base=()=>LAYERS[li]?.view||FULL,view=()=>cam||base(),zoom=()=>view()[2]/1000,isNear=()=>zoom()<1&&!LAYERS[li].near;
 const unit=()=>view()[2]/(board.clientWidth||1000);
 
 const AROUND=[[215,110,'Краснодарский край'],[810,58,'Ставропольский край'],[140,800,'Абхазия'],[900,868,'Кабардино-'],[900,0,'Балкария'],[590,905,'Грузия']];
@@ -382,7 +385,7 @@ function spot(it){
 }
 function draw(pop){
  map.setAttribute('viewBox',`${view()[0]} ${view()[1]} ${view()[2]} ${view()[2]*.915}`);map.style.setProperty('--z',zoom());
- const u=unit(),easy=save.mode==='easy',on=it=>placed.has(it.id),z=zoom(),V=view(),near=z<1;
+ const u=unit(),easy=save.mode==='easy',on=it=>placed.has(it.id),z=zoom(),near=isNear();
  const areas=items[0],areasOn=li===0&&!free?areas.filter(on):areas,L=items[li];
  const k=size(),fx=it=>pop===it?' class="pop"':'';
  let s=`<style>.around,.lab{--t:${((board.clientWidth>560?15:12.5)*u).toFixed(1)}px}</style>`;
@@ -394,13 +397,13 @@ function draw(pop){
  if(areasOn.length){s+=`<g class="${li?'pale':''}">`+areasOn.map(a=>`<path class="ar${pop===a?' pop':''}" d="${a.d}" fill="${a.color}" fill-rule="evenodd"/>`).join('')+'</g>'+relief('cut',areasOn.length===10?GEO.border:areasOn.map(a=>a.d).join(''),near)}
  if(!li&&!free&&easy)s+=areas.filter(a=>!on(a)).map(a=>`<path class="slot${hot(a)}" d="${a.d}"/>`).join('');
  else if(!li&&!free)s+=areas.filter(a=>!on(a)&&hot(a)).map(a=>`<path class="slot glow" d="${a.d}"/>`).join('');
- if(li!==TOWNS&&!near)s+=['ck','kch'].map(c=>`<path class="town" d="${GEO.areas[c].d}" fill-rule="evenodd" opacity=".75"/>`).join('');
+ if(li!==TOWNS&&!LAYERS[li].view)s+=['ck','kch'].map(c=>`<path class="town" d="${GEO.areas[c].d}" fill-rule="evenodd" opacity=".75"/>`).join('');
  const rv=items[RIV];
  if(li===RIV){
   if(easy||free)s+=rv.filter(r=>!free&&!on(r)).map(r=>`<path class="rv dry${hot(r)}" d="${r.d}"/>`).join('');
   else s+=rv.filter(r=>!on(r)&&hot(r)).map(r=>`<path class="rv dry glow" d="${r.d}"/>`).join('');
   const shown=rv.filter(r=>free||on(r));
-  s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:9':r.color}"/>`).join('');
+  s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:calc(9px*var(--z,1))':r.color}"/>`).join('');
  }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('')+(li===KAR?`<path class="rv dim" d="${GEO.small}"/>`:'');
  s+=`<path class="edge" d="${GEO.border}"/>`;
  if(li===KAR)s+=`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
@@ -425,7 +428,7 @@ function labels(r){
  if(L[0].type==='point')for(const p of L)if(free||placed.has(p.id)||save.mode==='easy')boxes.push([spot(p)[0]-r,spot(p)[1]-r,2*r,2*r]);
  const[vx,vy,vw]=view(),m=4*zoom(),L0=vx+m,R0=vx+vw-m,T0=vy+m,B0=vy+vw*.915-m;
  const hit=b=>b[0]<L0||b[1]<T0||b[0]+b[2]>R0||b[1]+b[3]>B0||boxes.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]);
- const own=[...shown].sort((a,b)=>(b===last)-(a===last)||(b.km2||0)-(a.km2||0)),guide=zoom()<1?marks():[];
+ const own=[...shown].sort((a,b)=>(b===last)-(a===last)||(b.km2||0)-(a.km2||0)),guide=isNear()?marks():[];
  const ridge=map.querySelector('.ridge-name')?.getBBox();if(ridge)boxes.push([ridge.x,ridge.y,ridge.width,ridge.height]);
  for(const g of guide)boxes.push([g.at[0]-5*u,g.at[1]-5*u,10*u,10*u]);
  for(const it of [...guide.filter(g=>g===KISL),...own,...guide.filter(g=>g!==KISL)]){
@@ -490,7 +493,7 @@ function put(it,at,dragged){
  if(over||free||!it)return;
  const[ok,under]=test(it,at,dragged);
  if(ok){
-  placed.add(it.id);cards=cards.filter(c=>c!==it);card(it);deal();cursor=null;draw(it);head();tell('');beep([523,784]);
+  placed.add(it.id);if(placed.size===items[li].length)frame(null);cards=cards.filter(c=>c!==it);card(it);deal();cursor=null;draw(it);head();tell('');beep([523,784]);
   $('#live').textContent=`${name(it)}. ${it.text}`;
   if(placed.size===items[li].length){over=true;setTimeout(finish,calm()?500:1700)}
   return;
@@ -524,7 +527,7 @@ function names(){
  const box=$('#names');box.hidden=!peeking;box.innerHTML='';if(!peeking)return;
  for(const it of[...items[li]].sort((a,b)=>name(a).localeCompare(name(b),'ru'))){
   const b=document.createElement('button');b.type='button';b.lang=langOf(it);b.textContent=name(it);b.setAttribute('aria-pressed',it===last);
-  b.onclick=()=>{card(it);draw();names();$('#game').scrollIntoView({block:'start',behavior:calm()?'instant':'smooth'});$('#live').textContent=`${name(it)}. ${it.text}`};box.append(b);
+  b.onclick=()=>{card(it);if(cam)frame([it.mid[0]-cam[2]/2,it.mid[1]-cam[2]*.4575,cam[2]]);draw();names();$('#game').scrollIntoView({block:'start',behavior:calm()?'instant':'smooth'});$('#live').textContent=`${name(it)}. ${it.text}`};box.append(b);
  }
 }
 function peek(on){
@@ -537,7 +540,7 @@ $('#peek').onclick=()=>{if(!over&&!drag)peek(!peeking)};
 // Кнопка «Расставить»: оставшиеся детали встают сами, одна за другой.
 $('#auto').onclick=()=>{
  if(over||free||drag)return;
- over=byButton=true;$('#auto').hidden=true;cards=[];queue=[];cursor=null;picked=null;deal();tell('');
+ over=byButton=true;frame(null);$('#auto').hidden=true;cards=[];queue=[];cursor=null;picked=null;deal();tell('');
  const mine=placed,rest=items[li].filter(i=>!mine.has(i.id)),wait=calm()?0:170;
  const step=()=>{
   if(placed!==mine||!over)return;
@@ -547,11 +550,11 @@ $('#auto').onclick=()=>{
  step();$('#where').focus({preventScroll:true});
 };
 function play(n){
- li=n;free=false;over=false;byButton=false;peeking=false;$('#auto').hidden=!mayAuto();$('#redo').hidden=$('#peek').hidden=false;$('#names').hidden=true;$('#peek').textContent=t('peek');$('#peek').lang=save.lang;$('#peek').classList.add('line');placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
+ li=n;frame(null);free=false;over=false;byButton=false;peeking=false;$('#auto').hidden=!mayAuto();$('#redo').hidden=$('#peek').hidden=false;$('#names').hidden=true;$('#peek').textContent=t('peek');$('#peek').lang=save.lang;$('#peek').classList.add('line');placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
  info.hidden=true;hand.hidden=false;$('#layers').hidden=true;open_();deal();head();draw();tell(t('first'));$('#where').focus({preventScroll:true});
 }
 function explore(n){
- free=true;over=peeking=false;$('#auto').hidden=$('#peek').hidden=$('#names').hidden=true;$('#redo').hidden=false;li=typeof n==='number'?n:0;last=null;cursor=null;info.hidden=true;hand.hidden=true;
+ free=true;over=peeking=false;$('#auto').hidden=$('#peek').hidden=$('#names').hidden=true;$('#redo').hidden=false;li=typeof n==='number'?n:0;frame(null);last=null;cursor=null;info.hidden=true;hand.hidden=true;
  const l=$('#layers');l.hidden=false;l.innerHTML='';LAYERS.forEach((L,i)=>{const b=document.createElement('button');b.type='button';b.lang=save.lang;b.textContent=title(L);b.setAttribute('aria-pressed',i===li);b.onclick=()=>explore(i);l.append(b)});
  open_();head();draw();tell(t('tap'));
 }
@@ -560,10 +563,46 @@ $('#back').onclick=()=>{if(location.hash==='#play')history.back();else home()};
 addEventListener('popstate',()=>{if(location.hash!=='#play'&&li>=0){$('#box').close();home()}});
 if(location.hash==='#play')history.replaceState(null,'',location.pathname+location.search);
 
+// Приближение: колёсико, два пальца, кнопки и клавиши + и −.
+const DEEP=6;
+function frame(c){
+ const[x,y,w]=base();
+ if(c){const cw=Math.max(w/DEEP,c[2]);cam=cw>w*.985?null:[Math.min(x+w-cw,Math.max(x,c[0])),Math.min(y+(w-cw)*.915,Math.max(y,c[1])),cw]}else cam=null;
+ const v=view();map.setAttribute('viewBox',`${v[0]} ${v[1]} ${v[2]} ${v[2]*.915}`);
+ board.classList.toggle('zoomed',!!cam);$('#farther').disabled=!cam;$('#closer').disabled=!!cam&&cam[2]<=w/DEEP*1.001;
+}
+let settle;const calmDraw=()=>{clearTimeout(settle);settle=setTimeout(()=>li>=0&&draw(),90)};
+// k меньше единицы приближает; точка at остаётся под курсором.
+function lens(k,at){const[x,y,w]=view(),f=Math.max(base()[2]/DEEP/w,k);frame([at[0]-(at[0]-x)*f,at[1]-(at[1]-y)*f,w*f]);calmDraw()}
+const middle=()=>{const[x,y,w]=view();return[x+w/2,y+w*.4575]};
+for(const[id,k]of[['#closer',.6],['#farther',1/.6]])$(id).onclick=e=>{e.stopPropagation();lens(k,middle());if($(id).disabled)board.focus({preventScroll:true})};
+board.addEventListener('wheel',e=>{
+ if(li<0||drag){e.preventDefault();return}
+ if(!cam&&e.deltaY>0&&!e.ctrlKey)return;
+ e.preventDefault();lens(Math.exp(Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?16:1)))*(e.ctrlKey?.01:.003)),point(e));
+},{passive:false});
+let grip=null,movedAt=0;
+const shift=(dx,dy)=>{const u=unit(),[x,y,w]=view();frame([x-dx*u,y-dy*u,w]);movedAt=Date.now()};
+const pair=e=>{const[a,b]=e.touches;return{x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,two:true}};
+const hold=e=>e.touches.length===2?pair(e):e.touches.length===1&&cam?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+board.addEventListener('touchstart',e=>{if(!drag){grip=hold(e);if(e.touches.length>1)e.preventDefault()}},{passive:false});
+board.addEventListener('touchmove',e=>{
+ if(!grip||drag)return;const g=hold(e);if(!g||!!g.two!==!!grip.two){grip=g;return}
+ if(!g.two&&!grip.on&&Math.hypot(g.x-grip.x,g.y-grip.y)<6)return;
+ e.preventDefault();g.on=true;
+ if(g.two){const at=point({clientX:grip.x,clientY:grip.y});lens(grip.d/g.d,at)}
+ shift(g.x-grip.x,g.y-grip.y);calmDraw();grip=g;
+},{passive:false});
+board.addEventListener('touchend',e=>{grip=hold(e)});board.addEventListener('touchcancel',()=>{grip=null});
+let pan=null;
+board.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button&&cam&&!e.target.closest('.lens'))pan={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(!pan)return;if(!pan.on&&Math.hypot(e.clientX-pan.x,e.clientY-pan.y)<5)return;shift(e.clientX-pan.x,e.clientY-pan.y);calmDraw();pan={x:e.clientX,y:e.clientY,on:true}});
+addEventListener('pointerup',()=>{pan=null});
+
 // Нажатие на карту.
 const point=e=>{const b=map.getBoundingClientRect();const[x,y,w]=view();return[x+(e.clientX-b.left)/b.width*w,y+(e.clientY-b.top)/b.height*w*.915]};
 board.addEventListener('click',e=>{
- if(li<0)return;const at=point(e);cursor=null;
+ if(li<0||e.target.closest?.('.lens')||Date.now()-movedAt<250)return;const at=point(e);cursor=null;
  if(!free){put(picked,at,false);return}
  show(at);
 });
@@ -574,8 +613,10 @@ function show(at){
  if(!it)return;card(it);draw();tell('');$('#live').textContent=`${name(it)}. ${it.text}`;
 }
 board.addEventListener('keydown',e=>{
+ if(e.target!==board)return;
+ if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();lens(e.key==='-'?1/.6:.6,cursor||middle());return}
  const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
- if(step){e.preventDefault();const[x,y,w]=view(),k=(e.shiftKey?.06:.018)*w,h=w*.915;cursor??=[x+w/2,y+h/2];cursor=[Math.min(x+w*.99,Math.max(x+w*.01,cursor[0]+step[0]*k)),Math.min(y+h*.99,Math.max(y+h*.01,cursor[1]+step[1]*k))];draw()}
+ if(step){e.preventDefault();let[x,y,w]=view();const k=(e.shiftKey?.06:.018)*w,h=w*.915;cursor??=[x+w/2,y+h/2];if(cam)frame([x+step[0]*k*(Math.abs(cursor[0]+step[0]*k-x-w/2)>w*.35),y+step[1]*k*(Math.abs(cursor[1]+step[1]*k-y-h/2)>h*.35),w]);[x,y,w]=view();cursor=[Math.min(x+w*.99,Math.max(x+w*.01,cursor[0]+step[0]*k)),Math.min(y+h*.99,Math.max(y+h*.01,cursor[1]+step[1]*k))];draw()}
  else if((e.key==='Enter'||e.key===' ')&&cursor){e.preventDefault();free?show(cursor):put(picked,cursor,false)}
 });
 
