@@ -279,7 +279,7 @@ const TEXT={
  krc:{game:'Минги-Таугъа джол',play:'Ойна',go:'Алгъа',record:'Рекордха оюн',map:'Карта',moves:'Атламла',dew:'Чыкъ',pts:'Эсеб',start:'Башла',next:'Алгъа',again:'Энтда бир',share:'Тенглеринге айт',copied:'Болду',
   won:'Хорладынг!',top:'Минги-Тауну башына чыкъдынг!',lost:'Атламла бошалдыла',fresh:'Джангы рекорд!',hard:'Къыйын',rest:'Къалгъаны:',most:'Эсеб',
   nart:'Сосуркъа!',anew:'Джангыдан башла',fxGo:'Эффектле бла ойна',fxOn:'Эффектле: бар',fxOff:'Эффектле: джокъ',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
-  level:(n,all)=>`Оюн ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
+  level:(n,all)=>`Дараджа ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
   used:(n,m)=>`${n<=m?`${n} / ${m}`:n} атлам.`,mine:n=>`Рекорд: ${num(n)}.`,need:(s,n)=>`${'★'.repeat(s)} ${n} атлам.`,gift:(d,t)=>`Саугъа: ${d} чыкъ${t?` + <span class="ic gift" role="img" aria-label="${t[3]}" style='background-image:${ART[t[0]]}'></span>`:''}`,
   have:n=>`Чыкъ: ${num(n)}.`,more:n=>`Энтда 5 атлам (${n} чыкъ)`,best:(g,all,d,r)=>[g?`★ ${g} / ${all}. Чыкъ: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')}};
 const t=(k,...a)=>{const v=TEXT[save.lang][k];return a.length?v(...a):v},place=l=>save.lang==='krc'&&l.krc||l.name;
