@@ -83,6 +83,7 @@
 .kp .card-box h2{font-size:33px;outline:0}.kp .card-box p{margin:10px auto 0;font-size:17px;line-height:1.5}.kp .card-box .stars{font-size:46px;line-height:1.1;letter-spacing:4px;margin:0 0 8px;color:#f2a900}
 .kp .stars .z,.kp .got .z{opacity:.28}
 .kp .card-box .btns{display:grid;gap:10px;margin-top:20px}
+.kp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.kp #auto[hidden]{display:none}
 .kp .redo{justify-self:start;min-height:44px;padding:6px 0;border:0;background:none;color:var(--link);font:500 16px var(--text);text-decoration:underline;text-underline-offset:.15em;cursor:pointer}.kp #reset{display:block;margin-top:10px}.kp #reset[hidden]{display:none}
 .kp .card-box .pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.kp .card-box .pick button{min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:12px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer}
 .kp #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -129,7 +130,7 @@
 <div class="hand" id="hand" role="group" aria-label="Детали"></div>
 <div class="layers" id="layers" role="group" aria-label="Слои карты" hidden></div>
 <div class="info" id="info" hidden></div>
-<button type="button" class="redo" id="redo" data-t="redo">Собрать слой заново</button>
+<div class="acts"><button type="button" class="btn" id="auto" data-t="auto" hidden>Расставить</button><button type="button" class="redo" id="redo" data-t="redo">Собрать слой заново</button></div>
 <p id="live" aria-live="polite"></p>
 </div></section>
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
@@ -144,9 +145,9 @@ const TEXT={
  ru:{game:'Собери карту республики',play:'Играть',go:'Продолжить',look:'Рассмотреть карту',five:'Слои карты',easy:'С контурами',hard:'Без подсказок',back:'Назад',next:'Дальше',again:'Ещё раз',done:'Слой готов!',all:'Карта собрана!',map:'Готовая карта',
   modeSay:{easy:'Места отмечены на карте, осталось понять, где какое.',hard:'На карте только граница республики.'},
   first:'Перетащите деталь на её место',miss:(a,over)=>`${over?`Здесь ${over}. `:''}Ищите ${a[1]} ${a[0]}`,close:'Совсем рядом, попробуйте ещё',tap:'Нажмите на любое место, чтобы узнать о нём',
-  used:n=>n?`Промахов: ${n}.`:'Ни одного промаха.',areas:'районы',redo:'Собрать слой заново',reset:'Сбросить карту или слой',ask:'Что собрать заново?',askSay:'Звёзды сотрутся, и детали снова перемешаются.',whole:'Всю карту',keep:'Ничего не сбрасывать'},
+  used:n=>n?`Промахов: ${n}.`:'Ни одного промаха.',areas:'районы',redo:'Собрать слой заново',auto:'Расставить',autoSay:'Районы встали на свои места.',autoNew:'Вы собрали районы три раза. Теперь их можно ставить одной кнопкой «Расставить».',reset:'Сбросить карту или слой',ask:'Что собрать заново?',askSay:'Звёзды сотрутся, и детали снова перемешаются.',whole:'Всю карту',keep:'Ничего не сбрасывать'},
  krc:{game:'Къарачай-Черкесияны картасы',play:'Ойна',go:'Алгъа',look:'Картагъа къара',five:'Картаны къатлары',easy:'Контурла бла',hard:'Къыйын',back:'Артха',next:'Алгъа',again:'Энтда бир',done:'Аперим!',all:'Машалла!',map:'Карта',
-  modeSay:{easy:'',hard:''},first:'',miss:(a,over)=>`Огъай${over?`, бу ${over}`:''}. ${a[0]}`,close:'Огъай, энтда бир',tap:'',used:n=>`✕ ${n}`,redo:'Къайтадан',reset:'Къайтадан',ask:'Къайтадан',askSay:'',whole:'Бютеу карта',keep:'Артха'}};
+  modeSay:{easy:'',hard:''},first:'',miss:(a,over)=>`Огъай${over?`, бу ${over}`:''}. ${a[0]}`,close:'Огъай, энтда бир',tap:'',used:n=>`✕ ${n}`,redo:'Къайтадан',auto:'Джерлерине сал',autoSay:'',autoNew:'Джерлерине сал ✓',reset:'Къайтадан',ask:'Къайтадан',askSay:'',whole:'Бютеу карта',keep:'Артха'}};
 const DIRS=[['→','восточнее'],['↘','юго-восточнее'],['↓','южнее'],['↙','юго-западнее'],['←','западнее'],['↖','северо-западнее'],['↑','севернее'],['↗','северо-восточнее']];
 const xy=(lon,lat,frame=GEO.frame)=>{const[a,b,c,d]=frame;return[(lon-a)/(b-a)*GEO.w,(d-lat)/(d-c)*GEO.h]};
 
@@ -183,6 +184,7 @@ const LAYERS=[
  [[41.912,43.7716],'Карачаевск','Къарачай шахар','Город у слияния Теберды и Кубани. Его построили в 1920-е годы как центр Карачая и назвали Микоян-Шахар.','','town'],
  [[41.9723,44.0859],'Усть-Джегута','Джёгетей-Аягъы','Название значит «устье Джегуты»: здесь эта река впадает в Кубань. Станицу основали в 1861 году.','','town'],
  [[41.7437,43.4411],'Теберда','Теберди','Город-курорт среди сосновых лесов. Здесь управление Тебердинского национального парка и музей природы.','c_teberda2','town'],
+ [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
  [[42.5148,43.9466],'Учкекен','Ючкёкен','Имя переводится как «три куста». Первые жители построили здесь землянки в 1923 году.','','aul'],
  [[41.5854,43.855],'Зеленчукская','Зеленчук-Стансе','Самая крупная станица республики. От неё дорога уходит в Архыз.','','aul'],
  [[41.1918,43.9529],'Преградная','','Станицу на реке Уруп заложили 14 октября 1860 года, в праздник Покрова.','','aul'],
@@ -329,9 +331,12 @@ for(const it of items.flat())if(it.d){const p=document.createElementNS('http://w
 
 const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns');
 let save={lang:'ru',mode:'easy',easy:{},hard:{},mute:false};
+// Сколько раз слой собран своими руками: после AUTO раз районы можно расставить кнопкой.
+const AUTO=3;
 try{const s=JSON.parse(localStorage.getItem('mapgame'));if(s)save={...save,...s};if(!TEXT[save.lang])save.lang='ru';if(save.mode!=='hard')save.mode='easy';
  // В первой версии слоёв было пять, звёзды лежали списком.
  for(const m of['easy','hard'])if(Array.isArray(save[m]))save[m]=Object.fromEntries(save[m].map((n,i)=>[['areas','towns','rivers','peaks','sights'][i],n]).filter(x=>x[1]))}catch(e){}
+save.runs??={areas:save.easy.areas||save.hard.areas?1:0};
 const keep=()=>{try{localStorage.setItem('mapgame',JSON.stringify(save))}catch(e){}};
 const t=k=>TEXT[save.lang][k],name=it=>save.lang==='krc'&&it.krc||it.ru,title=L=>L[save.lang];
 const langOf=it=>save.lang==='krc'&&it.krc?'krc':'ru';
@@ -385,7 +390,7 @@ function draw(pop){
 const hot=it=>!free&&!placed.has(it.id)&&(tries.get(it.id)||0)>=2&&picked===it?' glow':'';
 
 // Города-ориентиры на приближённых картах.
-const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return items[TOWNS].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
+const marks=()=>{const[x,y,w]=view(),own=new Set(['Кызыл-Кала',...items[li].map(i=>i.ru)]);return items[TOWNS].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
 // Подписи ставятся там, где не заденут соседние подписи и значки; лишние не показываются.
 function labels(r){
  const L=items[li],u=unit(),shown=L.filter(i=>free||placed.has(i.id)),boxes=[];
@@ -399,7 +404,7 @@ function labels(r){
   const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark':it===last?' main':''));e.setAttribute('lang',langOf(it));
   e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'');map.append(e);
   const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=it.at,g=mark?7*u:r+3*u;
-  const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g]];
+  const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g],...[8,-8,12,-12].flatMap(d=>[[x+g,y-h/2+d*u],[x-g-w,y-h/2+d*u]])];
   const p=spots.find(([a,c])=>!hit([a,c,w,h]))||(it===last?spots.find(([a])=>a>L0&&a+w<R0)||spots[0]:null);
   if(!p){e.remove();continue}
   boxes.push([...p,w,h]);e.setAttribute('x',p[0]);e.setAttribute('y',p[1]+h*.82);
@@ -470,10 +475,11 @@ function put(it,at,dragged){
 }
 function finish(){
  if(li<0||!over)return;
- const n=misses<2?3:misses<6?2:1,list=save[save.mode],key=LAYERS[li].id,all=()=>LAYERS.every(L=>list[L.id]);
- const had=all();list[key]=Math.max(list[key]||0,n);keep();rounds();beep([523,659,784,1047]);
+ const n=byButton?1:misses<2?3:misses<6?2:1,list=save[save.mode],key=LAYERS[li].id,all=()=>LAYERS.every(L=>list[L.id]);
+ const had=all();list[key]=Math.max(list[key]||0,n);if(!byButton)save.runs[key]=(save.runs[key]||0)+1;keep();
+ const fresh=!byButton&&key==='areas'&&save.runs[key]===AUTO;rounds();beep([523,659,784,1047]);
  const won=!had&&all(),next=LAYERS.findIndex(L=>!list[L.id]);
- const box=$('#box');box.innerHTML=`<p class="stars" role="img" aria-label="Звёзд: ${n} из 3">${stars(n)}</p><h2 id="boxT" tabindex="-1" lang="${save.lang}">${t(won?'all':'done')}</h2><p lang="${save.lang}">${TEXT[save.lang].used(misses)}</p><div class="btns"></div>`;
+ const box=$('#box');box.innerHTML=`<p class="stars" role="img" aria-label="Звёзд: ${byButton?list[key]:n} из 3">${stars(byButton?list[key]:n)}</p><h2 id="boxT" tabindex="-1" lang="${save.lang}">${t(won?'all':'done')}</h2><p lang="${save.lang}">${byButton?t('autoSay'):TEXT[save.lang].used(misses)}</p>${fresh?`<p lang="${save.lang}">${t('autoNew')}</p>`:''}<div class="btns"></div>`;
  const add=(text,fn,line)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(line?' line':'');b.lang=save.lang;b.textContent=text;b.onclick=()=>{box.close();fn()};box.lastChild.append(b)};
  if(next>=0)add(`${t('next')}: ${title(LAYERS[next])}`,()=>play(next));else add(t('look'),explore);
  add(t('again'),()=>play(li),true);
@@ -483,12 +489,25 @@ const stars=n=>[1,2,3].map(i=>`<span${i>n?' class="z"':''}>★</span>`).join('')
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function open_(){$('#intro').hidden=true;$('#game').hidden=false;scrollTo({top:$('#game').offsetTop-4,behavior:'instant'});if(location.hash!=='#play')history.pushState(null,'','#play')}
+let byButton=false;
+// Кнопка «Расставить»: оставшиеся детали встают сами, одна за другой.
+$('#auto').onclick=()=>{
+ if(over||free||drag)return;
+ over=byButton=true;$('#auto').hidden=true;cards=[];queue=[];cursor=null;picked=null;deal();tell('');
+ const mine=placed,rest=items[li].filter(i=>!mine.has(i.id)),wait=calm()?0:170;
+ const step=()=>{
+  if(placed!==mine||!over)return;
+  const it=rest.shift();if(!it){setTimeout(()=>placed===mine&&finish(),calm()?300:900);return}
+  mine.add(it.id);draw(it);head();beep([523+30*mine.size]);setTimeout(step,wait);
+ };
+ step();$('#where').focus({preventScroll:true});
+};
 function play(n){
- li=n;free=false;over=false;placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
+ li=n;free=false;over=false;byButton=false;$('#auto').hidden=LAYERS[n].id!=='areas'||(save.runs.areas||0)<AUTO;placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
  info.hidden=true;hand.hidden=false;$('#layers').hidden=true;open_();deal();head();draw();tell(t('first'));$('#where').focus({preventScroll:true});
 }
 function explore(n){
- free=true;over=false;li=typeof n==='number'?n:0;last=null;cursor=null;info.hidden=true;hand.hidden=true;
+ free=true;over=false;$('#auto').hidden=true;li=typeof n==='number'?n:0;last=null;cursor=null;info.hidden=true;hand.hidden=true;
  const l=$('#layers');l.hidden=false;l.innerHTML='';LAYERS.forEach((L,i)=>{const b=document.createElement('button');b.type='button';b.lang=save.lang;b.textContent=title(L);b.setAttribute('aria-pressed',i===li);b.onclick=()=>explore(i);l.append(b)});
  open_();head();draw();tell(t('tap'));
 }
