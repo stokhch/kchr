@@ -51,10 +51,12 @@
 .rv.dim{stroke:#1487d4;stroke-width:calc(.8px + 1.8px*var(--z,1));opacity:.5}
 .rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:calc(4px*var(--z,1));stroke-dasharray:calc(2px*var(--z,1)) calc(9px*var(--z,1))}
 .hole{fill:light-dark(#fffdf6d9,#1a2c34d9);stroke:light-dark(#2f5f70,#b9d5dd);stroke-width:2.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.street{fill:none;stroke:#6b4423;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.street.top{stroke:#ffe58a;stroke-width:2.2}.lab.mark.kmv{fill:#0a5a7c;font-weight:700}.sign rect{fill:#1f62c9;stroke:#fffdf6}.sign text{fill:#fff;font-weight:700;text-anchor:middle}
 .ridge{fill:none;stroke:#fffdf6;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ridge.top{stroke:#6a55c8;stroke-width:3.5}.lab.ridge-name{fill:#4a37a6}
 .lead{stroke:light-dark(#2f5f70,#dfeef2);stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}.true{fill:light-dark(#2f5f70,#dfeef2)}
 .lab{font:600 var(--t) var(--text);fill:#14303a;stroke:#fffdf6;stroke-width:calc(var(--t)*.26);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .lab.mark{font-weight:500;fill:#4c6069}
+.kp .board.low .lens{top:auto;bottom:8px}
 .lab.hit{fill:#d0132b}.halo{fill:none;stroke:#d0132b;stroke-width:4;vector-effect:non-scaling-stroke}.area-hit{fill:none;stroke:#d0132b;stroke-width:3.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.kp .layers.names button[aria-pressed=true]{background:#c81029;border-color:#c81029;color:#fff}
 .lab.main{font-size:calc(var(--t)*1.12)}
 .glow{animation:glow .8s ease-in-out infinite alternate}
@@ -142,7 +144,7 @@
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
 </main>
 <footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
-<script src="assets/map-data.js?v=5"></script>
+<script src="assets/map-data.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -196,7 +198,7 @@ const LAYERS=[
  [[41.7696,44.0461],'Хабез','Хабез','Черкесский аул на Малом Зеленчуке. Основан в 1830-е годы, до революции носил имя князя Касаева.','','aul'],
  [[41.2804,43.5631],'Архыз','Архыз','Горный посёлок. Ниже по долине сохранились храмы аланского города X века, выше работает большой курорт.','c_arkhyz','ski'],
  [[41.6269,43.2905],'Домбай','Доммай','Горнолыжный курорт на высоте около 1650 м. «Доммай» по-карачаевски значит «зубр».','c_dombay2','ski']]},
-{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'Два уровня: основные места и почти все',c:'#ffd98a',view:[322,150,842],list:[
+{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'Два уровня: основные места и почти все',c:'#ffd98a',view:[322,150,890],list:[
  [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
  [[42.4378,43.3524],'Минги-Тау','Минги-Тау','Это Эльбрус, высочайшая гора России, 5642 м. Спящий вулкан с двумя вершинами. От него начинается Кубань.','c_elbrus','peak'],
  [[43.0222,44.0981],'Бештау','Бештау','Имя значит «пять гор». Гора высотой 1400 м стоит уже за границей республики, у Пятигорска, и дала городу имя.','','peak'],
@@ -209,7 +211,7 @@ const LAYERS=[
  [[42.086,43.7619],'Нижняя Мара','Тёбен-Мара','Аул в долине Мары, ниже Верхней Мары. Река впадает в Кубань у Карачаевска.','','aul'],
  [[41.7816,43.541],'Верхняя Теберда','Огъары-Теберди','Аул на Теберде. Его основали в 1868 году переселенцы из Большого Карачая.','','aul'],
  [[41.879,43.6409],'Нижняя Теберда','Тёбен-Теберди','До 1944 года аул назывался Сынты. Рядом на горе стоит Сентинский храм.','u_senty2','aul'],
- [[41.895,43.6727],'Новая Теберда','Къабакъ-Джашагъан','Аул на правом берегу Теберды, в 10 км от Карачаевска.','','aul'],
+ [[41.895,43.6727],'Новая Теберда','Новая Теберда','Аул на правом берегу Теберды, в 10 км от Карачаевска.','','aul'],
  [[41.8874,43.7447],'Джингирик','Джингирик','Аул на южной окраине Карачаевска. Рядом бьют пять минеральных источников, а имя значит «локоть».','','aul'],
  [[41.9114,43.7507],'Каменномостский','Ташкёпюр','«Каменный мост». Аул основали в 1870 году и построили деревянный мост через каньон Кубани.','','aul'],
  [[41.911,43.7988],'Село Коста Хетагурова','Тегей-Тюз','Осетинское село на Кубани, основано в 1870 году, названо в честь поэта Коста Хетагурова. Выше на скале стоит Шоанинский храм.','u_shoana','aul'],
@@ -412,7 +414,7 @@ function draw(pop){
   else s+=rv.filter(r=>!on(r)&&hot(r)).map(r=>`<path class="rv dry glow" d="${r.d}"/>`).join('');
   const shown=rv.filter(r=>free||on(r));
   s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(free?'#d0132b':r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:calc(9px*var(--z,1))':r.color}"/>`).join('');
- }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('')+(li===KAR?`<path class="rv dim" d="${GEO.small}"/>`:'');
+ }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('')+(li===KAR?`<path class="rv dim" d="${GEO.small}"/><path class="street" d="${GEO.roads.d}"/><path class="street top" d="${GEO.roads.d}"/>`:'');
  s+=`<path class="edge" d="${GEO.border}"/>`;
  if(li===KAR)s+=`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
  }
@@ -421,7 +423,7 @@ function draw(pop){
   if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR&&save.level===2?7:9.5)*u).toFixed(1)}"/>`).join('');
   s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${spot(p)})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
  }
- if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${4*u}" fill="#4c6069" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
+ if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${(li===KAR&&KMV.includes(m)?5:4)*u}" fill="${li===KAR&&KMV.includes(m)?'#0b6f96':'#4c6069'}" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
  if(free&&last){const p=last;s+=p.type==='point'?`<circle class="halo" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${k*1.2*22}"/>`:p.type==='area'?`<path class="area-hit" d="${p.d}"/>`:''}
  if(cursor)s+=`<path class="cross" d="M${cursor[0]-22*z} ${cursor[1]}h${44*z}M${cursor[0]} ${cursor[1]-22*z}v${44*z}"/><circle class="cross" cx="${cursor[0]}" cy="${cursor[1]}" r="${12*z}"/>`;
  map.innerHTML=s;labels(k*19);
@@ -429,8 +431,8 @@ function draw(pop){
 const hot=it=>!free&&!placed.has(it.id)&&(tries.get(it.id)||0)>=2&&picked===it?' glow':'';
 
 // Города-ориентиры на приближённых картах. Кисловодск уже за границей республики.
-const KISL={ru:'Кисловодск',krc:'Нарсана',at:xy(42.7167,43.9056)};
-const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),KISL].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
+const KMV=Object.entries(GEO.kmv).map(([ru,at])=>({ru,krc:{Кисловодск:'Нарсана',Ессентуки:'Эсентюк'}[ru],at})),KISL=KMV.find(t=>t.ru==='Кисловодск');
+const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),...(li===KAR?KMV:[KISL])].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
 // Подписи ставятся там, где не заденут соседние подписи и значки; лишние не показываются.
 function labels(r){
  const L=items[li],u=unit(),shown=L.filter(i=>free||placed.has(i.id)),boxes=[];
@@ -440,15 +442,20 @@ function labels(r){
  const own=[...shown].sort((a,b)=>(b===last)-(a===last)||(b.km2||0)-(a.km2||0)),guide=isNear()?marks():[];
  const ridge=map.querySelector('.ridge-name')?.getBBox();if(ridge)boxes.push([ridge.x,ridge.y,ridge.width,ridge.height]);
  for(const g of guide)boxes.push([g.at[0]-5*u,g.at[1]-5*u,10*u,10*u]);
- for(const it of [...guide.filter(g=>g===KISL),...own,...guide.filter(g=>g!==KISL)]){
+ for(const it of [...own.filter(i=>i===last),...guide.filter(g=>KMV.includes(g)),...own.filter(i=>i!==last),...guide.filter(g=>!KMV.includes(g))]){
   const mark=guide.includes(it);
-  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark':it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
+  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark'+(li===KAR&&KMV.includes(it)?' kmv':''):it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
   e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'');map.append(e);
   const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=mark?it.at:spot(it),g=mark?7*u:r+3*u;
   const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g],...[8,-8,12,-12].flatMap(d=>[[x+g,y-h/2+d*u],[x-g-w,y-h/2+d*u]])];
   const p=spots.find(([a,c])=>!hit([a,c,w,h]))||(it===last?spots.find(([a])=>a>L0&&a+w<R0)||spots[0]:null);
   if(!p){e.remove();continue}
   boxes.push([...p,w,h]);e.setAttribute('x',p[0]);e.setAttribute('y',p[1]+h*.82);
+ }
+ // Номера дорог ставятся последними, на свободные места.
+ if(li===KAR)for(const[n,at]of Object.entries(GEO.roads.signs)){
+  const w=(n.length*6.2+7)*u,h=13*u,p=at.map(([x,y])=>[x-w/2,y-h/2]).find(([a,c])=>!hit([a,c,w,h]));if(!p)continue;
+  boxes.push([...p,w,h]);map.insertAdjacentHTML('beforeend',`<g class="sign" pointer-events="none"><rect x="${p[0]}" y="${p[1]}" width="${w}" height="${h}" rx="${3*u}" stroke-width="${u}"/><text x="${p[0]+w/2}" y="${p[1]+h*.76}" font-size="${9.5*u}">${n}</text></g>`);
  }
 }
 
@@ -591,7 +598,7 @@ function frame(c){
  const[x,y,w]=base();
  if(c){const cw=Math.max(w/DEEP,c[2]);cam=cw>w*.985?null:[Math.min(x+w-cw,Math.max(x,c[0])),Math.min(y+(w-cw)*.915,Math.max(y,c[1])),cw]}else cam=null;
  const v=view();map.setAttribute('viewBox',`${v[0]} ${v[1]} ${v[2]} ${v[2]*.915}`);
- board.classList.toggle('zoomed',!!cam);$('#farther').disabled=!cam;$('#closer').disabled=!!cam&&cam[2]<=w/DEEP*1.001;
+ board.classList.toggle('zoomed',!!cam);board.classList.toggle('low',li===KAR);$('#farther').disabled=!cam;$('#closer').disabled=!!cam&&cam[2]<=w/DEEP*1.001;
 }
 let settle;const calmDraw=()=>{clearTimeout(settle);settle=setTimeout(()=>li>=0&&draw(),90)};
 // k меньше единицы приближает; точка at остаётся под курсором.

@@ -31,6 +31,8 @@ AREAS = {"Карачаевский район": "karachay", "Зеленчукс�
          "Черкесский городской округ": "ck", "Карачаевский городской округ": "kch"}
 RIVERS = {"Кубань": "kuban", "Теберда": "teberda", "Большой Зеленчук": "bz", "Малый Зеленчук": "mz", "Аксаут": "aksaut",
           "Маруха": "marukha", "Уруп": "urup", "Большая Лаба": "laba", "Подкумок": "podkumok", "Джегута": "dzheguta", "Большой Ставропольский канал": "bsk"}
+KMV = ("Минеральные Воды", "Железноводск", "Лермонтов", "Пятигорск", "Ессентуки", "Кисловодск")
+ROADS = ("А-155", "А-156", "А-157", "А-165", "Р-217", "07К-088", "91К-005", "91Н-052", "91Н-078")  # основные дороги республики и Кавминвод
 SMALL = ("Учкулан", "Махар", "Гондарай")  # истоки Кубани, рисуются только на карте Карачая
 
 
@@ -80,6 +82,27 @@ def load():
     return areas, rivers, arkhyz, small
 
 
+def ways(land):
+    """Основные дороги и города Кавминвод для карты Карачая."""
+    feats = json.loads((ROOT / "data/kchr-map-game.geojson").read_text(encoding="utf-8"))["features"]
+    zone = land.buffer(0.02).union(box(42.3, 43.85, 43.4, 44.4))
+    lines, signs, towns = [], [], {}
+    for f in feats:
+        p = f["properties"]
+        if p["kind"] == "kmv" and p["name"] in KMV:
+            towns[p["name"]] = xy(*f["geometry"]["coordinates"])
+        if p["kind"] != "road" or not (p.get("ref") in ROADS or (not p.get("ref") and p["cls"] != "secondary")):
+            continue
+        g = shape(f["geometry"]).intersection(zone).simplify(0.001)
+        ls = [l for l in getattr(g, "geoms", [g]) if l.length > 0.003]
+        lines += [l.coords for l in ls]
+        if p.get("ref", "")[:1] in ("А", "Р") and ls:
+            l = max(ls, key=lambda l: l.length)
+            signs.append([p["ref"], l.length, [xy(*l.interpolate(k, normalized=True).coords[0]) for k in (.5, .35, .65, .2, .8)]])
+    best = {r: at for r, n, at in sorted(signs, key=lambda s: s[1])}  # у дороги из двух кусков номер ставится на длинный
+    return {"d": path(lines), "signs": best}, towns
+
+
 def main():
     areas, rivers, arkhyz, small = load()
     land = unary_union([g for g, _ in areas.values()]).buffer(0.0006)
@@ -101,6 +124,7 @@ def main():
     w = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - 41.1, ring[i][1] - 43.4))
     out["ridge"] = path([min((ring[e:] + ring[:e])[:(w - e) % len(ring) + 1], (ring[w:] + ring[:w])[:(e - w) % len(ring) + 1], key=lambda c: max(p[1] for p in c))])
     out["small"] = path(small)
+    out["roads"], out["kmv"] = ways(land)
     out["arkhyz"] = {"frame": [AO0, AO1, ALA0, ALA1], **{k: path(v, to=near) for k, v in arkhyz.items()}}
     text = "// Создано scripts/build_map_game.py. Данные © участники OpenStreetMap, ODbL. Руками не править.\nconst GEO=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ROOT / "assets/map-data.js").write_text(text, encoding="utf-8")

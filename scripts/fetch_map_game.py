@@ -15,6 +15,7 @@ from fetch_osm import BBOX, HEAD, REL, ROOT, feature, km2, line, merged, overpas
 
 TOL = 0.004  # около 350 м
 ARKHYZ = "(43.655,41.42,43.705,41.50)"
+WIDE = "(43.0,40.9,44.65,43.35)"  # республика и Кавказские Минеральные Воды
 QUERIES = {
     "border": f"{HEAD}{REL};out geom;",
     "areas": f'{HEAD}rel["boundary"="administrative"]["admin_level"="6"]{BBOX};out geom;',
@@ -25,6 +26,8 @@ QUERIES = {
     # крупный план Нижнего Архыза: храмы, городище, реки и дороги
     "arkhyz": f'{HEAD}(nwr["amenity"="place_of_worship"]{ARKHYZ};nwr["historic"]{ARKHYZ};nwr["tourism"]["name"]{ARKHYZ};nwr["building"="church"]{ARKHYZ};'
               f'way["waterway"~"^(river|stream)$"]{ARKHYZ};way["highway"~"^(primary|secondary|tertiary|unclassified|residential|track)$"]{ARKHYZ};);out geom;',
+    "roads": f'{HEAD}way["highway"~"^(motorway|trunk|primary|secondary)$"]{WIDE};out geom;',
+    "kmv": f'{HEAD}node["place"~"^(city|town)$"](43.8,42.65,44.3,43.35);out;',
     "lakes": f'{HEAD}(way["natural"="water"]["name"]{BBOX};rel["natural"="water"]["name"]{BBOX};);out geom;',
 }
 
@@ -74,6 +77,18 @@ def main():
         g = merged(ls).intersection(near)
         if not g.is_empty and g.length > 0.05:
             feats.append(feature(g, kind="river", **names(tags[name])))
+    roads = defaultdict(list)
+    for e in got["roads"]:
+        t = e["tags"]
+        roads[(t["highway"].replace("motorway", "trunk"), t.get("ref") or "")].append(line(e))
+    for (cls, ref), ls in sorted(roads.items()):
+        g = merged(ls)
+        print("  дорога:", cls, ref or "без номера", round(g.length, 3))
+        feats.append(feature(g, kind="road", cls=cls, ref=ref))
+    for e in got["kmv"]:
+        t = e["tags"]
+        print("  город:", t.get("name"), e["lon"], e["lat"], t.get("population"))
+        feats.append(feature(Point(e["lon"], e["lat"]), kind="kmv", osm=e["id"], population=t.get("population"), **names(t)))
     for e in got["arkhyz"]:
         t = e["tags"]
         if e["type"] == "way" and ("highway" in t or "waterway" in t):
