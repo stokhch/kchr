@@ -13,7 +13,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.request import urlopen
 
-from shapely.geometry import MultiPolygon, box, shape
+from shapely.geometry import LineString, MultiPolygon, box, shape
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +34,11 @@ RIVERS = {"Кубань": "kuban", "Теберда": "teberda", "Большой 
 KMV = ("Минеральные Воды", "Железноводск", "Лермонтов", "Пятигорск", "Ессентуки", "Кисловодск")
 KBR = ("Тырныауз", "Кёнделен", "Былым", "Верхний Баксан", "Эльбрус", "Терскол", "Хабаз", "Кичмалка", "Каменномостское")
 ROADS = ("А-158", "А-155", "А-156", "А-157", "А-165", "Р-217", "07К-088", "91К-005", "91Н-052", "91Н-078")  # основные дороги республики и Кавминвод
+# Тракт Зеленчукской ГЭС-ГАЭС с запада на восток: номера линий OSM от плотины на Большом Зеленчуке до станции на Кубани.
+# Обводные каналы и вторые нитки труб, которые идут рядом, пропущены.
+ZGES = (1213535569, 386489350, 386489348, 386489347, 386489346, 386489349, 386489345, 84200925, 302569319, 302569330, 387640067, 387640065,
+        302569329, 302569321, 302569318, 302569328, 302569326, 302569323, 302569327, 302569331, 678922665, 678922666, 480840734, 387481534,
+        387481533, 387481535, 480840733, 50534131, 302497910, 302497912, 50534520, 50534130, 302386280, 302386284, 302386282, 302628530, 302408388, 302386281)
 SMALL = ("Учкулан", "Махар", "Гондарай")  # истоки Кубани, рисуются только на карте Карачая
 
 
@@ -62,7 +67,7 @@ def smooth(pts):
 
 def load():
     feats = json.loads((ROOT / "data/kchr-map-game.geojson").read_text(encoding="utf-8"))["features"]
-    areas, rivers, small = {}, {}, []
+    areas, rivers, small, zges = {}, {}, [], {}
     arkhyz = {"river": [], "stream": [], "road": [], "track": []}
     frame = box(AO0, ALA0, AO1, ALA1).buffer(0.001)
     for f in feats:
@@ -73,6 +78,9 @@ def load():
             areas[AREAS[name]] = (MultiPolygon([q for q in getattr(g, "geoms", [g]) if q.area > 1e-4]), p["km2"])
         elif p["kind"] == "river" and name in RIVERS:
             rivers[RIVERS[name]] = shape(f["geometry"])
+        elif p["kind"] == "zges" and p["osm"] in ZGES:
+            c = f["geometry"]["coordinates"]
+            zges[p["osm"]] = c if c[0][0] <= c[-1][0] else c[::-1]
         elif p["kind"] == "river" and name in SMALL:
             g = shape(f["geometry"])
             small += [l.coords for l in getattr(g, "geoms", [g])]
@@ -80,6 +88,7 @@ def load():
             g = shape(f["geometry"]).intersection(frame)
             key = p["cls"] if p["cls"] in arkhyz else "road"
             arkhyz[key] += [smooth(l.coords) for l in getattr(g, "geoms", [g]) if l.length > 0]
+    rivers["zges"] = LineString([pt for i in ZGES for pt in zges[i]])
     return areas, rivers, arkhyz, small
 
 

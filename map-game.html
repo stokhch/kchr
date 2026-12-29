@@ -144,7 +144,7 @@
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
 </main>
 <footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
-<script src="assets/map-data.js?v=7"></script>
+<script src="assets/map-data.js?v=8"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -171,6 +171,7 @@ const PIC={
  k_gumbashi:['Koatcue','by-sa/4.0','https://commons.wikimedia.org/w/index.php?curid=91632161'],
  c_mamiya:['Kemal KOZBAEV','by-sa/4.0','%D0%91%D0%B0%D1%88%D0%BD%D1%8F_%D0%B1%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F_%D0%9C%D0%B0%D0%BC%D0%B8%D1%8F-%D0%9A%D0%B0%D0%BB%D0%B0.jpg'],
  c_ratan2:['Александр с Кавказа','by/3.0','%D0%A0%D0%B0%D1%82%D0%B0%D0%BD_600_-_panoramio.jpg'],
+ c_baduk:['Olgak1606','by-sa/4.0','%D0%91%D0%B0%D0%B4%D1%83%D0%BA%D1%81%D0%BA%D0%B8%D0%B5_%D0%BE%D0%B7%D1%91%D1%80%D0%B0,_%D1%82%D1%80%D0%B5%D1%82%D1%8C%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.JPG'],
  c_honey:['NiaPol','by-sa/4.0','Medovyj_vodopad_1.jpg'],
  c_kuban:['PhotoZuZ','by-sa/3.0','%D0%A0%D0%B5%D0%BA%D0%B0_%D0%9A%D1%83%D0%B1%D0%B0%D0%BD%D1%8C_-_panoramio.jpg']};
 
@@ -234,7 +235,7 @@ const LAYERS=[
  [[42.5153,43.7058],'Хасаут','Схауат','Старое карачаевское селение 1860-х годов в верховьях одноимённой реки.','','aul'],
  [[42.0403,43.9714],'Джегута','Джёгетей','Аул на реке Джегуте, между Кызыл-Калой и Новой Джегутой.','','aul'],
  [[41.8848,43.9069],'Правокубанский','','Посёлок на Кубани, по соседству с Сары-Тюзом.','','aul']]},
-{id:'rivers',ru:'Реки',krc:'Суула',about:'Десять рек и канал',c:'#7cc9f7',list:[
+{id:'rivers',ru:'Реки',krc:'Суула',about:'Десять рек и два канала',c:'#7cc9f7',list:[
  ['kuban','Кубань','Къобан','Главная река республики. Рождается у подножия Эльбруса и течёт до Азовского моря.','c_kuban'],
  ['teberda','Теберда','Теберди','Её дают Аманауз и Гоначхир, реки Главного хребта. Впадает в Кубань у Карачаевска.','c_teberda2'],
  ['bz','Большой Зеленчук','Уллу-Инджик','Начинается в Архызе, где сливаются Псыш и Кизгыч. Впадает в Кубань у Невинномысска.',''],
@@ -245,6 +246,7 @@ const LAYERS=[
  ['laba','Большая Лаба','Уллу-Лаба','Течёт по западному краю республики. Дальше сливается с Малой Лабой, и вместе они дают реку Лабу.',''],
  ['dzheguta','Джегута','Джёгетей','Правый приток Кубани, начинается на склонах Скалистого хребта. Впадает у города Усть-Джегута, который и назван по реке.','u_kzaul'],
  ['bsk','Большой Ставропольский канал','','Берёт воду из Кубани у Усть-Джегуты и несёт её в засушливые степи Ставрополья. Строить начали в 1957 году.',''],
+ ['zges','Канал Зеленчукской ГЭС-ГАЭС','','Начинается у плотины на Большом Зеленчуке, у Даусуза. По пути забирает воду Марухи и Аксаута и ведёт её через каналы, тоннели и трубы к станции на Кубани. Длина около 34 км.',''],
  ['podkumok','Подкумок','Тёбен-Гум','Начинается у перевала Гумбаши и бежит к Кисловодску. Впадает не в Кубань, а в Куму.','']]},
 {id:'peaks',ru:'Горы и озёра',krc:'Таула бла кёлле',about:'Вершины, перевалы и вода',c:'#8fdc9b',list:[
  [[42.4378,43.3524],'Эльбрус','Минги-Тау','Высочайшая гора России, 5642 м. Это спящий вулкан с двумя вершинами, он стоит на границе с Кабардино-Балкарией.','c_elbrus','peak'],
@@ -257,6 +259,21 @@ const LAYERS=[
  [[41.7435,43.437],'Озеро Кара-Кёль','Къара-Кёл','«Чёрное озеро» прямо в городе Теберда. Летом здесь купаются.','u_karakel','lake'],
  [[42.5872,43.884],'Медовые водопады','','Пять водопадов в ущелье Аликоновки. Самый высокий, Большой Медовый, около 18 м.','c_honey','fall'],
  [[42.2743,44.2308],'Кубанское водохранилище','','Самый большой водоём республики, почти 49 км². Лежит рядом с Черкесском.','','lake']]},
+{id:'lakes',ru:'Озёра',krc:'Кёлле',about:'Туманлы-Кёль, Бадук, Муруджу и другие',c:'#8fd8ee',view:[192,325,706],list:[
+ [[41.7929,43.2853],'Туманлы-Кёль','Туманлы-Кёл','«Туманное озеро» в Гоначхирском ущелье, на высоте около 1850 м. Кругом лес, глубина до 15 м.','','lake'],
+ [[41.6594,43.3773],'Бадукские озёра','Бадук-кёлле','Три озера в пихтовом лесу, около 1980 м. Их создал обвал, который перегородил долину примерно 200 лет назад.','c_baduk','lake'],
+ [[41.7707,43.3231],'Голубое Муруджинское озеро','Уллу-Мурутчу','Самое большое озеро Тебердинского национального парка. Глубина больше 50 м, льдины плавают до середины июля.','','lake'],
+ [[41.8629,43.2521],'Клухорское озеро','Клухор','Лежит рядом с Клухорским перевалом, на высоте 2676 м. Площадь почти 19 га.','','lake'],
+ [[41.9429,43.3243],'Уллу-Кёль','Уллу-Кёл','Имя значит «большое озеро». Площадь около 15 га.','','lake'],
+ [[41.6013,43.406],'Хаджибийское озеро','Хаджибий','Лежит в верховьях реки Хаджибий, притока Теберды, на высоте около 2880 м.','','lake'],
+ [[41.6364,43.5182],'Кынгыр-Чад','Къынгыр-Чат','Горное озеро площадью около 10 га между долинами Аксаута и Теберды.','','lake'],
+ [[42.2184,43.4935],'Хурла-Кёль','Хурла-Кёл','Лежит к востоку от Карт-Джурта, в бассейне реки Худес. Слово «хур» значит «блаженный», «спокойный».','','lake'],
+ [[41.2302,43.4496],'Большое Софийское озеро','','Лежит под ледниками горы София, выше 2800 м. Глубина до 17 м, снег рядом бывает и летом.','','lake'],
+ [[41.3911,43.5232],'Чабаклы-Кёль','Чабакълы-Кёл','«Рыбное озеро» на склоне хребта Морх-Сырты, недалеко от Архыза.','','lake'],
+ [[41.1962,43.5966],'Турье озеро','','Лежит в горах к северо-западу от Архыза, на высоте 2727 м. Площадь около 10 га.','','lake'],
+ [[41.1502,43.6163],'Кяфарское озеро','','Одно из самых больших горных озёр республики, почти 20 га. Высота 2348 м.','','lake'],
+ [[41.0755,43.4875],'Семицветное озеро','','В долине Дукки, на высоте около 2450 м. В солнечный день вода меняет цвет от голубого до изумрудного.','','lake'],
+ [[42.4474,43.8555],'Эшкаконское водохранилище','','Водохранилище на реке Эшкакон, к югу от Учкекена. Площадь 42 га.','','lake']]},
 {id:'sights',ru:'Башни, храмы, телескопы',krc:'Къалала, клисала, телескопла',about:'Восемь мест, где стоит побывать',c:'#d3a2f2',view:[355,402,378],list:[
  [[41.4778,43.6857],'Храмы Нижнего Архыза','','Три аланских храма X–XI веков на месте древнего города. Поближе они показаны в отдельном слое.','u_arkhyzgor','church'],
  [[41.4408,43.6467],'Телескоп БТА','БТА','Зеркало диаметром 6 м на высоте 2070 м. До 1993 года это был крупнейший оптический телескоп мира.','u_bta','dome'],
@@ -329,20 +346,21 @@ const ICON={
 const pin=(kind,k=1)=>{const[c,d]=ICON[kind];return`<g transform="scale(${k})"><circle r="19" fill="${c}" stroke="#fffdf6" stroke-width="3"/><path d="${d}" fill="#fffdf6" fill-rule="evenodd" transform="scale(.88)"/></g>`};
 
 // Эти сёла стоят на двух картах: в своём слое и ещё в одном. Первые в списке первыми получают подпись.
-const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns'),KAR=at_('karachay'),CHIEF=LAYERS[TOWNS].list.length;
+const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns'),KAR=at_('karachay'),LAK=at_('lakes'),CHIEF=LAYERS[TOWNS].list.length;
 const both=(li,...names)=>LAYERS[li].list.unshift(...names.map(n=>LAYERS.flatMap(L=>L.list).find(x=>x[1]===n&&x[0].map)));
-both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Архыз','Маруха');
+both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Архыз','Маруха','Даусуз','Нижний Архыз');
+both(LAK,'Озеро Кара-Кёль');
 LAYERS[TOWNS].list.push(LAYERS[KAR].list.find(x=>x[1]==='Кызыл-Кала'));
 
 const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
  const it={id:li+'-'+i,li,ru,krc,text,pic,type:L.id==='areas'?'area':L.id==='rivers'?'river':'point'};
  if(it.type==='area')Object.assign(it,GEO.areas[key],{color:look});
- else if(it.type==='river')Object.assign(it,GEO.rivers[key],{color:key==='bsk'?'#00a88f':'#1487d4'});
+ else if(it.type==='river')Object.assign(it,GEO.rivers[key],{color:'bsk zges'.includes(key)?'#00a88f':'#1487d4'});
  else{it.at=xy(key[0],key[1],L.near?.frame);it.kind=look;it.color=ICON[look][0]}
  return it;
 }));
 // Карта Карачая: на первом уровне основные места, на втором почти все.
-const MAIN=['Черкесск','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Сторожевая','Кардоникская','Кызыл-Октябрь','Чапаевское','Терезе','Кумыш','Сары-Тюз','Эльтаркач','Кызыл-Кала','Верхняя Теберда','Учкулан','Карт-Джурт','Хурзук','Минги-Тау','Архыз','Маруха'],KARALL=items[KAR];
+const MAIN=['Черкесск','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Сторожевая','Кардоникская','Кызыл-Октябрь','Чапаевское','Терезе','Кумыш','Сары-Тюз','Эльтаркач','Кызыл-Кала','Верхняя Теберда','Учкулан','Карт-Джурт','Хурзук','Минги-Тау','Архыз','Маруха','Даусуз','Нижний Архыз'],KARALL=items[KAR];
 const leveled=()=>{items[KAR]=save.level===2?KARALL:KARALL.filter(i=>MAIN.includes(i.ru));apart={}};
 // Звёзды второго уровня лежат отдельно, ключ с двойкой.
 const starKey=L=>L===LAYERS[KAR]&&save.level===2?L.id+'2':L.id,passed=(list,L)=>list[L.id]||list[L.id+'2'];
@@ -381,15 +399,15 @@ const size=()=>Math.max(.62*zoom(),unit()*.62)*(li===KAR?(save.level===2?.66:.85
 // На карте Карачая аулы одной долины стоят вплотную. Значки раздвигаются, а черта ведёт к настоящему месту.
 let apart={};
 function spot(it){
- if(it.li!==KAR)return it.at;
+ if(it.li!==KAR&&it.li!==LAK)return it.at;
  const gap=size()*38+3*unit();
- if(apart.gap!==gap){
-  const L=items[KAR],p=L.map(i=>[...i.at]);
+ if(apart.gap!==gap||apart.li!==it.li){
+  const L=items[it.li],p=L.map(i=>[...i.at]);
   for(let n=0;n<400;n++){
    if(n<300)p.forEach((a,i)=>{for(const c of[0,1])a[c]+=(L[i].at[c]-a[c])*.04});
    for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){const dx=p[i][0]-p[j][0]||.1,dy=p[i][1]-p[j][1]||.1,d=Math.hypot(dx,dy);if(d<gap){const k=(gap-d)/d/2;p[i][0]+=dx*k;p[i][1]+=dy*k;p[j][0]-=dx*k;p[j][1]-=dy*k}}
   }
-  apart={gap,at:new Map(L.map((i,n)=>[i,p[n]]))};
+  apart={gap,li:it.li,at:new Map(L.map((i,n)=>[i,p[n]]))};
  }
  return apart.at.get(it);
 }
@@ -432,7 +450,7 @@ const hot=it=>!free&&!placed.has(it.id)&&(tries.get(it.id)||0)>=2&&picked===it?'
 
 // Города-ориентиры на приближённых картах. Кисловодск уже за границей республики.
 const KMV=Object.entries(GEO.kmv).map(([ru,at])=>({ru,krc:{Кисловодск:'Нарсана',Ессентуки:'Эсентюк'}[ru],at})),KBR=Object.entries(GEO.kbr).map(([ru,at])=>({ru,krc:{Былым:'Быллым','Верхний Баксан':'Огъары Басхан',Терскол:'Терс-Къол'}[ru],at})),KISL=KMV.find(t=>t.ru==='Кисловодск');
-const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),...(li===KAR?[...KMV,...KBR]:[KISL])].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
+const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),...(li===KAR?[...KMV,...KBR]:[KISL])].filter(t=>!own.has(t.ru)&&(li!==LAK||!items[li].some(i=>far(spot(i),t.at)<size()*24))&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
 // Подписи ставятся там, где не заденут соседние подписи и значки; лишние не показываются.
 function labels(r){
  const L=items[li],u=unit(),shown=L.filter(i=>free||placed.has(i.id)),boxes=[];
@@ -445,7 +463,7 @@ function labels(r){
  for(const it of [...own.filter(i=>i===last),...guide.filter(g=>KMV.includes(g)),...own.filter(i=>i!==last),...guide.filter(g=>!KMV.includes(g))]){
   const mark=guide.includes(it);
   const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark'+(li!==KAR?'':KMV.includes(it)?' kmv':KBR.includes(it)?' kbr':''):it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
-  e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'');map.append(e);
+  e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'').replace(/Зеленчукской ГЭС-| озеро$/,'');map.append(e);
   const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=mark?it.at:spot(it),g=mark?7*u:r+3*u;
   const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g],...[8,-8,12,-12].flatMap(d=>[[x+g,y-h/2+d*u],[x-g-w,y-h/2+d*u]])];
   const p=spots.find(([a,c])=>!hit([a,c,w,h]))||(it===last?spots.find(([a])=>a>L0&&a+w<R0)||spots[0]:null);
@@ -598,7 +616,7 @@ function frame(c){
  const[x,y,w]=base();
  if(c){const cw=Math.max(w/DEEP,c[2]);cam=cw>w*.985?null:[Math.min(x+w-cw,Math.max(x,c[0])),Math.min(y+(w-cw)*.915,Math.max(y,c[1])),cw]}else cam=null;
  const v=view();map.setAttribute('viewBox',`${v[0]} ${v[1]} ${v[2]} ${v[2]*.915}`);
- board.classList.toggle('zoomed',!!cam);board.classList.toggle('low',li===KAR);$('#farther').disabled=!cam;$('#closer').disabled=!!cam&&cam[2]<=w/DEEP*1.001;
+ board.classList.toggle('zoomed',!!cam);board.classList.toggle('low',li===KAR||li===LAK);$('#farther').disabled=!cam;$('#closer').disabled=!!cam&&cam[2]<=w/DEEP*1.001;
 }
 let settle;const calmDraw=()=>{clearTimeout(settle);settle=setTimeout(()=>li>=0&&draw(),90)};
 // k меньше единицы приближает; точка at остаётся под курсором.
@@ -679,7 +697,7 @@ const drop=(e,cancel)=>{
 hand.addEventListener('pointerup',e=>drop(e));hand.addEventListener('pointercancel',e=>drop(e,true));
 
 function rounds(){
- const list=save[save.mode],pics={areas:'<path d="M4 8L16 4L28 8L40 4V34L28 40L16 34L4 40ZM16 4V34M28 8V40"/>',towns:'<path d="M6 38V20H18V8H30V38M30 38V24H40V38M2 38H42"/>',rivers:'<path d="M8 4Q24 12 14 22T24 40M32 6Q22 14 32 24T36 40"/>',peaks:'<path d="M3 38L18 8L26 24L31 16L42 38Z"/>',sights:'<path d="M12 40L14 16H10V6H16V10H20V6H24V10H28V6H34V16H30L32 40Z"/>',arkhyz:'<path d="M6 40V24H14V16Q22 6 30 16V24H38V40ZM22 10V3M19 5.500H25M19 40V32Q22 28 25 32V40"/>'},aul='<path d="M4 22L14 12L24 22V36H4ZM24 26L32 18L40 26V36H24M11 36V28H17V36"/>';
+ const list=save[save.mode],pics={areas:'<path d="M4 8L16 4L28 8L40 4V34L28 40L16 34L4 40ZM16 4V34M28 8V40"/>',towns:'<path d="M6 38V20H18V8H30V38M30 38V24H40V38M2 38H42"/>',rivers:'<path d="M8 4Q24 12 14 22T24 40M32 6Q22 14 32 24T36 40"/>',peaks:'<path d="M3 38L18 8L26 24L31 16L42 38Z"/>',lakes:'<path d="M4 26Q12 14 24 16T40 26Q34 38 20 36T4 26ZM14 25H24M20 30H31"/>',sights:'<path d="M12 40L14 16H10V6H16V10H20V6H24V10H28V6H34V16H30L32 40Z"/>',arkhyz:'<path d="M6 40V24H14V16Q22 6 30 16V24H38V40ZM22 10V3M19 5.500H25M19 40V32Q22 28 25 32V40"/>'},aul='<path d="M4 22L14 12L24 22V36H4ZM24 26L32 18L40 26V36H24M11 36V28H17V36"/>';
  $('#rounds').innerHTML=LAYERS.map((L,i)=>`<li><button type="button" style="--c:${L.c}"><svg viewBox="0 0 44 44" fill="none" stroke="#17303a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${pics[L.id]||aul}</svg><b lang="${save.lang}">${title(L)}</b><i>${save.lang==='krc'?L.ru:L.about}</i><span class="got" role="img" aria-label="Звёзд: ${list[starKey(L)]||0} из 3">${stars(list[starKey(L)]||0)}</span></button></li>`).join('');
  document.querySelectorAll('#rounds button').forEach((b,i)=>b.onclick=()=>play(i));
  const next=LAYERS.findIndex(L=>!passed(list,L)),any=LAYERS.some(L=>passed(save.easy,L)||passed(save.hard,L)),done=LAYERS.some(L=>passed(list,L));
