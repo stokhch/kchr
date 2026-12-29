@@ -113,7 +113,7 @@
 .kp .ten{margin-top:14px}.kp .ten .tops{font-size:16px}.kp .ten .tops :is(th,td){padding:6px}.kp .who{display:block;margin-top:14px;font-size:15px;color:var(--mute)}.kp .who input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:500 18px/1.4 var(--text);text-align:center}
 .kp .ic.gift{display:inline-block;width:34px;height:34px;vertical-align:middle}.kp .card-box .dare{font-size:20px}.kp .dare b{font:600 34px/1 var(--display);font-variant-numeric:lining-nums;vertical-align:-2px}.kp .tough{color:light-dark(#b3431c,#ff9d73)}
 .kp .card-box .fact{background:var(--f);border-radius:14px;padding:14px 16px;text-align:left;margin-top:18px;font-size:16px}
-@media(prefers-reduced-motion:reduce){.kp :is(.p i,.low b,.last){animation:none!important}}
+.kp.calm :is(.p i,.low b,.last){animation:none!important}
 .fx-off .kp :is(.p i,.low b,.last){animation:none!important}
 .kp .ph{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.kp .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--soft)}.kp .ph>span{display:block;margin-top:5px;overflow-wrap:anywhere}
 .kp .note.flora{display:block}.kp .note.flora::after{content:"";display:block;clear:both}.kp .note.flora .ph{float:left;width:44%;margin:0 12px 6px 0}
@@ -143,7 +143,7 @@
 <main>
 <div id="intro">
 <div class="cover start field c-sky"><div><div class="lang" role="group" aria-label="Язык игры"><button type="button" data-l="krc" lang="krc">Къарачай</button><button type="button" data-l="ru">Русский</button></div><small>Игра «три в ряд»</small><h1 data-t="game">Дорога на Минги-Тау</h1><p>Собирайте в ряд редкие цветы Кавказа. Двенадцать уровней ведут вверх: от Черкесска на высоте 530 метров до вершины Эльбруса, 5642 метра. Ходов в обрез.</p>
-<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="endless" data-t="record">Игра на рекорд</button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
+<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="endless" data-t="record">Игра на рекорд</button><button type="button" class="btn line" id="fx" aria-pressed="true"></button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
 <div class="road"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
 <circle cx="70" cy="70" r="26" fill="#f3dc94" opacity=".9"/>
 <path d="M0 262L60 205L112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L400 250V500H0Z" fill="light-dark(#a9c4d4,#4d6b7c)"/>
@@ -271,13 +271,13 @@ const steps=n=>`${n} ${plural(n,'ход','хода','ходов')}`,drops=n=>`${
 const TEXT={
  ru:{game:'Дорога на Минги-Тау',play:'Играть',go:'Продолжить',record:'Игра на рекорд',map:'К карте',moves:'Ходы',dew:'Росинки',pts:'Очки',start:'Начать',next:'Дальше',again:'Ещё раз',share:'Поделиться',copied:'Ссылка скопирована',
   won:'Уровень пройден',top:'Вы на вершине!',lost:'Ходы закончились',fresh:'Новый рекорд!',hard:'Трудный',rest:'Осталось собрать:',most:'Наберите побольше очков',
-  nart:'Сосурук!',anew:'Начать заново',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
+  nart:'Сосурук!',anew:'Начать заново',fxGo:'Играть с эффектами',fxOn:'Эффекты: включены',fxOff:'Эффекты: выключены',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
   level:(n,all)=>`Уровень ${n} из ${all}`,high:m=>`${m} м над уровнем моря`,dare:n=>`Уложитесь в <b>${n}</b> ${plural(n,'ход','хода','ходов')}`,par:(a,b)=>`★★★ за ${a}, ★★ за ${b}.`,
   used:(n,m)=>`Вы уложились в ${steps(n)}${n<=m?` из ${m}`:''}.`,mine:n=>`Ваш рекорд: ${num(n)}.`,need:(s,n)=>`Для ${s===3?'трёх':'двух'} звёзд нужно ${n} или меньше.`,gift:(d,t)=>`Награда: ${drops(d)}${t?` и ${t[1].toLowerCase()}`:''}.`,
   have:n=>`У вас ${drops(n)}.`,more:n=>`Ещё 5 ходов за ${n}`,best:(g,all,d,r)=>[g?`Звёзд: ${g} из ${all}, росинок: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')},
  krc:{game:'Минги-Таугъа джол',play:'Ойна',go:'Алгъа',record:'Рекордха оюн',map:'Карта',moves:'Атламла',dew:'Чыкъ',pts:'Эсеб',start:'Башла',next:'Алгъа',again:'Энтда бир',share:'Тенглеринге айт',copied:'Болду',
   won:'Хорладынг!',top:'Минги-Тауну башына чыкъдынг!',lost:'Атламла бошалдыла',fresh:'Джангы рекорд!',hard:'Къыйын',rest:'Къалгъаны:',most:'Эсеб',
-  nart:'Сосуркъа!',anew:'Джангыдан башла',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
+  nart:'Сосуркъа!',anew:'Джангыдан башла',fxGo:'Эффектле бла ойна',fxOn:'Эффектле: бар',fxOff:'Эффектле: джокъ',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
   level:(n,all)=>`Оюн ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
   used:(n,m)=>`${n<=m?`${n} / ${m}`:n} атлам.`,mine:n=>`Рекорд: ${num(n)}.`,need:(s,n)=>`${'★'.repeat(s)} ${n} атлам.`,gift:(d,t)=>`Саугъа: ${d} чыкъ${t?` + <span class="ic gift" role="img" aria-label="${t[3]}" style='background-image:${ART[t[0]]}'></span>`:''}`,
   have:n=>`Чыкъ: ${num(n)}.`,more:n=>`Энтда 5 атлам (${n} чыкъ)`,best:(g,all,d,r)=>[g?`★ ${g} / ${all}. Чыкъ: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')}};
@@ -377,11 +377,13 @@ const TEACH={p:'<b>Апсаты</b>, хозяин диких зверей, пр�
 const TOOLS=[['pick','Кирка','убирает одну клетку','Гетмен'],['arrow','Стрела','проходит весь ряд','Садакъ'],['icicle','Сосулька','падает по столбцу','Буз сюммек'],['hat','Папаха','перемешивает поле','Бёрк']],PRICE=80,MORE=120;
 
 const N=8,$=s=>document.querySelector(s),boardEl=$('#board'),game=$('#game'),intro=$('#intro'),box=$('#box'),root=document.documentElement;
-const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>calmQ.matches||root.classList.contains('fx-off');
+const calmQ=matchMedia('(prefers-reduced-motion:reduce)'),asked=()=>calmQ.matches||root.classList.contains('fx-off');
+// Эффекты игры: выбор игрока важнее настройки системы и сайта. Без выбора (fx пуст) игра слушается их.
+const calm=()=>save.fx?save.fx==='off':asked();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const num=n=>n.toLocaleString('ru');
-let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],met:[],said:{},nart:false,top:[],who:'',bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
+let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],met:[],said:{},nart:false,top:[],who:'',fx:'',bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
 const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
 const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i};
 
@@ -507,6 +509,8 @@ function flutter(f){
 }
 const T=tick=>tick<=0?0:135*tick**.66;
 // Показывает одну волну, которую посчитал Match3.burst.
+// Без эффектов фишка гаснет на месте: видно, какие совпали.
+const fade=el=>el.animate([{opacity:1},{opacity:.9,offset:.35},{opacity:0}],{duration:360,fill:'forwards'}).finished.finally(()=>el.remove());
 async function show(w,chain,me){
  const slow=calm()?0:1,from=new Map();for(const b of w.born)for(const i of b.from)from.set(i,b.i);
  for(const f of w.fx)later(f.t,()=>{
@@ -532,9 +536,9 @@ async function show(w,chain,me){
    spark(q.i,q.k<0?'#ffe3a0':KINDS[q.k].tint,w.cleared.length>24?3:5,1,w.cleared.length>24?2:4);
    if(w.cleared.length>8&&q.t&&Math.random()<.35)tone(TONES[3+Math.floor(Math.random()*8)],0,.2,'sine',.25);
    if(salute&&q.k>=0){extra++;if(extra%3===0)fly(q.i,ART.dew,$('#pts'),()=>{if(me===run_)$('#pts').textContent=num(save.dew+extra)})}
-   if(q.k>=0&&need[q.k]>0&&!L.record){const k=q.k;fly(q.i,KINDS[k].url,$(`#goals [data-k="${k}"] .ic`),()=>me===run_&&bump(k));el.remove()}
-   else if(!slow)el.remove();
-   else el.animate([{scale:1,filter:'brightness(1)'},{scale:1.24,filter:'brightness(1.5)',offset:.35},{scale:0,filter:'brightness(2)'}],{duration:230,easing:'ease-in',fill:'forwards'}).finished.finally(()=>el.remove());
+   if(q.k>=0&&need[q.k]>0&&!L.record){const k=q.k;fly(q.i,KINDS[k].url,$(`#goals [data-k="${k}"] .ic`),()=>me===run_&&bump(k));if(slow)el.remove();else fade(el)}
+   else if(!slow)fade(el);
+   else el.animate([{scale:1,filter:'brightness(1)'},{scale:1.24,filter:'brightness(1.5)',offset:.35},{scale:0,filter:'brightness(2)'}],{duration:300,easing:'ease-in',fill:'forwards'}).finished.finally(()=>el.remove());
   });
  }
  for(const s of w.snow)later(s.t,()=>{spark(s.i,'#fff',5,1.1,4);chime(1568);if(s.left)snows[s.i].dataset.l=s.left;else{snows[s.i].remove();bump('snow')}});
@@ -543,12 +547,12 @@ async function show(w,chain,me){
  if(w.stone.length>5)shake(.6);
  if(chain===3)shout(t('nice'));else if(chain===5)shout(t('great'));else if(chain===7)shout(t('wow'));
  if(w.born.length)later(190,()=>{for(const b of w.born){const el=addEl(b,b.i);spark(b.i,'#ffe3a0',4,1.2,7);chime(TONES[7]);chime(TONES[9],.07);if(slow)el.animate([{scale:0,rotate:'-90deg'},{scale:1.45,rotate:'10deg',offset:.55},{scale:.92,offset:.8},{scale:1,rotate:'0deg'}],{duration:340,easing:'ease-out'})}});
- await wait(slow?Math.max(w.born.length?240:200,w.end+130):110);if(me!==run_)return;
+ await wait(slow?Math.max(w.born.length?270:260,w.end+190):380);if(me!==run_)return;
  let end=0;
  for(const d of w.drops){
   const el=d.fresh?addEl(d.fresh,d.path[0][0]):els.get(d.id),to=d.path.at(-1)[0];if(!el)continue;
   // Вид под льдом или усиление уже надеты, у новых фишек он задан при создании.
-  el.style.translate=pos(to);if(!slow)continue;
+  el.style.translate=pos(to);if(!slow){el.animate([{opacity:.25},{opacity:1}],{duration:220});continue}
   const ms=T(d.path.at(-1)[1]),start=d.path[0][1];end=Math.max(end,ms);
   const frames=d.path.map(([i,k])=>({translate:pos(i),offset:T(k)/ms}));if(start>0)frames.unshift({translate:pos(d.path[0][0]),offset:0});
   if(d.fresh){frames[0].opacity=0;frames.at(start>0?1:0).opacity=0;frames.at(start>0?2:1).opacity=1}
@@ -718,6 +722,8 @@ async function share(text){const label=t('share');
  try{await navigator.clipboard.writeText(`${text} ${url}`);if(b)b.textContent=t('copied')}catch(e){if(b)b.textContent=url}
 }
 
+// Анимация отключена в системе: на первой карточке предлагаем включить эффекты только для игры.
+let offered=false;
 function open_(n){
  wake();run_++;lv=n;L=n<0?RECORD:LEVELS[n];KINDS=belt(n<0?Math.floor(Math.random()*BELTS.length):BELTS.findIndex(b=>L.up<b.to));if(n<0)L={...RECORD,set:KINDS[6]?[0,6,2,1,4]:[0,1,2,3,4]};$('#note').hidden=true;KINDS.forEach(k=>{new Image().src=`photos/flora/${k.pic}.jpg`});B=new Match3(L);
  left=L.moves;score=shown=extra=used=0;$('#limit').replaceChildren();need={...B.need};over=false;busy=true;salute=false;threat=L.foe?.[1]||0;scared=false;born=-1;cues.clear();spoke.clear();lastTalk=-2;leave();rocks=!save.nart||Math.random()<1/3?1+Math.floor(Math.random()*4):0;pick=-1;cursor=27;tool='';quietHint();bits=[];rays=[];
@@ -730,7 +736,7 @@ function open_(n){
   for(const s of gifts){if(!calm())await wait(180);if(me!==run_)return;const i=B.plant(s);if(i===null)break;const p=B.g[i],el=els.get(p.id);dress(el,p);spark(i,'#ffe3a0',5,1.2,8);chime(TONES[6]);if(!calm())el.animate([{scale:2.6,opacity:0},{scale:1,opacity:1}],{duration:300,easing:'ease-out'})}
   busy=false;if(n===0&&!save.stars[0]){tip('Сдвиньте цветок к соседнему так, чтобы сложился ряд или квадрат.');idle=setTimeout(()=>hint(me),1500)}else hintLater();
  };
- card(L.record?`<h2 id="boxT" lang="${save.lang}">${place(L)}</h2><p>Тридцать ходов и пять цветов. Чем длиннее цепочка, тем дороже каждый цветок.</p>`:`<p style="margin:0" lang="${save.lang}">${t('level',n+1,LEVELS.length)}${L.hard?` · <b class="tough">${t('hard')}</b>`:''}</p><h2 id="boxT" lang="${save.lang}">${place(L)}</h2><p style="margin:2px 0 0">${tl('high',num(L.up))}</p><p class="host">${L.foe?`<span class="ic" style='background-image:${FOES[L.foe[0]].art}'></span>`:''}<span><b>${L.hero[0]}.</b> ${L.hero[1]} <a href="${L.hero[2]}" target="_blank" rel="noopener">Кто это</a></span></p><ul class="goals"></ul><p class="dare">${tl('dare',L.moves)}</p><p>${tl('par',L.par[1],L.par[0])}${gifts.length?` Подмога на поле: ${gifts.map(s=>NAMES[s]).join(', ').replace(/, ([^,]+)$/,' и $1')}.`:''}</p>${L.fresh?`<div class="new">${icon(L.fresh)}<span>${TEACH[L.fresh]}</span></div>`:''}`,[[t('start'),go],[t('map'),toMap]],go);
+ card(L.record?`<h2 id="boxT" lang="${save.lang}">${place(L)}</h2><p>Тридцать ходов и пять цветов. Чем длиннее цепочка, тем дороже каждый цветок.</p>`:`<p style="margin:0" lang="${save.lang}">${t('level',n+1,LEVELS.length)}${L.hard?` · <b class="tough">${t('hard')}</b>`:''}</p><h2 id="boxT" lang="${save.lang}">${place(L)}</h2><p style="margin:2px 0 0">${tl('high',num(L.up))}</p><p class="host">${L.foe?`<span class="ic" style='background-image:${FOES[L.foe[0]].art}'></span>`:''}<span><b>${L.hero[0]}.</b> ${L.hero[1]} <a href="${L.hero[2]}" target="_blank" rel="noopener">Кто это</a></span></p><ul class="goals"></ul><p class="dare">${tl('dare',L.moves)}</p><p>${tl('par',L.par[1],L.par[0])}${gifts.length?` Подмога на поле: ${gifts.map(s=>NAMES[s]).join(', ').replace(/, ([^,]+)$/,' и $1')}.`:''}</p>${L.fresh?`<div class="new">${icon(L.fresh)}<span>${TEACH[L.fresh]}</span></div>`:''}`,[[t('start'),()=>{offered=true;go()}],...(calm()&&!save.fx&&!offered?[[t('fxGo'),()=>{setFx(true);go()}]]:[]),[t('map'),toMap]],go);
  if(!L.record)goals(box.querySelector('.goals'));
 }
 function toMap(){if(history.state==='play')history.back();else home()}
@@ -802,7 +808,7 @@ const muted=()=>$('#sound').setAttribute('aria-pressed',!save.mute);
 // Все постоянные подписи на выбранном языке.
 function signs(){
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);e.lang=save.lang});
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===save.lang));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===save.lang));effects();
  const other=$('#swapLang'),krc=save.lang==='krc';other.textContent=krc?'Рус':'Къар';other.lang=krc?'ru':'krc';other.setAttribute('aria-label',krc?'Русский язык':'Къарачай тил');
  if(!L)return;const h=$('#where');h.lang=save.lang;h.textContent=place(L);if(L.up){const m=document.createElement('small');m.textContent=num(L.up)+' м';h.append(m)}
  const p=$('#ptsName');p.textContent=t(L.record?'pts':'dew');p.lang=save.lang;if(L.record)goals($('#goals'));
@@ -810,6 +816,9 @@ function signs(){
 function speak(l){save.lang=l;keep();signs();map();rules();if(L)bag()}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.l)));
 $('#swapLang').addEventListener('click',()=>speak(save.lang==='krc'?'ru':'krc'));
+function effects(){const off=calm(),b=$('#fx');document.body.classList.toggle('calm',off);b.lang=save.lang;b.textContent=t(off?'fxOff':'fxOn');b.setAttribute('aria-pressed',!off)}
+function setFx(on){save.fx=on?'on':'off';keep();effects()}
+$('#fx').addEventListener('click',()=>{setFx(calm());wake();if(!calm())petals()});calmQ.addEventListener('change',effects);
 $('#sound').addEventListener('click',()=>{save.mute=!save.mute;keep();muted();wake();chime(TONES[5])});muted();
 $('#start').addEventListener('click',()=>open_(ended()?0:opened()));$('#endless').addEventListener('click',()=>open_(-1));
 
