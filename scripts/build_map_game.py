@@ -91,6 +91,11 @@ def main():
         long = max(ls, key=lambda l: l.length)
         mid = long.interpolate(0.5, normalized=True)
         out["rivers"][key] = {"d": path([l.coords for l in ls]), "at": xy(mid.x, mid.y)}
+    # Главный Кавказский хребет: южная граница республики от стыка с Кабардино-Балкарией на запад
+    ring = max(getattr(land, "geoms", [land]), key=lambda q: q.area).simplify(0.002).exterior.coords[:-1]
+    e = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - 42.387, ring[i][1] - 43.243))
+    w = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - 41.1, ring[i][1] - 43.4))
+    out["ridge"] = path([min((ring[e:] + ring[:e])[:(w - e) % len(ring) + 1], (ring[w:] + ring[:w])[:(e - w) % len(ring) + 1], key=lambda c: max(p[1] for p in c))])
     out["arkhyz"] = {"frame": [AO0, AO1, ALA0, ALA1], **{k: path(v, to=near) for k, v in arkhyz.items()}}
     text = "// Создано scripts/build_map_game.py. Данные © участники OpenStreetMap, ODbL. Руками не править.\nconst GEO=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ROOT / "assets/map-data.js").write_text(text, encoding="utf-8")
