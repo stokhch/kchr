@@ -31,6 +31,7 @@ AREAS = {"Карачаевский район": "karachay", "Зеленчукс�
          "Черкесский городской округ": "ck", "Карачаевский городской округ": "kch"}
 RIVERS = {"Кубань": "kuban", "Теберда": "teberda", "Большой Зеленчук": "bz", "Малый Зеленчук": "mz", "Аксаут": "aksaut",
           "Маруха": "marukha", "Уруп": "urup", "Большая Лаба": "laba", "Подкумок": "podkumok", "Джегута": "dzheguta", "Большой Ставропольский канал": "bsk"}
+SMALL = ("Учкулан", "Махар", "Гондарай")  # истоки Кубани, рисуются только на карте Карачая
 
 
 def xy(lon, lat):
@@ -58,7 +59,7 @@ def smooth(pts):
 
 def load():
     feats = json.loads((ROOT / "data/kchr-map-game.geojson").read_text(encoding="utf-8"))["features"]
-    areas, rivers = {}, {}
+    areas, rivers, small = {}, {}, []
     arkhyz = {"river": [], "stream": [], "road": [], "track": []}
     frame = box(AO0, ALA0, AO1, ALA1).buffer(0.001)
     for f in feats:
@@ -69,15 +70,18 @@ def load():
             areas[AREAS[name]] = (MultiPolygon([q for q in getattr(g, "geoms", [g]) if q.area > 1e-4]), p["km2"])
         elif p["kind"] == "river" and name in RIVERS:
             rivers[RIVERS[name]] = shape(f["geometry"])
+        elif p["kind"] == "river" and name in SMALL:
+            g = shape(f["geometry"])
+            small += [l.coords for l in getattr(g, "geoms", [g])]
         elif p["kind"] in ("arkhyz-water", "arkhyz-road"):
             g = shape(f["geometry"]).intersection(frame)
             key = p["cls"] if p["cls"] in arkhyz else "road"
             arkhyz[key] += [smooth(l.coords) for l in getattr(g, "geoms", [g]) if l.length > 0]
-    return areas, rivers, arkhyz
+    return areas, rivers, arkhyz, small
 
 
 def main():
-    areas, rivers, arkhyz = load()
+    areas, rivers, arkhyz, small = load()
     land = unary_union([g for g, _ in areas.values()]).buffer(0.0006)
     out = {"w": W, "h": H, "frame": [LO0, LO1, LA0, LA1], "areas": {}, "rivers": {}}
     out["border"] = path([q.exterior.coords for q in getattr(land, "geoms", [land]) if q.area > 1e-3], True)
@@ -96,6 +100,7 @@ def main():
     e = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - 42.387, ring[i][1] - 43.243))
     w = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - 41.1, ring[i][1] - 43.4))
     out["ridge"] = path([min((ring[e:] + ring[:e])[:(w - e) % len(ring) + 1], (ring[w:] + ring[:w])[:(e - w) % len(ring) + 1], key=lambda c: max(p[1] for p in c))])
+    out["small"] = path(small)
     out["arkhyz"] = {"frame": [AO0, AO1, ALA0, ALA1], **{k: path(v, to=near) for k, v in arkhyz.items()}}
     text = "// Создано scripts/build_map_game.py. Данные © участники OpenStreetMap, ODbL. Руками не править.\nconst GEO=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ROOT / "assets/map-data.js").write_text(text, encoding="utf-8")
