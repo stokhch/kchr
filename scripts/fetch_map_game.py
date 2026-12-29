@@ -14,12 +14,17 @@ from shapely.ops import polygonize, unary_union
 from fetch_osm import BBOX, HEAD, REL, ROOT, feature, km2, line, merged, overpass
 
 TOL = 0.004  # около 350 м
+ARKHYZ = "(43.655,41.42,43.705,41.50)"
 QUERIES = {
     "border": f"{HEAD}{REL};out geom;",
     "areas": f'{HEAD}rel["boundary"="administrative"]["admin_level"="6"]{BBOX};out geom;',
     "nodes": f'{HEAD}(node["natural"~"^(peak|saddle|volcano)$"]["name"]{BBOX};node["mountain_pass"="yes"]["name"]{BBOX};'
              f'node["waterway"="waterfall"]["name"]{BBOX};node["place"~"^(city|town|village|hamlet)$"]{BBOX};);out;',
     "rivers": f'{HEAD}way["waterway"="river"]["name"]{BBOX};out geom;',
+    "canals": f'{HEAD}way["waterway"="canal"]["name"="Большой Ставропольский канал"]{BBOX};out geom;',
+    # крупный план Нижнего Архыза: храмы, городище, реки и дороги
+    "arkhyz": f'{HEAD}(nwr["amenity"="place_of_worship"]{ARKHYZ};nwr["historic"]{ARKHYZ};nwr["tourism"]["name"]{ARKHYZ};nwr["building"="church"]{ARKHYZ};'
+              f'way["waterway"~"^(river|stream)$"]{ARKHYZ};way["highway"~"^(primary|secondary|tertiary|unclassified|residential|track)$"]{ARKHYZ};);out geom;',
     "lakes": f'{HEAD}(way["natural"="water"]["name"]{BBOX};rel["natural"="water"]["name"]{BBOX};);out geom;',
 }
 
@@ -69,6 +74,19 @@ def main():
         g = merged(ls).intersection(near)
         if not g.is_empty and g.length > 0.05:
             feats.append(feature(g, kind="river", **names(tags[name])))
+    for e in got["arkhyz"]:
+        t = e["tags"]
+        if e["type"] == "way" and ("highway" in t or "waterway" in t):
+            feats.append(feature(line(e), kind="arkhyz-" + ("road" if "highway" in t else "water"), osm=e["id"], cls=t.get("highway") or t.get("waterway"), name=t.get("name")))
+            continue
+        b = e.get("bounds") or {"minlon": e["lon"], "maxlon": e["lon"], "minlat": e["lat"], "maxlat": e["lat"]}
+        pt = Point((b["minlon"] + b["maxlon"]) / 2, (b["minlat"] + b["maxlat"]) / 2)
+        print("  архыз:", e["type"], e["id"], round(pt.x, 5), round(pt.y, 5), {k: v for k, v in t.items() if k in ("name", "historic", "tourism", "amenity", "building", "ruins", "start_date")})
+        feats.append(feature(pt, kind="arkhyz-place", osm=e["id"], name=t.get("name")))
+    # Большой Ставропольский канал в OSM разбит на куски и тоннели
+    ls = [line(e) for e in got["canals"]]
+    if ls:
+        feats.append(feature(merged(ls).intersection(near), kind="river", name="Большой Ставропольский канал"))
     for e in got["lakes"]:
         if e["type"] == "way":
             pts = [(p["lon"], p["lat"]) for p in e["geometry"]]
