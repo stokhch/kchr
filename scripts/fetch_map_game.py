@@ -28,6 +28,7 @@ QUERIES = {
               f'way["waterway"~"^(river|stream)$"]{ARKHYZ};way["highway"~"^(primary|secondary|tertiary|unclassified|residential|track)$"]{ARKHYZ};);out geom;',
     "roads": f'{HEAD}way["highway"~"^(motorway|trunk|primary|secondary)$"]{WIDE};out geom;',
     "kmv": f'{HEAD}node["place"~"^(city|town)$"](43.8,42.65,44.3,43.35);out;',
+    "kbr": f'{HEAD}node["place"~"^(city|town|village)$"](43.15,42.42,43.85,43.35);out;',
     "lakes": f'{HEAD}(way["natural"="water"]["name"]{BBOX};rel["natural"="water"]["name"]{BBOX};);out geom;',
 }
 
@@ -89,6 +90,10 @@ def main():
         t = e["tags"]
         print("  город:", t.get("name"), e["lon"], e["lat"], t.get("population"))
         feats.append(feature(Point(e["lon"], e["lat"]), kind="kmv", osm=e["id"], population=t.get("population"), **names(t)))
+    for e in got["kbr"]:
+        t = e["tags"]
+        print("  КБР:", t.get("name"), t.get("name:krc"), e["lon"], e["lat"], t.get("population"))
+        feats.append(feature(Point(e["lon"], e["lat"]), kind="kbr", osm=e["id"], population=t.get("population"), **names(t)))
     for e in got["arkhyz"]:
         t = e["tags"]
         if e["type"] == "way" and ("highway" in t or "waterway" in t):
