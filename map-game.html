@@ -50,6 +50,7 @@
 .rv.dim{stroke:#1487d4;stroke-width:calc(.8px + 1.8px*var(--z,1));opacity:.5}
 .rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:4;stroke-dasharray:2 9}
 .hole{fill:light-dark(#fffdf6d9,#1a2c34d9);stroke:light-dark(#2f5f70,#b9d5dd);stroke-width:2.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.ridge{fill:none;stroke:#fffdf6;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ridge.top{stroke:#6a55c8;stroke-width:3.5}.lab.ridge-name{fill:#4a37a6}
 .lead{stroke:light-dark(#2f5f70,#dfeef2);stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}.true{fill:light-dark(#2f5f70,#dfeef2)}
 .lab{font:600 var(--t) var(--text);fill:#14303a;stroke:#fffdf6;stroke-width:calc(var(--t)*.26);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .lab.mark{font-weight:500;fill:#4c6069}
@@ -137,7 +138,7 @@
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
 </main>
 <footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
-<script src="assets/map-data.js?v=3"></script>
+<script src="assets/map-data.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -191,7 +192,9 @@ const LAYERS=[
  [[41.7696,44.0461],'Хабез','Хабез','Черкесский аул на Малом Зеленчуке. Основан в 1830-е годы, до революции носил имя князя Касаева.','','aul'],
  [[41.2804,43.5631],'Архыз','Архыз','Горный посёлок. Ниже по долине сохранились храмы аланского города X века, выше работает большой курорт.','c_arkhyz','ski'],
  [[41.6269,43.2905],'Домбай','Доммай','Горнолыжный курорт на высоте около 1650 м. «Доммай» по-карачаевски значит «зубр».','c_dombay2','ski']]},
-{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'От Зеленчукского ущелья до Хурзука и Кисловодска',c:'#ffd98a',view:[368,232,632],list:[
+{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'От Зеленчукского ущелья до Минги-Тау и Кисловодска',c:'#ffd98a',view:[258,232,752],list:[
+ [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
+ [[42.4378,43.3524],'Минги-Тау','Минги-Тау','Это Эльбрус, высочайшая гора России, 5642 м. Спящий вулкан с двумя вершинами. От него начинается Кубань.','c_elbrus','peak'],
  [[42.0962,43.454],'Учкулан','Учкулан','Старинный аул Большого Карачая. Рядом сливаются Уллукам и Учкулан, и дальше течёт уже Кубань.','c_kuban','aul'],
  [[42.1148,43.5081],'Карт-Джурт','Къарт-Джурт','Один из самых старых карачаевских аулов. Здесь сохранились срубные дома с высокими дымоходами.','','aul'],
  [[42.155,43.4262],'Хурзук','Хурзук','Самый верхний из старых аулов. Над дорогой к нему стоит боевая башня Мамия-Кала.','c_mamiya','aul'],
@@ -212,7 +215,6 @@ const LAYERS=[
  [[41.8896,43.9439],'Красногорская','','Станица основана в 1861 году. Названа по горам, между которыми здесь течёт Кубань.','','aul'],
  [[41.941,43.992],'Важное','','Село на правом берегу Кубани. Началось в 1926 году с хутора.','','aul'],
  [[42.0385,44.0125],'Новая Джегута','Джангы-Джёгетей','Аул на реке Джегуте. Её имя связывают со словом «джёге», липа.','','aul'],
- [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
  [[42.127,43.9861],'Эльтаркач','','Аул на реке Эльтаркач, в Усть-Джегутинском районе.','','aul'],
  [[42.1496,44.1082],'Койдан','','Аул на северо-востоке Усть-Джегутинского района.','','aul'],
  [[42.3003,43.9595],'Красный Восток','','Абазинский аул в долине Кумы. Он вырос из трёх старых аулов, которые слились в один.','','aul'],
@@ -321,7 +323,7 @@ const pin=(kind,k=1)=>{const[c,d]=ICON[kind];return`<g transform="scale(${k})"><
 // Эти сёла стоят на двух картах: в своём слое и ещё в одном. Первые в списке первыми получают подпись.
 const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns'),KAR=at_('karachay'),CHIEF=LAYERS[TOWNS].list.length;
 const both=(li,...names)=>LAYERS[li].list.unshift(...names.map(n=>LAYERS.flatMap(L=>L.list).find(x=>x[1]===n)));
-both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское');
+both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал');
 LAYERS[TOWNS].list.push(LAYERS[KAR].list.find(x=>x[1]==='Кызыл-Кала'));
 
 const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
@@ -359,7 +361,7 @@ const FULL=[0,0,1000],view=()=>LAYERS[li]?.view||FULL,zoom=()=>view()[2]/1000;
 const unit=()=>view()[2]/(board.clientWidth||1000);
 
 const AROUND=[[215,110,'Краснодарский край'],[810,58,'Ставропольский край'],[140,800,'Абхазия'],[900,868,'Кабардино-'],[900,0,'Балкария'],[590,905,'Грузия']];
-const size=()=>Math.max(.62*zoom(),unit()*.62)*(li===KAR?.8:1);
+const size=()=>Math.max(.62*zoom(),unit()*.62)*(li===KAR?.72:1);
 // На карте Карачая аулы одной долины стоят вплотную. Значки раздвигаются, а черта ведёт к настоящему месту.
 let apart={};
 function spot(it){
@@ -398,10 +400,11 @@ function draw(pop){
   s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:9':r.color}"/>`).join('');
  }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('');
  s+=`<path class="edge" d="${GEO.border}"/>`;
+ if(li===KAR)s+=`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
  }
  if(L?.[0].type==='point'){
   s+=L.filter(p=>(free||on(p)||easy||hot(p))&&far(spot(p),p.at)>3*u).map(p=>`<path class="lead" d="M${p.at}L${spot(p)}"/><circle class="true" cx="${p.at[0]}" cy="${p.at[1]}" r="${2.4*u}"/>`).join('');
-  if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR?8:9.5)*u).toFixed(1)}"/>`).join('');
+  if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR?7.5:9.5)*u).toFixed(1)}"/>`).join('');
   s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${spot(p)})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
  }
  if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${4*u}" fill="#4c6069" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
