@@ -20,6 +20,7 @@ QUERIES = {
     "nodes": f'{HEAD}(node["natural"~"^(peak|saddle|volcano)$"]["name"]{BBOX};node["mountain_pass"="yes"]["name"]{BBOX};'
              f'node["waterway"="waterfall"]["name"]{BBOX};node["place"~"^(city|town|village|hamlet)$"]{BBOX};);out;',
     "rivers": f'{HEAD}way["waterway"="river"]["name"]{BBOX};out geom;',
+    "canals": f'{HEAD}way["waterway"~"^(canal|river|stream|drain|ditch)$"]["name"~"тавропольск|БСК|канал",i]{BBOX};out geom;',
     "lakes": f'{HEAD}(way["natural"="water"]["name"]{BBOX};rel["natural"="water"]["name"]{BBOX};);out geom;',
 }
 
@@ -69,6 +70,13 @@ def main():
         g = merged(ls).intersection(near)
         if not g.is_empty and g.length > 0.05:
             feats.append(feature(g, kind="river", **names(tags[name])))
+    # Большой Ставропольский канал в OSM разбит на куски и тоннели с разными именами
+    canal = [e for e in got["canals"]]
+    for e in canal:
+        print("  канал:", e["id"], round(line(e).length, 4), e["geometry"][0], {k: v for k, v in e["tags"].items() if k in ("name", "waterway", "tunnel", "alt_name")})
+    ls = [line(e) for e in canal if "Большой Ставропольский" in e["tags"]["name"] or "БСК" in e["tags"]["name"]]
+    if ls:
+        feats.append(feature(merged(ls).intersection(near), kind="river", name="Большой Ставропольский канал"))
     for e in got["lakes"]:
         if e["type"] == "way":
             pts = [(p["lon"], p["lat"]) for p in e["geometry"]]

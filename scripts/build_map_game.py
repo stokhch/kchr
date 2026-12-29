@@ -1,7 +1,7 @@
 """Собирает файлы игры map-game.html из данных OpenStreetMap и высот.
 
 python scripts/build_map_game.py            → assets/map-data.js (контуры, реки, точки)
-python scripts/build_map_game.py --relief   → ещё и assets/images/map_relief.webp (тени гор и снег)
+python scripts/build_map_game.py --relief   → ещё и assets/images/map_relief.webp и map_relief_big.webp (тени гор и снег)
 
 Контуры: data/kchr-map-game.geojson (его обновляет scripts/fetch_map_game.py), © участники OpenStreetMap, ODbL.
 Высоты: Terrain Tiles на AWS Open Data (Tilezen), в основе SRTM и GMTED.
@@ -27,7 +27,7 @@ AREAS = {"Карачаевский район": "karachay", "Зеленчукс�
          "Хабезский район": "khabez", "Адыге-Хабльский район": "adyge", "Абазинский район": "abaza", "Ногайский район": "nogay",
          "Черкесский городской округ": "ck", "Карачаевский городской округ": "kch"}
 RIVERS = {"Кубань": "kuban", "Теберда": "teberda", "Большой Зеленчук": "bz", "Малый Зеленчук": "mz", "Аксаут": "aksaut",
-          "Маруха": "marukha", "Уруп": "urup", "Большая Лаба": "laba", "Подкумок": "podkumok"}
+          "Маруха": "marukha", "Уруп": "urup", "Большая Лаба": "laba", "Подкумок": "podkumok", "Джегута": "dzheguta"}
 
 
 def xy(lon, lat):
@@ -76,7 +76,7 @@ def main():
 
 def relief(land):
     import numpy as np
-    from PIL import Image, ImageDraw, ImageFilter
+    from PIL import Image
 
     z, size = 11, 256
     n = size * 2 ** z
@@ -94,12 +94,21 @@ def relief(land):
         for (x, y), a in pool.map(tile, [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]):
             m[(y - y0) * size:(y - y0 + 1) * size, (x - x0) * size:(x - x0 + 1) * size] = a
 
-    w, h = 1200, round(1200 * H / W)
+    for w, name, q in ((1200, "map_relief", 40), (2000, "map_relief_big", 28)):
+        shade(m, land, x0, y0, w, name, q, px, py, size)
+
+
+def shade(m, land, x0, y0, w, name, q, px, py, size):
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+
+    h = round(w * H / W)
+    r = 2 if w < 1500 else 1  # высота усредняется по квадрату 5×5 или 3×3 точек
     c = np.cumsum(np.cumsum(np.pad(m, ((1, 0), (1, 0))), 0, dtype=np.float64), 1)
     yi = (py(np.linspace(LA1, LA0, h)) - y0 * size).astype(int)
     xi = (px(np.linspace(LO0, LO1, w)) - x0 * size).astype(int)
     g = lambda a, b: c[np.ix_(yi + a, xi + b)]
-    e = ((g(3, 3) - g(-2, 3) - g(3, -2) + g(-2, -2)) / 25).astype(np.float32)  # среднее по 5×5
+    e = ((g(r + 1, r + 1) - g(-r, r + 1) - g(r + 1, -r) + g(-r, -r)) / (2 * r + 1) ** 2).astype(np.float32)
     cell = (LO1 - LO0) * K * 111320 / w
     gy, gx = np.gradient(e * 1.9, cell)
 
@@ -115,11 +124,11 @@ def relief(land):
     rgba = np.dstack([hi * k + lo * (1 - k) for hi, lo in ((255, 30), (253, 34), (246, 84))] + [alpha * 255])
     im = Image.fromarray(rgba.round().clip(0, 255).astype(np.uint8), "RGBA")
     mask = Image.new("L", (w, h))
-    for q in getattr(land, "geoms", [land]):
-        ImageDraw.Draw(mask).polygon([(x * w / W, y * w / W) for x, y in (xy(*p) for p in q.exterior.coords)], fill=255)
+    for part in getattr(land, "geoms", [land]):
+        ImageDraw.Draw(mask).polygon([(x * w / W, y * w / W) for x, y in (xy(*p) for p in part.exterior.coords)], fill=255)
     im = Image.composite(im, Image.new("RGBA", (w, h)), mask.filter(ImageFilter.MaxFilter(5)))
-    dst = ROOT / "assets/images/map_relief.webp"
-    im.save(dst, quality=40, alpha_quality=40, method=6)
+    dst = ROOT / f"assets/images/{name}.webp"
+    im.save(dst, quality=q, alpha_quality=q, method=6)
     print(dst.name, dst.stat().st_size, "байт")
 
 
