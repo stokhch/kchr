@@ -77,8 +77,8 @@
 .kp .info h3{font-size:21px}.kp .info h3 span{font:500 15px var(--text);color:var(--link)}
 .kp .info p{margin:3px 0 0;font-size:15.5px;line-height:1.4;max-width:none}.kp .info .cred{margin-top:4px;font-size:12px}
 .kp .layers{display:flex;flex-wrap:wrap;gap:8px}.kp .layers button{min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:12px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer}.kp .layers button[aria-pressed=true]{background:var(--ink);color:light-dark(#fcfcfa,#1a2022)}
-@media(min-width:1000px){.kp .desk{--side:min(100svh - 84px,100vw - 420px,840px);--side:min((100svh - 84px)*1.093,100vw - 420px,840px);grid-template-columns:var(--side) 330px;grid-template-rows:auto auto auto auto 1fr;gap:14px 26px}
- .kp .board{grid-column:1;grid-row:1/6}.kp .bar{flex-wrap:wrap}.kp .bar h2{order:-1;flex:1 0 100%;text-align:left;font-size:32px}.kp .bar h2 small{font-size:17px;margin-top:4px}.kp .bar #sound{margin-right:auto}
+@media(min-width:1000px){.kp .desk{--side:min(100svh - 84px,100vw - 420px,840px);--side:min((100svh - 84px)*1.093,100vw - 420px,840px);grid-template-columns:var(--side) 330px;grid-template-rows:repeat(6,auto) 1fr;gap:14px 26px}
+ .kp .board{grid-column:1;grid-row:1/8}.kp .bar{flex-wrap:wrap}.kp .bar h2{order:-1;flex:1 0 100%;text-align:left;font-size:32px}.kp .bar h2 small{font-size:17px;margin-top:4px}.kp .bar #sound{margin-right:auto}
  .kp .say2{text-align:left;font-size:17px;min-height:48px}.kp .hand{min-height:124px}.kp .hand button{height:124px;grid-template-rows:72px auto}.kp .hand svg{height:72px}
  .kp .info{grid-template-columns:minmax(0,1fr);gap:10px}.kp .info img{aspect-ratio:2/1}.kp .info p{font-size:17px}.kp .info h3{font-size:25px}}
 .kp .card-box{width:min(420px,100% - 24px);border:0;border-radius:22px;padding:28px 24px 24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 12px 60px #1a202255}
@@ -86,7 +86,7 @@
 .kp .card-box h2{font-size:33px;outline:0}.kp .card-box p{margin:10px auto 0;font-size:17px;line-height:1.5}.kp .card-box .stars{font-size:46px;line-height:1.1;letter-spacing:4px;margin:0 0 8px;color:#f2a900}
 .kp .stars .z,.kp .got .z{opacity:.28}
 .kp .card-box .btns{display:grid;gap:10px;margin-top:20px}
-.kp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.kp .acts [hidden],.kp .layers[hidden]{display:none}.kp .names button{padding:4px 11px}
+.kp .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.kp #level{align-self:start}.kp #level[hidden],.kp .acts [hidden],.kp .layers[hidden]{display:none}.kp .names button{padding:4px 11px}
 .kp .redo{justify-self:start;min-height:44px;padding:6px 0;border:0;background:none;color:var(--link);font:500 16px var(--text);text-decoration:underline;text-underline-offset:.15em;cursor:pointer}.kp #reset{display:block;margin-top:10px}.kp #reset[hidden]{display:none}
 .kp .card-box .pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.kp .card-box .pick button{min-height:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:12px;background:none;color:var(--ink);font:500 15px var(--text);cursor:pointer}
 .kp #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -133,6 +133,7 @@
 <div class="hand" id="hand" role="group" aria-label="Детали"></div>
 <div class="layers" id="layers" role="group" aria-label="Слои карты" hidden></div>
 <div class="info" id="info" hidden></div>
+<div class="lang" id="level" role="group" aria-label="Уровень" hidden><button type="button">Уровень 1</button><button type="button">Уровень 2</button></div>
 <div class="acts"><button type="button" class="btn line" id="peek">Показать всё</button><button type="button" class="btn" id="auto" data-t="auto" hidden>Расставить</button><button type="button" class="redo" id="redo" data-t="redo">Собрать слой заново</button></div>
 <div class="layers names" id="names" role="group" aria-label="Все места слоя" hidden></div>
 <p id="live" aria-live="polite"></p>
@@ -149,9 +150,9 @@ const TEXT={
  ru:{game:'Собери карту республики',play:'Играть',go:'Продолжить',look:'Рассмотреть карту',five:'Слои карты',easy:'С контурами',hard:'Без подсказок',back:'Назад',next:'Дальше',again:'Ещё раз',done:'Слой готов!',all:'Карта собрана!',map:'Готовая карта',
   modeSay:{easy:'Места отмечены на карте, осталось понять, где какое.',hard:'На карте только граница республики.'},
   first:'Перетащите деталь на её место',miss:(a,over)=>`${over?`Здесь ${over}. `:''}Ищите ${a[1]} ${a[0]}`,close:'Совсем рядом, попробуйте ещё',tap:'Нажмите на любое место, чтобы узнать о нём',
-  used:n=>n?`Промахов: ${n}.`:'Ни одного промаха.',areas:'районы',redo:'Собрать слой заново',peek:'Показать всё',auto:'Расставить',autoSay:'Районы встали на свои места.',autoNew:'Вы собрали районы три раза. Теперь их можно ставить одной кнопкой «Расставить».',reset:'Сбросить карту или слой',ask:'Что собрать заново?',askSay:'Звёзды сотрутся, и детали снова перемешаются.',whole:'Всю карту',keep:'Ничего не сбрасывать'},
+  used:n=>n?`Промахов: ${n}.`:'Ни одного промаха.',areas:'районы',redo:'Собрать слой заново',peek:'Показать всё',level:'Уровень',auto:'Расставить',autoSay:'Районы встали на свои места.',autoNew:'Вы собрали районы три раза. Теперь их можно ставить одной кнопкой «Расставить».',reset:'Сбросить карту или слой',ask:'Что собрать заново?',askSay:'Звёзды сотрутся, и детали снова перемешаются.',whole:'Всю карту',keep:'Ничего не сбрасывать'},
  krc:{game:'Къарачай-Черкесияны картасы',play:'Ойна',go:'Алгъа',look:'Картагъа къара',five:'Картаны къатлары',easy:'Контурла бла',hard:'Къыйын',back:'Артха',next:'Алгъа',again:'Энтда бир',done:'Аперим!',all:'Машалла!',map:'Карта',
-  modeSay:{easy:'',hard:''},first:'',miss:(a,over)=>`Огъай${over?`, бу ${over}`:''}. ${a[0]}`,close:'Огъай, энтда бир',tap:'',used:n=>`✕ ${n}`,redo:'Джангыдан',peek:'Барысын кёргюз',auto:'Джерлерине сал',autoSay:'',autoNew:'Джерлерине сал ✓',reset:'Джангыдан',ask:'Джангыдан',askSay:'',whole:'Бютеу карта',keep:'Артха'}};
+  modeSay:{easy:'',hard:''},first:'',miss:(a,over)=>`Огъай${over?`, бу ${over}`:''}. ${a[0]}`,close:'Огъай, энтда бир',tap:'',used:n=>`✕ ${n}`,redo:'Джангыдан',peek:'Барысын кёргюз',level:'Басамакъ',auto:'Джерлерине сал',autoSay:'',autoNew:'Джерлерине сал ✓',reset:'Джангыдан',ask:'Джангыдан',askSay:'',whole:'Бютеу карта',keep:'Артха'}};
 const DIRS=[['→','восточнее'],['↘','юго-восточнее'],['↓','южнее'],['↙','юго-западнее'],['←','западнее'],['↖','северо-западнее'],['↑','севернее'],['↗','северо-восточнее']];
 const xy=(lon,lat,frame=GEO.frame)=>{const[a,b,c,d]=frame;return[(lon-a)/(b-a)*GEO.w,(d-lat)/(d-c)*GEO.h]};
 
@@ -194,7 +195,7 @@ const LAYERS=[
  [[41.7696,44.0461],'Хабез','Хабез','Черкесский аул на Малом Зеленчуке. Основан в 1830-е годы, до революции носил имя князя Касаева.','','aul'],
  [[41.2804,43.5631],'Архыз','Архыз','Горный посёлок. Ниже по долине сохранились храмы аланского города X века, выше работает большой курорт.','c_arkhyz','ski'],
  [[41.6269,43.2905],'Домбай','Доммай','Горнолыжный курорт на высоте около 1650 м. «Доммай» по-карачаевски значит «зубр».','c_dombay2','ski']]},
-{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'От Черкесска и Бештау до Минги-Тау',c:'#ffd98a',view:[322,150,842],list:[
+{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'Два уровня: основные места и почти все',c:'#ffd98a',view:[322,150,842],list:[
  [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
  [[42.4378,43.3524],'Минги-Тау','Минги-Тау','Это Эльбрус, высочайшая гора России, 5642 м. Спящий вулкан с двумя вершинами. От него начинается Кубань.','c_elbrus','peak'],
  [[43.0222,44.0981],'Бештау','Бештау','Имя значит «пять гор». Гора высотой 1400 м стоит уже за границей республики, у Пятигорска, и дала городу имя.','','peak'],
@@ -327,7 +328,7 @@ const pin=(kind,k=1)=>{const[c,d]=ICON[kind];return`<g transform="scale(${k})"><
 // Эти сёла стоят на двух картах: в своём слое и ещё в одном. Первые в списке первыми получают подпись.
 const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns'),KAR=at_('karachay'),CHIEF=LAYERS[TOWNS].list.length;
 const both=(li,...names)=>LAYERS[li].list.unshift(...names.map(n=>LAYERS.flatMap(L=>L.list).find(x=>x[1]===n)));
-both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба');
+both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская');
 LAYERS[TOWNS].list.push(LAYERS[KAR].list.find(x=>x[1]==='Кызыл-Кала'));
 
 const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
@@ -337,6 +338,11 @@ const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
  else{it.at=xy(key[0],key[1],L.near?.frame);it.kind=look;it.color=ICON[look][0]}
  return it;
 }));
+// Карта Карачая: на первом уровне основные места, на втором почти все.
+const MAIN=['Черкесск','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Сторожевая','Кардоникская','Кызыл-Октябрь','Чапаевское','Терезе','Кумыш','Сары-Тюз','Эльтаркач','Кызыл-Кала','Верхняя Теберда','Учкулан','Карт-Джурт','Хурзук','Минги-Тау'],KARALL=items[KAR];
+const leveled=()=>{items[KAR]=save.level===2?KARALL:KARALL.filter(i=>MAIN.includes(i.ru));apart={}};
+// Звёзды второго уровня лежат отдельно, ключ с двойкой.
+const starKey=L=>L===LAYERS[KAR]&&save.level===2?L.id+'2':L.id,passed=(list,L)=>list[L.id]||list[L.id+'2'];
 // Центр и размер контура нужны, чтобы вести деталь за пальцем.
 const gauge=document.createElementNS('http://www.w3.org/2000/svg','svg');gauge.setAttribute('viewBox','0 0 1000 915');gauge.style.cssText='position:absolute;width:1000px;height:915px;left:-3000px;top:0;visibility:hidden';gauge.setAttribute('aria-hidden','true');document.body.append(gauge);
 for(const it of items.flat())if(it.d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',it.d);p.setAttribute('fill-rule','evenodd');gauge.append(p);const b=p.getBBox();it.box=[b.x,b.y,b.width,b.height];it.mid=[b.x+b.width/2,b.y+b.height/2];it.path=p}else it.mid=it.at;
@@ -347,6 +353,7 @@ const AUTO=3;
 try{const s=JSON.parse(localStorage.getItem('mapgame'));if(s)save={...save,...s};if(!TEXT[save.lang])save.lang='ru';if(save.mode!=='hard')save.mode='easy';
  // В первой версии слоёв было пять, звёзды лежали списком.
  for(const m of['easy','hard'])if(Array.isArray(save[m]))save[m]=Object.fromEntries(save[m].map((n,i)=>[['areas','towns','rivers','peaks','sights'][i],n]).filter(x=>x[1]))}catch(e){}
+if(!save.level){save.level=1;for(const m of['easy','hard'])if(save[m].karachay)save[m].karachay2=save[m].karachay}
 save.runs??={areas:save.easy.areas||save.hard.areas?1:0};
 const keep=()=>{try{localStorage.setItem('mapgame',JSON.stringify(save))}catch(e){}};
 const t=k=>TEXT[save.lang][k],name=it=>save.lang==='krc'&&it.krc||it.ru,title=L=>L[save.lang];
@@ -367,7 +374,7 @@ const FULL=[0,0,1000],base=()=>LAYERS[li]?.view||FULL,view=()=>cam||base(),zoom=
 const unit=()=>view()[2]/(board.clientWidth||1000);
 
 const AROUND=[[215,110,'Краснодарский край'],[810,58,'Ставропольский край'],[140,800,'Абхазия'],[900,868,'Кабардино-'],[900,0,'Балкария'],[590,905,'Грузия']];
-const size=()=>Math.max(.62*zoom(),unit()*.62)*(li===KAR?.66:1);
+const size=()=>Math.max(.62*zoom(),unit()*.62)*(li===KAR?(save.level===2?.66:.85):1);
 // На карте Карачая аулы одной долины стоят вплотную. Значки раздвигаются, а черта ведёт к настоящему месту.
 let apart={};
 function spot(it){
@@ -410,7 +417,7 @@ function draw(pop){
  }
  if(L?.[0].type==='point'){
   s+=L.filter(p=>(free||on(p)||easy||hot(p))&&far(spot(p),p.at)>3*u).map(p=>`<path class="lead" d="M${p.at}L${spot(p)}"/><circle class="true" cx="${p.at[0]}" cy="${p.at[1]}" r="${2.4*u}"/>`).join('');
-  if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR?7:9.5)*u).toFixed(1)}"/>`).join('');
+  if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR&&save.level===2?7:9.5)*u).toFixed(1)}"/>`).join('');
   s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${spot(p)})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
  }
  if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${4*u}" fill="#4c6069" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
@@ -507,13 +514,14 @@ function put(it,at,dragged){
 }
 function finish(){
  if(li<0||!over)return;
- const n=byButton?1:misses<Math.max(2,items[li].length*.1)?3:misses<Math.max(6,items[li].length*.3)?2:1,list=save[save.mode],key=LAYERS[li].id,all=()=>LAYERS.every(L=>list[L.id]);
+ const n=byButton?1:misses<Math.max(2,items[li].length*.1)?3:misses<Math.max(6,items[li].length*.3)?2:1,list=save[save.mode],key=starKey(LAYERS[li]),all=()=>LAYERS.every(L=>passed(list,L));
  const had=all();list[key]=Math.max(list[key]||0,n);if(!byButton)save.runs[key]=(save.runs[key]||0)+1;keep();
  const fresh=!byButton&&key==='areas'&&save.runs[key]===AUTO;rounds();beep([523,659,784,1047]);
- const won=!had&&all(),next=LAYERS.findIndex(L=>!list[L.id]);
+ const won=!had&&all(),next=LAYERS.findIndex(L=>!passed(list,L));
  const box=$('#box');box.innerHTML=`<p class="stars" role="img" aria-label="Звёзд: ${byButton?list[key]:n} из 3">${stars(byButton?list[key]:n)}</p><h2 id="boxT" tabindex="-1" lang="${save.lang}">${t(won?'all':'done')}</h2><p lang="${save.lang}">${byButton?t('autoSay'):TEXT[save.lang].used(misses)}</p>${fresh?`<p lang="${save.lang}">${t('autoNew')}</p>`:''}<div class="btns"></div>`;
  const add=(text,fn,line)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(line?' line':'');b.lang=save.lang;b.textContent=text;b.onclick=()=>{box.close();fn()};box.lastChild.append(b)};
  if(next>=0)add(`${t('next')}: ${title(LAYERS[next])}`,()=>play(next));else add(t('look'),explore);
+ if(li===KAR&&save.level===1)add(`${t('level')} 2`,()=>{save.level=2;keep();leveled();play(KAR)},next>=0);
  add(t('again'),()=>play(li),true);
  box.showModal();box.querySelector('h2').focus();
 }
@@ -530,6 +538,18 @@ function names(){
   b.onclick=()=>{card(it);if(cam)frame([it.mid[0]-cam[2]/2,it.mid[1]-cam[2]*.4575,cam[2]]);draw();names();$('#game').scrollIntoView({block:'start',behavior:calm()?'instant':'smooth'});$('#live').textContent=`${name(it)}. ${it.text}`};box.append(b);
  }
 }
+function levels(){
+ const b=$('#level');b.hidden=li!==KAR;b.querySelectorAll('button').forEach((x,i)=>{x.setAttribute('aria-pressed',save.level===i+1);x.textContent=`${t('level')} ${i+1}`;x.lang=save.lang});
+}
+// Смена уровня посреди игры: поставленные места остаются на карте.
+document.querySelectorAll('#level button').forEach((b,i)=>b.onclick=()=>{
+ if(over||drag||save.level===i+1)return;
+ const was=placed;save.level=i+1;keep();leveled();levels();
+ if(free&&!peeking){explore(KAR);return}
+ const L=items[KAR];placed=new Set(L.filter(x=>was.has(x.id)).map(x=>x.id));if(placed.size===L.length)placed=new Set;
+ cards=[];queue=mix(L.filter(x=>!placed.has(x.id)));last=null;info.hidden=true;frame(null);
+ if(peeking)names();deal();head();draw();tell(t(peeking?'tap':'first'));
+});
 function peek(on){
  peeking=free=on;last=null;cursor=null;info.hidden=true;hand.hidden=on;$('#redo').hidden=on;$('#auto').hidden=on||!mayAuto();
  const b=$('#peek');b.textContent=t(on?'play':'peek');b.lang=save.lang;b.classList.toggle('line',!on);
@@ -550,11 +570,11 @@ $('#auto').onclick=()=>{
  step();$('#where').focus({preventScroll:true});
 };
 function play(n){
- li=n;frame(null);free=false;over=false;byButton=false;peeking=false;$('#auto').hidden=!mayAuto();$('#redo').hidden=$('#peek').hidden=false;$('#names').hidden=true;$('#peek').textContent=t('peek');$('#peek').lang=save.lang;$('#peek').classList.add('line');placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);
+ li=n;frame(null);free=false;over=false;byButton=false;peeking=false;$('#auto').hidden=!mayAuto();$('#redo').hidden=$('#peek').hidden=false;$('#names').hidden=true;$('#peek').textContent=t('peek');$('#peek').lang=save.lang;$('#peek').classList.add('line');placed=new Set;tries=new Map;misses=0;last=null;cursor=null;cards=[];picked=null;queue=mix(items[n]);levels();
  info.hidden=true;hand.hidden=false;$('#layers').hidden=true;open_();deal();head();draw();tell(t('first'));$('#where').focus({preventScroll:true});
 }
 function explore(n){
- free=true;over=peeking=false;$('#auto').hidden=$('#peek').hidden=$('#names').hidden=true;$('#redo').hidden=false;li=typeof n==='number'?n:0;frame(null);last=null;cursor=null;info.hidden=true;hand.hidden=true;
+ free=true;over=peeking=false;$('#auto').hidden=$('#peek').hidden=$('#names').hidden=true;$('#redo').hidden=false;li=typeof n==='number'?n:0;frame(null);levels();last=null;cursor=null;info.hidden=true;hand.hidden=true;
  const l=$('#layers');l.hidden=false;l.innerHTML='';LAYERS.forEach((L,i)=>{const b=document.createElement('button');b.type='button';b.lang=save.lang;b.textContent=title(L);b.setAttribute('aria-pressed',i===li);b.onclick=()=>explore(i);l.append(b)});
  open_();head();draw();tell(t('tap'));
 }
@@ -651,9 +671,9 @@ hand.addEventListener('pointerup',e=>drop(e));hand.addEventListener('pointercanc
 
 function rounds(){
  const list=save[save.mode],pics={areas:'<path d="M4 8L16 4L28 8L40 4V34L28 40L16 34L4 40ZM16 4V34M28 8V40"/>',towns:'<path d="M6 38V20H18V8H30V38M30 38V24H40V38M2 38H42"/>',rivers:'<path d="M8 4Q24 12 14 22T24 40M32 6Q22 14 32 24T36 40"/>',peaks:'<path d="M3 38L18 8L26 24L31 16L42 38Z"/>',sights:'<path d="M12 40L14 16H10V6H16V10H20V6H24V10H28V6H34V16H30L32 40Z"/>',arkhyz:'<path d="M6 40V24H14V16Q22 6 30 16V24H38V40ZM22 10V3M19 5.500H25M19 40V32Q22 28 25 32V40"/>'},aul='<path d="M4 22L14 12L24 22V36H4ZM24 26L32 18L40 26V36H24M11 36V28H17V36"/>';
- $('#rounds').innerHTML=LAYERS.map((L,i)=>`<li><button type="button" style="--c:${L.c}"><svg viewBox="0 0 44 44" fill="none" stroke="#17303a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${pics[L.id]||aul}</svg><b lang="${save.lang}">${title(L)}</b><i>${save.lang==='krc'?L.ru:L.about}</i><span class="got" role="img" aria-label="Звёзд: ${list[L.id]||0} из 3">${stars(list[L.id]||0)}</span></button></li>`).join('');
+ $('#rounds').innerHTML=LAYERS.map((L,i)=>`<li><button type="button" style="--c:${L.c}"><svg viewBox="0 0 44 44" fill="none" stroke="#17303a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${pics[L.id]||aul}</svg><b lang="${save.lang}">${title(L)}</b><i>${save.lang==='krc'?L.ru:L.about}</i><span class="got" role="img" aria-label="Звёзд: ${list[starKey(L)]||0} из 3">${stars(list[starKey(L)]||0)}</span></button></li>`).join('');
  document.querySelectorAll('#rounds button').forEach((b,i)=>b.onclick=()=>play(i));
- const next=LAYERS.findIndex(L=>!list[L.id]),any=LAYERS.some(L=>save.easy[L.id]||save.hard[L.id]),done=LAYERS.some(L=>list[L.id]);
+ const next=LAYERS.findIndex(L=>!passed(list,L)),any=LAYERS.some(L=>passed(save.easy,L)||passed(save.hard,L)),done=LAYERS.some(L=>passed(list,L));
  $('#start').textContent=next>=0&&done?`${t('go')}: ${title(LAYERS[next])}`:t('play');$('#start').lang=save.lang;$('#start').onclick=()=>play(Math.max(0,next));
  $('#look').hidden=$('#reset').hidden=!any;
 }
@@ -661,12 +681,12 @@ $('#look').onclick=()=>explore(0);
 $('#redo').onclick=()=>{if(!over)play(li)};
 // Сброс звёзд: всей карты или одного слоя, в обоих режимах сразу.
 $('#reset').onclick=()=>{
- const box=$('#box'),clear=ids=>{for(const m of['easy','hard'])for(const id of ids)delete save[m][id];keep();box.close();rounds();$('#start').focus()};
+ const box=$('#box'),clear=ids=>{for(const m of['easy','hard'])for(const id of ids){delete save[m][id];delete save[m][id+'2']}keep();box.close();rounds();$('#start').focus()};
  box.innerHTML=`<h2 id="boxT" tabindex="-1" lang="${save.lang}">${t('ask')}</h2><p>${t('askSay')}</p><div class="btns"></div><div class="pick"></div><div class="btns"></div>`;
  const add=(to,cls,text,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.lang=save.lang;b.textContent=text;b.onclick=fn;to.append(b)};
  const[whole,pick,stay]=[...box.children].slice(2);
  add(whole,'btn',t('whole'),()=>clear(LAYERS.map(L=>L.id)));
- for(const L of LAYERS)if(save.easy[L.id]||save.hard[L.id])add(pick,'',title(L),()=>clear([L.id]));
+ for(const L of LAYERS)if(passed(save.easy,L)||passed(save.hard,L))add(pick,'',title(L),()=>clear([L.id]));
  add(stay,'btn line',t('keep'),()=>box.close());
  box.showModal();box.querySelector('h2').focus();
 };
@@ -678,7 +698,7 @@ function signs(){
  const krc=save.lang==='krc',s=$('#swap');s.textContent=krc?'Рус':'Къар';s.lang=krc?'ru':'krc';s.setAttribute('aria-label',krc?'Русский язык':'Къарачай тил');
  $('#sound').setAttribute('aria-pressed',!save.mute);rounds();
 }
-const speak=l=>{save.lang=l;keep();signs();if(li<0)return;head();tell('');if(last)card(last);$('#peek').textContent=t(peeking?'play':'peek');$('#peek').lang=l;if(peeking)names();else if(free)$('#layers').querySelectorAll('button').forEach((b,i)=>{b.textContent=title(LAYERS[i]);b.lang=l});else deal();draw()};
+const speak=l=>{save.lang=l;keep();signs();if(li<0)return;head();levels();tell('');if(last)card(last);$('#peek').textContent=t(peeking?'play':'peek');$('#peek').lang=l;if(peeking)names();else if(free)$('#layers').querySelectorAll('button').forEach((b,i)=>{b.textContent=title(LAYERS[i]);b.lang=l});else deal();draw()};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>speak(b.dataset.l));
 $('#swap').onclick=()=>speak(save.lang==='krc'?'ru':'krc');
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{save.mode=b.dataset.m;keep();signs()});
@@ -686,6 +706,6 @@ $('#sound').onclick=()=>{save.mute=!save.mute;keep();signs();beep([659])};
 let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>li>=0&&draw(),120)});
 
 $('#art').innerHTML=items[0].map(a=>`<path class="ar" d="${a.d}" fill="${a.color}" fill-rule="evenodd"/>`).join('')+relief('artcut',GEO.border)+['ck','kch'].map(c=>`<path d="${GEO.areas[c].d}" fill="#4c6069" fill-rule="evenodd" opacity=".75"/>`).join('')+items[RIV].map(r=>`<path class="rv" stroke="${r.color}" stroke-width="3.4" d="${r.d}"/>`).join('')+['Эльбрус','Гора София','Черкесск','Телескоп БТА','Башня Мамия-Кала'].map(n=>items.flat().find(i=>i.ru===n)).map(p=>`<g transform="translate(${p.at})">${pin(p.kind,1.15)}</g>`).join('');
-signs();
+leveled();signs();
 }
 </script></body></html>
