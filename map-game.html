@@ -55,6 +55,7 @@
 .lead{stroke:light-dark(#2f5f70,#dfeef2);stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}.true{fill:light-dark(#2f5f70,#dfeef2)}
 .lab{font:600 var(--t) var(--text);fill:#14303a;stroke:#fffdf6;stroke-width:calc(var(--t)*.26);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .lab.mark{font-weight:500;fill:#4c6069}
+.lab.hit{fill:#d0132b}.halo{fill:none;stroke:#d0132b;stroke-width:4;vector-effect:non-scaling-stroke}.area-hit{fill:none;stroke:#d0132b;stroke-width:3.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}.kp .layers.names button[aria-pressed=true]{background:#c81029;border-color:#c81029;color:#fff}
 .lab.main{font-size:calc(var(--t)*1.12)}
 .glow{animation:glow .8s ease-in-out infinite alternate}
 .slot.glow,.rv.glow{stroke:#ff6f3c;stroke-width:7;stroke-dasharray:none}.hole.glow{fill:#ffb35c;stroke:#ff6f3c}
@@ -410,7 +411,7 @@ function draw(pop){
   if(easy||free)s+=rv.filter(r=>!free&&!on(r)).map(r=>`<path class="rv dry${hot(r)}" d="${r.d}"/>`).join('');
   else s+=rv.filter(r=>!on(r)&&hot(r)).map(r=>`<path class="rv dry glow" d="${r.d}"/>`).join('');
   const shown=rv.filter(r=>free||on(r));
-  s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:calc(9px*var(--z,1))':r.color}"/>`).join('');
+  s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(free?'#d0132b':r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:calc(9px*var(--z,1))':r.color}"/>`).join('');
  }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('')+(li===KAR?`<path class="rv dim" d="${GEO.small}"/>`:'');
  s+=`<path class="edge" d="${GEO.border}"/>`;
  if(li===KAR)s+=`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
@@ -421,6 +422,7 @@ function draw(pop){
   s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${spot(p)})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
  }
  if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${4*u}" fill="#4c6069" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
+ if(free&&last){const p=last;s+=p.type==='point'?`<circle class="halo" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${k*1.2*22}"/>`:p.type==='area'?`<path class="area-hit" d="${p.d}"/>`:''}
  if(cursor)s+=`<path class="cross" d="M${cursor[0]-22*z} ${cursor[1]}h${44*z}M${cursor[0]} ${cursor[1]-22*z}v${44*z}"/><circle class="cross" cx="${cursor[0]}" cy="${cursor[1]}" r="${12*z}"/>`;
  map.innerHTML=s;labels(k*19);
 }
@@ -440,7 +442,7 @@ function labels(r){
  for(const g of guide)boxes.push([g.at[0]-5*u,g.at[1]-5*u,10*u,10*u]);
  for(const it of [...guide.filter(g=>g===KISL),...own,...guide.filter(g=>g!==KISL)]){
   const mark=guide.includes(it);
-  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark':it===last?' main':''));e.setAttribute('lang',langOf(it));
+  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark':it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
   e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'');map.append(e);
   const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=mark?it.at:spot(it),g=mark?7*u:r+3*u;
   const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g],...[8,-8,12,-12].flatMap(d=>[[x+g,y-h/2+d*u],[x-g-w,y-h/2+d*u]])];
@@ -630,7 +632,7 @@ function show(at){
  const u=unit(),L=items[li],[x,y]=at;let it;
  if(L[0].type==='area')it=L.find(a=>inside(a,x,y));
  else{const n=L.map(p=>[p.type==='river'?river(p,x,y):far(spot(p),at),p]).sort((a,b)=>a[0]-b[0])[0];if(n[0]<32*u)it=n[1]}
- if(!it)return;card(it);draw();tell('');$('#live').textContent=`${name(it)}. ${it.text}`;
+ if(!it)return;card(it);draw();if(peeking)names();tell('');$('#live').textContent=`${name(it)}. ${it.text}`;
 }
 board.addEventListener('keydown',e=>{
  if(e.target!==board)return;
