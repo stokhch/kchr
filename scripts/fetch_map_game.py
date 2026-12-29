@@ -23,6 +23,8 @@ QUERIES = {
              f'node["waterway"="waterfall"]["name"]{BBOX};node["place"~"^(city|town|village|hamlet)$"]{BBOX};);out;',
     "rivers": f'{HEAD}way["waterway"="river"]["name"]{BBOX};out geom;',
     "canals": f'{HEAD}way["waterway"="canal"]["name"="Большой Ставропольский канал"]{BBOX};out geom;',
+    # тракт Зеленчукской ГЭС-ГАЭС: каналы, тоннели и напорные трубы между Большим Зеленчуком и Кубанью
+    "zges": f'{HEAD}(way["waterway"~"^(canal|ditch|drain|pressurised|tunnel)$"](43.62,41.4,43.9,41.95);way["man_made"="pipeline"]["substance"~"water"](43.62,41.4,43.9,41.95);way["waterway"="dam"](43.62,41.4,43.9,41.95););out geom;',
     # крупный план Нижнего Архыза: храмы, городище, реки и дороги
     "arkhyz": f'{HEAD}(nwr["amenity"="place_of_worship"]{ARKHYZ};nwr["historic"]{ARKHYZ};nwr["tourism"]["name"]{ARKHYZ};nwr["building"="church"]{ARKHYZ};'
               f'way["waterway"~"^(river|stream)$"]{ARKHYZ};way["highway"~"^(primary|secondary|tertiary|unclassified|residential|track)$"]{ARKHYZ};);out geom;',
@@ -107,6 +109,9 @@ def main():
     ls = [line(e) for e in got["canals"]]
     if ls:
         feats.append(feature(merged(ls).intersection(near), kind="river", name="Большой Ставропольский канал"))
+    for e in got["zges"]:
+        t = e["tags"]
+        feats.append(feature(line(e), kind="zges", osm=e["id"], cls=t.get("waterway") or t.get("man_made"), tunnel=t.get("tunnel"), name=t.get("name")))
     for e in got["lakes"]:
         if e["type"] == "way":
             pts = [(p["lon"], p["lat"]) for p in e["geometry"]]
