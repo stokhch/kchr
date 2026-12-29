@@ -51,7 +51,7 @@
 .rv.dim{stroke:#1487d4;stroke-width:calc(.8px + 1.8px*var(--z,1));opacity:.5}
 .rv.dry{stroke:light-dark(#7ba9b9,#86a9b6);stroke-width:calc(4px*var(--z,1));stroke-dasharray:calc(2px*var(--z,1)) calc(9px*var(--z,1))}
 .hole{fill:light-dark(#fffdf6d9,#1a2c34d9);stroke:light-dark(#2f5f70,#b9d5dd);stroke-width:2.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
-.street{fill:none;stroke:#6b4423;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.street.top{stroke:#ffe58a;stroke-width:2.2}.lab.mark.kmv{fill:#0a5a7c;font-weight:700}.sign rect{fill:#1f62c9;stroke:#fffdf6}.sign text{fill:#fff;font-weight:700;text-anchor:middle}
+.street{fill:none;stroke:#6b4423;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}.street.top{stroke:#ffe58a;stroke-width:2.2}.lab.mark.kmv{fill:#0a5a7c;font-weight:700}.lab.mark.kbr{fill:#7a2f6b;font-weight:600}.sign rect{fill:#1f62c9;stroke:#fffdf6}.sign text{fill:#fff;font-weight:700;text-anchor:middle}
 .ridge{fill:none;stroke:#fffdf6;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.ridge.top{stroke:#6a55c8;stroke-width:3.5}.lab.ridge-name{fill:#4a37a6}
 .lead{stroke:light-dark(#2f5f70,#dfeef2);stroke-width:1.5;vector-effect:non-scaling-stroke;fill:none}.true{fill:light-dark(#2f5f70,#dfeef2)}
 .lab{font:600 var(--t) var(--text);fill:#14303a;stroke:#fffdf6;stroke-width:calc(var(--t)*.26);paint-order:stroke;stroke-linejoin:round;pointer-events:none}
@@ -144,7 +144,7 @@
 <dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
 </main>
 <footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="quiz.html">Викторина</a><a href="#top">Наверх</a></footer>
-<script src="assets/map-data.js?v=6"></script>
+<script src="assets/map-data.js?v=7"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -198,7 +198,7 @@ const LAYERS=[
  [[41.7696,44.0461],'Хабез','Хабез','Черкесский аул на Малом Зеленчуке. Основан в 1830-е годы, до революции носил имя князя Касаева.','','aul'],
  [[41.2804,43.5631],'Архыз','Архыз','Горный посёлок. Ниже по долине сохранились храмы аланского города X века, выше работает большой курорт.','c_arkhyz','ski'],
  [[41.6269,43.2905],'Домбай','Доммай','Горнолыжный курорт на высоте около 1650 м. «Доммай» по-карачаевски значит «зубр».','c_dombay2','ski']]},
-{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'Два уровня: основные места и почти все',c:'#ffd98a',view:[322,150,890],list:[
+{id:'karachay',ru:'Большой и Малый Карачай',krc:'Уллу Къарачай бла Гитче Къарачай',about:'Два уровня: основные места и почти все',c:'#ffd98a',view:[285,118,927],list:[
  [[42.024,43.9123],'Кызыл-Кала','Къызыл-Къала','«Красная крепость». Аул в верховьях Джегуты, рядом стоит башня Гошаях-Кала.','u_kzaul','aul'],
  [[42.4378,43.3524],'Минги-Тау','Минги-Тау','Это Эльбрус, высочайшая гора России, 5642 м. Спящий вулкан с двумя вершинами. От него начинается Кубань.','c_elbrus','peak'],
  [[43.0222,44.0981],'Бештау','Бештау','Имя значит «пять гор». Гора высотой 1400 м стоит уже за границей республики, у Пятигорска, и дала городу имя.','','peak'],
@@ -330,8 +330,8 @@ const pin=(kind,k=1)=>{const[c,d]=ICON[kind];return`<g transform="scale(${k})"><
 
 // Эти сёла стоят на двух картах: в своём слое и ещё в одном. Первые в списке первыми получают подпись.
 const at_=id=>LAYERS.findIndex(L=>L.id===id),RIV=at_('rivers'),TOWNS=at_('towns'),KAR=at_('karachay'),CHIEF=LAYERS[TOWNS].list.length;
-const both=(li,...names)=>LAYERS[li].list.unshift(...names.map(n=>LAYERS.flatMap(L=>L.list).find(x=>x[1]===n)));
-both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская');
+const both=(li,...names)=>LAYERS[li].list.unshift(...names.map(n=>LAYERS.flatMap(L=>L.list).find(x=>x[1]===n&&x[0].map)));
+both(KAR,'Сторожевая','Кызыл-Октябрь','Кардоникская','Знаменка','Николаевское','Домбай-Ульген','Клухорский перевал','Черкесск','Чапаевское','Дружба','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Архыз','Маруха');
 LAYERS[TOWNS].list.push(LAYERS[KAR].list.find(x=>x[1]==='Кызыл-Кала'));
 
 const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
@@ -342,7 +342,7 @@ const items=LAYERS.map((L,li)=>L.list.map(([key,ru,krc,text,pic,look],i)=>{
  return it;
 }));
 // Карта Карачая: на первом уровне основные места, на втором почти все.
-const MAIN=['Черкесск','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Сторожевая','Кардоникская','Кызыл-Октябрь','Чапаевское','Терезе','Кумыш','Сары-Тюз','Эльтаркач','Кызыл-Кала','Верхняя Теберда','Учкулан','Карт-Джурт','Хурзук','Минги-Тау'],KARALL=items[KAR];
+const MAIN=['Черкесск','Усть-Джегута','Карачаевск','Теберда','Учкекен','Зеленчукская','Сторожевая','Кардоникская','Кызыл-Октябрь','Чапаевское','Терезе','Кумыш','Сары-Тюз','Эльтаркач','Кызыл-Кала','Верхняя Теберда','Учкулан','Карт-Джурт','Хурзук','Минги-Тау','Архыз','Маруха'],KARALL=items[KAR];
 const leveled=()=>{items[KAR]=save.level===2?KARALL:KARALL.filter(i=>MAIN.includes(i.ru));apart={}};
 // Звёзды второго уровня лежат отдельно, ключ с двойкой.
 const starKey=L=>L===LAYERS[KAR]&&save.level===2?L.id+'2':L.id,passed=(list,L)=>list[L.id]||list[L.id+'2'];
@@ -416,14 +416,14 @@ function draw(pop){
   s+=shown.map(r=>`<path class="rv bed" d="${r.d}"/>`).join('')+shown.map(r=>`<path class="rv run" d="${r.d}"style="stroke:${last===r?(free?'#d0132b':r.color==='#1487d4'?'#0a5fb0':'#007a68')+';stroke-width:calc(9px*var(--z,1))':r.color}"/>`).join('');
  }else if(li>0)s+=rv.map(r=>`<path class="rv dim" d="${r.d}" style="stroke:${r.color}"/>`).join('')+(li===KAR?`<path class="rv dim" d="${GEO.small}"/><path class="street" d="${GEO.roads.d}"/><path class="street top" d="${GEO.roads.d}"/>`:'');
  s+=`<path class="edge" d="${GEO.border}"/>`;
- if(li===KAR)s+=`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
+ if(li===KAR)s+=(board.clientWidth>560?`<text class="around by" x="890" y="275">Ставропольский край</text><text class="around by" x="945" y="872">Кабардино-Балкария</text>`:'')+`<path class="ridge" d="${GEO.ridge}"/><path class="ridge top" d="${GEO.ridge}"/><text class="lab ridge-name" lang="${save.lang}" x="610" y="908" text-anchor="middle">${save.lang==='krc'?'Кавказ-тау-тизгин':'Главный Кавказский хребет'}</text>`;
  }
  if(L?.[0].type==='point'){
   s+=L.filter(p=>(free||on(p)||easy||hot(p))&&far(spot(p),p.at)>3*u).map(p=>`<path class="lead" d="M${p.at}L${spot(p)}"/><circle class="true" cx="${p.at[0]}" cy="${p.at[1]}" r="${2.4*u}"/>`).join('');
   if(!free)s+=L.filter(p=>!on(p)&&(easy||hot(p))).map(p=>`<circle class="hole${hot(p)}" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${((li===KAR&&save.level===2?7:9.5)*u).toFixed(1)}"/>`).join('');
   s+=L.filter(p=>free||on(p)).map(p=>`<g transform="translate(${spot(p)})"><g${fx(p)}>${pin(p.kind,k*(last===p?1.2:1))}</g></g>`).join('');
  }
- if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${(li===KAR&&KMV.includes(m)?5:4)*u}" fill="${li===KAR&&KMV.includes(m)?'#0b6f96':'#4c6069'}" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
+ if(near)s+=marks().map(m=>`<circle cx="${m.at[0]}" cy="${m.at[1]}" r="${(li===KAR&&KMV.includes(m)?5:4)*u}" fill="${li!==KAR?'#4c6069':KMV.includes(m)?'#0b6f96':KBR.includes(m)?'#8e3d7d':'#4c6069'}" stroke="#fffdf6" stroke-width="${1.5*u}"/>`).join('');
  if(free&&last){const p=last;s+=p.type==='point'?`<circle class="halo" cx="${spot(p)[0]}" cy="${spot(p)[1]}" r="${k*1.2*22}"/>`:p.type==='area'?`<path class="area-hit" d="${p.d}"/>`:''}
  if(cursor)s+=`<path class="cross" d="M${cursor[0]-22*z} ${cursor[1]}h${44*z}M${cursor[0]} ${cursor[1]-22*z}v${44*z}"/><circle class="cross" cx="${cursor[0]}" cy="${cursor[1]}" r="${12*z}"/>`;
  map.innerHTML=s;labels(k*19);
@@ -431,8 +431,8 @@ function draw(pop){
 const hot=it=>!free&&!placed.has(it.id)&&(tries.get(it.id)||0)>=2&&picked===it?' glow':'';
 
 // Города-ориентиры на приближённых картах. Кисловодск уже за границей республики.
-const KMV=Object.entries(GEO.kmv).map(([ru,at])=>({ru,krc:{Кисловодск:'Нарсана',Ессентуки:'Эсентюк'}[ru],at})),KISL=KMV.find(t=>t.ru==='Кисловодск');
-const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),...(li===KAR?KMV:[KISL])].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
+const KMV=Object.entries(GEO.kmv).map(([ru,at])=>({ru,krc:{Кисловодск:'Нарсана',Ессентуки:'Эсентюк'}[ru],at})),KBR=Object.entries(GEO.kbr).map(([ru,at])=>({ru,krc:{Былым:'Быллым','Верхний Баксан':'Огъары Басхан',Терскол:'Терс-Къол'}[ru],at})),KISL=KMV.find(t=>t.ru==='Кисловодск');
+const marks=()=>{const[x,y,w]=view(),own=new Set(items[li].map(i=>i.ru));return[...items[TOWNS].slice(0,CHIEF),...(li===KAR?[...KMV,...KBR]:[KISL])].filter(t=>!own.has(t.ru)&&t.at[0]>x+4&&t.at[0]<x+w-4&&t.at[1]>y+4&&t.at[1]<y+w*.915-4)};
 // Подписи ставятся там, где не заденут соседние подписи и значки; лишние не показываются.
 function labels(r){
  const L=items[li],u=unit(),shown=L.filter(i=>free||placed.has(i.id)),boxes=[];
@@ -440,11 +440,11 @@ function labels(r){
  const[vx,vy,vw]=view(),m=4*zoom(),L0=vx+m,R0=vx+vw-m,T0=vy+m,B0=vy+vw*.915-m;
  const hit=b=>b[0]<L0||b[1]<T0||b[0]+b[2]>R0||b[1]+b[3]>B0||boxes.some(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]);
  const own=[...shown].sort((a,b)=>(b===last)-(a===last)||(b.km2||0)-(a.km2||0)),guide=isNear()?marks():[];
- const ridge=map.querySelector('.ridge-name')?.getBBox();if(ridge)boxes.push([ridge.x,ridge.y,ridge.width,ridge.height]);
+ for(const e of map.querySelectorAll('.ridge-name,.by')){const ridge=e.getBBox();boxes.push([ridge.x,ridge.y,ridge.width,ridge.height])}
  for(const g of guide)boxes.push([g.at[0]-5*u,g.at[1]-5*u,10*u,10*u]);
  for(const it of [...own.filter(i=>i===last),...guide.filter(g=>KMV.includes(g)),...own.filter(i=>i!==last),...guide.filter(g=>!KMV.includes(g))]){
   const mark=guide.includes(it);
-  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark'+(li===KAR&&KMV.includes(it)?' kmv':''):it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
+  const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('class','lab'+(mark?' mark'+(li!==KAR?'':KMV.includes(it)?' kmv':KBR.includes(it)?' kbr':''):it===last?' main'+(free?' hit':''):''));e.setAttribute('lang',langOf(it));
   e.textContent=name(it).replace(/ район$/,'').replace(/^(Гора|Озеро|Башня|Телескоп|Перевал|Большой(?= Ставр)) /,'');map.append(e);
   const b=e.getBBox(),w=b.width,h=b.height*.8,[x,y]=mark?it.at:spot(it),g=mark?7*u:r+3*u;
   const spots=it.type==='area'?[[x-w/2,y-h/2],[x-w/2,y-h/2-13*u],[x-w/2,y-h/2+13*u]]:it.type==='river'?(river(it,0,0),[80,64,96,48,112,32,128].map(i=>[it.dots[i][0]-w/2,it.dots[i][1]-h/2])):[[x+g,y-h/2],[x-g-w,y-h/2],[x-w/2,y-g-h],[x-w/2,y+g],...[8,-8,12,-12].flatMap(d=>[[x+g,y-h/2+d*u],[x-g-w,y-h/2+d*u]])];
