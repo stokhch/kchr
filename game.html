@@ -144,7 +144,7 @@
 <main>
 <div id="intro">
 <div class="cover start field c-sky"><div><div class="lang" role="group" aria-label="Язык игры"><button type="button" data-l="krc" lang="krc">Къарачай</button><button type="button" data-l="ru">Русский</button></div><small>Игра «три в ряд»</small><h1 data-t="game">Дорога на Минги-Тау</h1><p>Собирайте в ряд редкие цветы Кавказа. Двенадцать уровней ведут вверх: от Черкесска на высоте 530 метров до вершины Эльбруса, 5642 метра. Ходов в обрез.</p>
-<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="endless" data-t="record">Игра на рекорд</button><button type="button" class="btn line" id="fx" aria-pressed="true"></button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
+<div class="btns"><button type="button" class="btn" id="start">Играть</button><button type="button" class="btn line" id="endless" data-t="record">Игра на рекорд</button><button type="button" class="btn line" id="fx" aria-pressed="true"></button><button type="button" class="btn line" id="vib" hidden></button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
 <div class="road"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
 <circle cx="70" cy="70" r="26" fill="#f3dc94" opacity=".9"/>
 <path d="M0 262L60 205L112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L400 250V500H0Z" fill="light-dark(#a9c4d4,#4d6b7c)"/>
@@ -272,13 +272,13 @@ const steps=n=>`${n} ${plural(n,'ход','хода','ходов')}`,drops=n=>`${
 const TEXT={
  ru:{game:'Дорога на Минги-Тау',play:'Играть',go:'Продолжить',record:'Игра на рекорд',map:'К карте',moves:'Ходы',dew:'Росинки',pts:'Очки',start:'Начать',next:'Дальше',again:'Ещё раз',share:'Поделиться',copied:'Ссылка скопирована',
   won:'Уровень пройден',top:'Вы на вершине!',lost:'Ходы закончились',fresh:'Новый рекорд!',hard:'Трудный',rest:'Осталось собрать:',most:'Наберите побольше очков',
-  nart:'Сосурук!',anew:'Начать заново',fxGo:'Играть с эффектами',fxOn:'Эффекты: включены',fxOff:'Эффекты: выключены',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
+  nart:'Сосурук!',anew:'Начать заново',fxGo:'Играть с эффектами',fxOn:'Эффекты: включены',fxOff:'Эффекты: выключены',vibOn:'Вибрация: включена',vibOff:'Вибрация: выключена',table:'Рекорды',who:'Имя',when:'Дата',you:'Ваше имя или прозвище',player:'Игрок',nice:'Красиво!',great:'Вот это да!',wow:'Лавина!',done:'Готово!',five:'Осталось 5 ходов',last:'Последний ход!',
   level:(n,all)=>`Уровень ${n} из ${all}`,high:m=>`${m} м над уровнем моря`,dare:n=>`Уложитесь в <b>${n}</b> ${plural(n,'ход','хода','ходов')}`,par:(a,b)=>`★★★ за ${a}, ★★ за ${b}.`,
   used:(n,m)=>`Вы уложились в ${steps(n)}${n<=m?` из ${m}`:''}.`,mine:n=>`Ваш рекорд: ${num(n)}.`,need:(s,n)=>`Для ${s===3?'трёх':'двух'} звёзд нужно ${n} или меньше.`,gift:(d,t)=>`Награда: ${drops(d)}${t?` и ${t[1].toLowerCase()}`:''}.`,
   have:n=>`У вас ${drops(n)}.`,more:n=>`Ещё 5 ходов за ${n}`,best:(g,all,d,r)=>[g?`Звёзд: ${g} из ${all}, росинок: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')},
  krc:{game:'Минги-Таугъа джол',play:'Ойна',go:'Алгъа',record:'Рекордха оюн',map:'Карта',moves:'Атламла',dew:'Чыкъ',pts:'Эсеб',start:'Башла',next:'Алгъа',again:'Энтда бир',share:'Тенглеринге айт',copied:'Болду',
   won:'Хорладынг!',top:'Минги-Тауну башына чыкъдынг!',lost:'Атламла бошалдыла',fresh:'Джангы рекорд!',hard:'Къыйын',rest:'Къалгъаны:',most:'Эсеб',
-  nart:'Сосуркъа!',anew:'Джангыдан башла',fxGo:'Эффектле бла ойна',fxOn:'Эффектле: бар',fxOff:'Эффектле: джокъ',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
+  nart:'Сосуркъа!',anew:'Джангыдан башла',fxGo:'Эффектле бла ойна',fxOn:'Эффектле: бар',fxOff:'Эффектле: джокъ',vibOn:'Вибрация: бар',vibOff:'Вибрация: джокъ',table:'Рекордла',who:'Ат',when:'Кюн',you:'Атынг',player:'Оюнчу',nice:'Ариу!',great:'Машалла!',wow:'Аламат!',done:'Аперим!',five:'5 атлам къалды',last:'Ахыр атлам!',
   level:(n,all)=>`Дараджа ${n} / ${all}`,high:m=>`Тенгизден ${m} м мийик`,dare:n=>`<b>${n}</b> атламда хорла`,par:(a,b)=>`★★★ ${a} атлам, ★★ ${b} атлам.`,
   used:(n,m)=>`${n<=m?`${n} / ${m}`:n} атлам.`,mine:n=>`Рекорд: ${num(n)}.`,need:(s,n)=>`${'★'.repeat(s)} ${n} атлам.`,gift:(d,t)=>`Саугъа: ${d} чыкъ${t?` + <span class="ic gift" role="img" aria-label="${t[3]}" style='background-image:${ART[t[0]]}'></span>`:''}`,
   have:n=>`Чыкъ: ${num(n)}.`,more:n=>`Энтда 5 атлам (${n} чыкъ)`,best:(g,all,d,r)=>[g?`★ ${g} / ${all}. Чыкъ: ${num(d)}.`:'',r?`Рекорд: ${num(r)}.`:''].filter(Boolean).join(' ')}};
@@ -385,7 +385,7 @@ const calm=()=>save.fx?save.fx==='off':asked();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 const num=n=>n.toLocaleString('ru');
-let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],met:[],said:{},nart:false,top:[],who:'',fx:'',bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
+let save={lang:'krc',stars:[],best:0,mute:false,dew:60,streak:0,least:[],fails:[],told:[],met:[],said:{},nart:false,top:[],who:'',fx:'',vib:true,bag:{pick:2,arrow:1,icicle:1,hat:1}};try{const s=JSON.parse(localStorage.getItem('match3'));if(s)save={...save,...s,bag:{...save.bag,...s.bag}};if(!TEXT[save.lang])save.lang='krc';if(!save.top.length&&save.best)save.top=[{n:'',s:save.best,d:''}]}catch(e){}
 const keep=()=>{try{localStorage.setItem('match3',JSON.stringify(save))}catch(e){}};
 const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i};
 
@@ -396,6 +396,13 @@ function wake(){if(save.mute)return;try{if(!ac){ac=new AudioContext();out=ac.cre
 function tone(f,at=0,len=.35,type='triangle',vol=1){
  if(save.mute||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len);
+}
+// Вибрация есть в браузерах на Android, айфон её страницам не даёт. Слабый толчок не обрывает сильный, который ещё идёт.
+const buzzes='vibrate' in navigator&&matchMedia('(pointer:coarse)').matches;
+let buzzEnd=0,buzzMax=0;
+function buzz(...p){
+ if(!buzzes||!save.vib)return;const now=performance.now(),top=Math.max(...p.filter((_,i)=>i%2===0));if(now<buzzEnd&&top<buzzMax)return;
+ if(navigator.vibrate(p)){buzzMax=top;buzzEnd=now+p.reduce((a,b)=>a+b)}
 }
 const chime=(f,at=0)=>{tone(f,at,.5,'sine',.5);tone(f*2.01,at,.35,'sine',.22);tone(f*3.02,at,.2,'sine',.1)};
 function gust(from,to,len=.45,vol=1){
@@ -446,7 +453,7 @@ function paint(now){
  bits=bits.filter(b=>b.t<b.life);rays=rays.filter(r=>r.t<r.life);
  if(bits.length||rays.length)requestAnimationFrame(paint);else{drawing=false;c.clearRect(0,0,cell*N,cell*N)}
 }
-function shake(k=1){if(calm())return;navigator.vibrate?.(k>1?60:25);const d=cell*.07*k;boardEl.animate([0,1,-1,.7,-.5,.2,0].map((q,i)=>({translate:`${q*d}px ${(i%2?-q:q)*d*.7}px`})),{duration:300+k*60})}
+function shake(k=1){if(k>2)buzz(90,40,60);else buzz(k>1?60:35);if(calm())return;const d=cell*.07*k;boardEl.animate([0,1,-1,.7,-.5,.2,0].map((q,i)=>({translate:`${q*d}px ${(i%2?-q:q)*d*.7}px`})),{duration:300+k*60})}
 
 // Состояние партии. run_ меняется при выходе, чтобы недоигранные анимации старой партии остановились.
 let lv=0,L=null,B=null,left=0,score=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,idle=0,over=false,shown=0,tool='',salute=false,extra=0,used=0,lateT=[],threat=0,scared=false,rocks=0,born=-1,cues=new Set(),spoke=new Set(),lastTalk=0,hush=0;
@@ -516,16 +523,17 @@ const fade=el=>el.animate([{opacity:1},{opacity:.9,offset:.35},{opacity:0}],{dur
 async function show(w,chain,me){
  const slow=calm()?0:1,from=new Map();for(const b of w.born)for(const i of b.from)from.set(i,b.i);
  for(const f of w.fx)later(f.t,()=>{
-  if(f.type==='h'||f.type==='v'){ray({kind:'gust',i:f.at,v:f.type==='v',life:480});gust(500,3200,.4,.8)}
+  if(f.type==='h'||f.type==='v'){ray({kind:'gust',i:f.at,v:f.type==='v',life:480});gust(500,3200,.4,.8);buzz(40)}
   else if(f.type==='t'){ray({kind:'boom',i:f.at,r:f.r,life:560,seed:Math.random()*6});shake(f.r>2?2.2:1.2);gust(300,60,.55,2.4);tone(80,0,.4,'sine',1.6)}
   else if(f.type==='n'){ray({kind:'boom',i:f.at,r:1.3,life:520,seed:Math.random()*6});shake(1.4);gust(400,90,.45,1.8)}
   else if(f.type==='fly')flutter(f);
   else{
+   buzz(20,30,25,30,30,30,40);
    f.to.forEach((j,n)=>later(n*28,()=>{ray({kind:'beam',i:f.at,j,life:f.grow?620:460});const p=w.cleared.find(q=>q.i===j),el=p&&els.get(p.id);if(slow)el?.firstChild.animate([0,7,-7,6,-6,0].map(r=>({rotate:r+'deg',scale:1.1})),{duration:260});if(n%2===0)chime(TONES[Math.min(11,3+(n>>1))])}));
    f.grow?.forEach(([j,s],n)=>later(260+n*45,()=>{const p=w.cleared.find(q=>q.i===j),el=p&&els.get(p.id);if(el){dress(el,{s});spark(j,'#ffe3a0',2,.7,4)}}));
   }
  });
- const pitch=TONES[Math.min(9,chain-1+(w.born.length?1:0))];chime(pitch);chime(TONES[Math.min(11,chain+1)],.06);
+ const pitch=TONES[Math.min(9,chain-1+(w.born.length?1:0))];chime(pitch);chime(TONES[Math.min(11,chain+1)],.06);buzz(Math.min(40,16+chain*4));
  points(w.cleared.length*10*chain);
  for(const q of w.cleared){
   const el=els.get(q.id);els.delete(q.id);if(!el)continue;
@@ -544,11 +552,11 @@ async function show(w,chain,me){
   });
  }
  for(const s of w.snow)later(s.t,()=>{spark(s.i,'#fff',5,1.1,4);chime(1568);if(s.left)snows[s.i].dataset.l=s.left;else{snows[s.i].remove();bump('snow')}});
- for(const s of w.stone)later(s.t,()=>{const el=els.get(s.id);spark(s.i,'#b7c0cb',8,1.2,1);gust(900,200,.18,1.4);tone(150,0,.12,'square',.25);if(s.left){el.firstChild.style.backgroundImage=ART.stone(s.left);if(slow)el.animate([0,1,-1,.6,0].map(q=>({translate:`calc(${col(s.i)*100}% + ${q*cell*.07}px) ${row(s.i)*100}%`})),{duration:220})}else{els.delete(s.id);el.remove();bump('stone')}});
+ for(const s of w.stone)later(s.t,()=>{const el=els.get(s.id);spark(s.i,'#b7c0cb',8,1.2,1);gust(900,200,.18,1.4);tone(150,0,.12,'square',.25);buzz(30);if(s.left){el.firstChild.style.backgroundImage=ART.stone(s.left);if(slow)el.animate([0,1,-1,.6,0].map(q=>({translate:`calc(${col(s.i)*100}% + ${q*cell*.07}px) ${row(s.i)*100}%`})),{duration:220})}else{els.delete(s.id);el.remove();bump('stone')}});
  for(const s of w.thaw)later(s.t,()=>{const el=els.get(s.id);el?.classList.remove('ice');spark(s.i,'#d6f0ff',8,1.2,4);chime(1319);chime(1760,.05);bump('ice')});
  if(w.stone.length>5)shake(.6);
  if(chain===3)shout(t('nice'));else if(chain===5)shout(t('great'));else if(chain===7)shout(t('wow'));
- if(w.born.length)later(190,()=>{for(const b of w.born){const el=addEl(b,b.i);spark(b.i,'#ffe3a0',4,1.2,7);chime(TONES[7]);chime(TONES[9],.07);if(slow)el.animate([{scale:0,rotate:'-90deg'},{scale:1.45,rotate:'10deg',offset:.55},{scale:.92,offset:.8},{scale:1,rotate:'0deg'}],{duration:340,easing:'ease-out'})}});
+ if(w.born.length)later(190,()=>{for(const b of w.born){const el=addEl(b,b.i);spark(b.i,'#ffe3a0',4,1.2,7);chime(TONES[7]);chime(TONES[9],.07);buzz(25,40,35);if(slow)el.animate([{scale:0,rotate:'-90deg'},{scale:1.45,rotate:'10deg',offset:.55},{scale:.92,offset:.8},{scale:1,rotate:'0deg'}],{duration:340,easing:'ease-out'})}});
  await wait(slow?Math.max(w.born.length?270:260,w.end+190):380);if(me!==run_)return;
  let end=0;
  for(const d of w.drops){
@@ -612,7 +620,7 @@ async function play(a,b){
  else{
   const ea=els.get(B.g[a].id),eb=els.get(B.g[b].id),merge=B.g[a].s&&B.g[b].s;w=B.swap(a,b);
   if(!w){
-   tone(170,0,.16,'sine',.8);say('Так ходить нельзя: ряд не получится.');
+   tone(170,0,.16,'sine',.8);buzz(20,50,20);say('Так ходить нельзя: ряд не получится.');
    if(!calm())await Promise.all([[ea,a,b],[eb,b,a]].map(([e,i,j])=>e.firstChild.animate([{translate:'0 0'},{translate:`${(col(j)-col(i))*45}% ${(row(j)-row(i))*45}%`,offset:.4},{translate:'0 0'}],{duration:260,easing:'ease-in-out'}).finished.catch(()=>{})));
    if(me===run_){busy=false;hintLater()}return;
   }
@@ -625,7 +633,7 @@ async function play(a,b){
  }
  used++;left--;hud();tip('');if(!L.record){if(left===5)warn(t('five'));else if(left===1)warn(t('last'))}await waves(w,me);if(me!==run_)return;await settle(me,true);
 }
-function warn(s){shout(s);tone(392,0,.2);tone(392,.22,.3)}
+function warn(s){shout(s);buzz(50,80,50);tone(392,0,.2);tone(392,.22,.3)}
 async function settle(me,turn){
  if(!L.record&&B.done)return finish(me);
  if(turn&&left>0){await strike(me);if(me!==run_)return;if(left===5&&!L.record)cues.add('umay');if(used===L.moves>>1)cues.add('aymush');talk(me)}
@@ -674,7 +682,7 @@ function fact(){
 async function finish(me){
  over=true;const spare=left,stars=medal(used),first=!save.stars[lv],was=save.least[lv]||0,fast=was&&used<was;save.least[lv]=Math.min(was||99,used);save.fails[lv]=0;
  save.stars[lv]=Math.max(save.stars[lv]||0,stars);save.streak=Math.min(3,save.streak+1);extra=0;keep();setPick(-1);$('#mv').classList.remove('low');
- shout(t('done'));petals();[5,6,8,10,11].forEach((n,i)=>chime(TONES[n],i*.09));
+ shout(t('done'));petals();[5,6,8,10,11].forEach((n,i)=>chime(TONES[n],i*.09));buzz(40,60,40,60,40,60,150);
  if(!calm())await wait(1000);if(me!==run_)return;
  if(spare||B.cells(p=>p.s).length){
   salute=true;
@@ -709,7 +717,7 @@ function lose(){
   if(name){name.value=mine.n;name.addEventListener('input',()=>{mine.n=save.who=name.value.trim();keep();tops(ten,mine)});name.addEventListener('keydown',e=>{if(e.key==='Enter')name.blur()})}
   return;
  }
- tone(330,0,.4);tone(262,.18,.6);
+ tone(330,0,.4);tone(262,.18,.6);buzz(70,90,140);
  const drop=f=>()=>{save.streak=0;save.fails[lv]=(save.fails[lv]||0)+1;keep();f()},rich=save.dew>=MORE;
  card(`<h2 id="boxT" lang="${save.lang}">${t('lost')}</h2><p>${tl('rest')}</p><ul class="goals"></ul>${rich?`<p>${tl('have',save.dew)}</p>`:''}`,[...(rich?[[t('more',MORE),()=>{save.dew-=MORE;keep();left=5;over=false;busy=false;hud();boardEl.focus({preventScroll:true});hintLater()}]]:[]),[t('anew'),drop(()=>open_(0))],[t('map'),drop(toMap)]],drop(toMap));
  goals(box.querySelector('.goals'));box.querySelectorAll('.ok').forEach(e=>e.remove());
@@ -814,7 +822,7 @@ const muted=()=>$('#sound').setAttribute('aria-pressed',!save.mute);
 // Все постоянные подписи на выбранном языке.
 function signs(){
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t);e.lang=save.lang});
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===save.lang));effects();
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===save.lang));effects();vibes();
  const other=$('#swapLang'),krc=save.lang==='krc';other.textContent=krc?'Рус':'Къар';other.lang=krc?'ru':'krc';other.setAttribute('aria-label',krc?'Русский язык':'Къарачай тил');
  if(!L)return;const h=$('#where');h.lang=save.lang;h.textContent=place(L);if(L.up){const m=document.createElement('small');m.textContent=num(L.up)+' м';h.append(m)}
  const p=$('#ptsName');p.textContent=t(L.record?'pts':'dew');p.lang=save.lang;if(L.record)goals($('#goals'));
@@ -823,6 +831,8 @@ function speak(l){save.lang=l;keep();signs();map();rules();if(L)bag()}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.l)));
 $('#swapLang').addEventListener('click',()=>speak(save.lang==='krc'?'ru':'krc'));
 function effects(){const off=calm(),b=$('#fx');document.body.classList.toggle('calm',off);b.lang=save.lang;b.textContent=t(off?'fxOff':'fxOn');b.setAttribute('aria-pressed',!off)}
+function vibes(){const b=$('#vib');b.hidden=!buzzes;b.lang=save.lang;b.textContent=t(save.vib?'vibOn':'vibOff');b.setAttribute('aria-pressed',save.vib)}
+$('#vib').addEventListener('click',()=>{save.vib=!save.vib;keep();vibes();buzz(40,60,60)});
 function setFx(on){save.fx=on?'on':'off';keep();effects()}
 $('#fx').addEventListener('click',()=>{setFx(calm());wake();if(!calm())petals()});calmQ.addEventListener('change',effects);
 $('#sound').addEventListener('click',()=>{save.mute=!save.mute;keep();muted();wake();chime(TONES[5])});muted();
