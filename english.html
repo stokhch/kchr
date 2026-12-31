@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road to Elbrus: игра «три в ряд», которая учит английскому · Карачаево-Черкесия</title>
+<meta name="description" content="Игра «три в ряд» для тех, кто говорит по-русски и учит английский. Шестьдесят слов с произношением, грамматика и короткие тексты о Карачаево-Черкесии, от Черкесска до Эльбруса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/portal.css?v=8">
+<style>
+.kp [hidden]{display:none!important}
+/* карта уровней */
+.kp .road{position:relative;aspect-ratio:400/500;align-self:stretch;width:100%;background:light-dark(#dcebf0,#22323b)}
+.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+.kp .road svg{position:absolute;inset:0;width:100%;height:100%}
+.kp .stops{list-style:none;margin:0;padding:0}
+.kp .stops li{position:absolute;translate:-50% -50%}
+.kp .stops button{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid light-dark(#fff,#1a2022);background:light-dark(#fcfcfa,#2b373c);color:var(--ink);font:600 19px/1 var(--text);cursor:pointer;padding:0;box-shadow:0 2px 8px #22323a33}
+.kp .stops .done{background:light-dark(#f0dfa6,#6b5d31)}
+.kp .stops .now{background:var(--accent);color:#fff}
+.kp .stops [aria-disabled]{cursor:default;background:light-dark(#e7eeef,#2a363c);color:var(--mute);box-shadow:none}
+.kp .stops em{position:absolute;bottom:calc(100% - 9px);left:50%;translate:-50% 0;font:400 14px/1 var(--text);color:#f2a900;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+.kp .stops .hard:not(.now){border-color:#ff8a5c}
+.kp .stops small{position:absolute;top:calc(100% - 6px);left:50%;translate:-50% 0;width:max-content;max-width:86px;font-size:12.5px;line-height:1.15;font-weight:500;text-align:center;border-radius:8px;padding:2px 5px;background:light-dark(#fcfcfa,#1a2022);color:var(--ink)}
+@media(max-height:700px){.kp .card-box{padding-top:18px}.kp .card-box p{margin-top:6px;font-size:16px}.kp .card-box .goals{margin-top:10px}.kp .card-box .goals .ic,.kp .host .ic{width:44px;height:44px}.kp .card-box .new{margin-top:10px;font-size:15px}.kp .card-box .btns{padding:10px 24px 16px}}
+@media(max-width:760px){.kp .road{aspect-ratio:400/600}.kp .cover.start{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px) and (max-width:1000px){.kp .cover.start{grid-template-columns:minmax(0,1fr) minmax(0,400px)}}
+.kp .stops small{max-width:100px;overflow-wrap:normal;word-break:normal}
+.kp .stage:has(.quiz:not([hidden]))~:is(.word,.tip){visibility:hidden}
+/* игра */
+.kp #game{outline:0;padding:8px 0 28px}
+.kp .desk{--side:min(100vw - 12px,100svh - 300px,640px);width:min(1100px,100% - 12px);margin-inline:auto;display:grid;justify-content:center;grid-template-columns:var(--side);gap:8px}
+.kp .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kp .bar button{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:500 16px var(--text);cursor:pointer}
+.kp .bar h2{flex:1;min-width:0;font-size:19px;line-height:1.15;text-align:center;outline:0}.kp .bar h2 small{display:block;font:500 14px/1.25 var(--text)}
+.kp #sound{padding:0 9px;display:grid;place-items:center}.kp #sound .off,.kp #sound[aria-pressed=false] .on{display:none}.kp #sound[aria-pressed=false] .off{display:inline}
+.kp .hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--f);border-radius:14px;padding:7px 14px;min-height:76px}
+.kp .hud small{display:block;font-size:14px;line-height:1.2}.kp .hud b{font:500 30px/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.kp .hud .low b{color:light-dark(#96502f,#eab08b)}
+.kp .goals{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;list-style:none;margin:0;padding:0}
+.kp .goals button{min-height:44px;padding:2px 10px;border:0;border-radius:10px;background:light-dark(#ffffffa0,#00000030);color:inherit;font:600 17px/1.2 var(--text);cursor:pointer;text-align:left}
+.kp .goals .long button{font-size:14px;font-weight:500}.kp .goals:has(.long){gap:4px 6px}.kp .goals:has(.long) button{min-height:40px;font-size:14px}.kp .goals i{font-style:normal;font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}.kp .goals .ok{color:var(--good)}
+.kp .fuel{text-align:center}.kp .fuel span{display:flex;gap:5px;justify-content:center;height:33px;align-items:center}.kp .fuel i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;transition:background .2s}.kp .fuel i.on{background:currentColor}
+.ic{display:block;flex:none;background:center/contain no-repeat}
+.kp .stage{position:relative;width:var(--side);height:var(--side)}
+.kp .field2{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.kp .field2:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kp .field2>*{position:absolute;top:0;left:0;width:12.5%;height:12.5%;pointer-events:none}
+.kp .field2>canvas{width:100%;height:100%;z-index:5}
+.kp .sq{--q:#1f4f6b;background:var(--q);box-shadow:0 0 0 .7px var(--q)}.kp .sq.alt{--q:#275d7b}
+.kp .snow::before{content:"";position:absolute;inset:2%;border-radius:18%;background:linear-gradient(145deg,#f8fcfff2,#c3dbeaf0 55%,#e6f2faf2);box-shadow:inset 0 0 0 1.5px #ffffffd0,inset 0 -5px 9px #7ea6c04d}
+.kp .cur{z-index:3;border-radius:22%;box-shadow:inset 0 0 0 2.5px #fff,0 0 14px #ffffff90}.kp .cur.pick{background:#ffffff2e}
+.kp .p{z-index:2;will-change:translate}
+.kp .p i{position:absolute;inset:5%;border-radius:26%;background:center/80% no-repeat,radial-gradient(circle at 32% 22%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 78%,#123));box-shadow:inset 0 1px 1px #ffffffb0,inset 0 -3px 5px #00000030,0 2px 4px #0a202c55}
+.kp .p:is(.power,.rock) i{background:center/contain no-repeat;box-shadow:none;inset:2%}
+.kp .p.power{z-index:3}.kp .p.power i{animation:pulse 1s ease-in-out infinite alternate}
+.kp .p.h i{rotate:45deg}.kp .p.v i{rotate:-45deg}
+.kp .p.ice::after{content:"";position:absolute;inset:0;border-radius:18%;background:linear-gradient(140deg,#e9f8ffd0,#8fcdf08c 45%,#dff4ffc0);box-shadow:inset 0 0 0 2px #fff,inset 0 -6px 10px #4f9cc780}
+@keyframes pulse{from{scale:.94}to{scale:1.06}}
+.kp .pop{z-index:6!important;width:auto!important;height:auto!important;white-space:nowrap;font:600 clamp(26px,7vw,40px)/1.1 var(--display);color:#fffaf0;text-shadow:0 0 12px #17384a,0 2px 6px #17384a,0 0 2px #17384a}
+.fly{position:fixed;z-index:50;pointer-events:none;top:0;left:0}
+/* бегущая карточка последнего слова */
+.kp .word{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:64px;padding:6px 10px;border-radius:14px;background:var(--soft)}
+.kp .word .ic{width:48px;height:48px}.kp .word b{font:500 23px/1.15 var(--display)}.kp .word span>span{color:var(--mute);font-size:15px;margin-left:8px}.kp .word small{display:block;font-size:16px;line-height:1.3}
+.kp .hear{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer}
+.kp .tip{margin:0;min-height:1.5em;font-size:15px;line-height:1.5;color:var(--mute);text-align:center;max-width:none}
+/* вопрос */
+.kp .quiz{text-align:center;font-size:17px;line-height:1.4}
+.kp .stage>.quiz{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;padding:14px clamp(12px,4%,36px);border-radius:14px;background:light-dark(#fcfcfaf5,#1a2226f5)}
+.kp .quiz .ask{margin:0 auto;font-size:16px;color:var(--mute);max-width:none}.kp .quiz .big{font:500 clamp(24px,6.4vw,34px)/1.2 var(--display);margin:6px auto 0;max-width:none}
+.kp .quiz .ru{margin:4px auto 0;font-size:16px;max-width:none}.kp .quiz .ic.see{width:clamp(76px,24%,120px);aspect-ratio:1;margin:6px auto 0}
+.kp .quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.kp .quiz .opts.three{grid-template-columns:repeat(3,1fr)}
+.kp .quiz .opts button,.kp .quiz .chips button{min-height:52px;padding:6px 10px;border:1px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);font:600 19px/1.2 var(--text);cursor:pointer}
+.kp .quiz .opts .ic{width:min(84px,60%);aspect-ratio:1;margin:auto}
+.kp .quiz :is(.opts,.chips) .good{background:light-dark(#cfe8c9,#2f5a35);border-color:light-dark(#4c8a49,#8cc98a)}.kp .quiz .opts .bad{background:light-dark(#f3d2c6,#6b3626);border-color:light-dark(#b3431c,#ff9d73)}
+.kp .quiz .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.kp .quiz .chips button{min-width:46px}.kp .quiz .chips button:disabled{opacity:.18}
+.kp .quiz .line2{min-height:1.4em;margin:8px auto 0;font:500 clamp(22px,6vw,30px)/1.3 var(--display);letter-spacing:.02em;max-width:none}
+.kp .quiz .said{margin:12px auto 0;font-size:17px;max-width:none;min-height:1.4em}.kp .quiz .btn{margin:10px auto 0}.kp .quiz .hear{margin:8px auto 0}.kp .quiz .hear.huge{width:84px;height:84px}
+.kp .quiz .hint{border:0;background:none;color:var(--link);font:500 15px var(--text);min-height:44px;padding:0 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* окна */
+.kp .card-box{width:min(460px,100% - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:22px;padding:24px 22px 22px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 12px 60px #1a202255}
+.kp .card-box::backdrop{background:#22323a80}.kp .card-box h2{font-size:32px;line-height:1.1;outline:0}.kp .card-box p{margin:8px auto 0;font-size:17px;line-height:1.45}
+.kp .card-box .btns{justify-content:center;position:sticky;bottom:-22px;margin:12px -22px -22px;padding:12px 22px 22px;background:var(--bg)}
+.kp .flash .ic{width:132px;height:132px;margin:4px auto 0}.kp .flash .en{font:500 40px/1.1 var(--display);margin-top:8px}.kp .flash .ipa{color:var(--mute);margin-top:2px}.kp .flash .hear{margin:8px auto 0}.kp .flash .ex{font-size:19px;margin-top:12px}.kp .flash .count{color:var(--mute);font-size:15px;margin:0}
+.kp .rule{background:var(--f,var(--soft));border-radius:14px;padding:12px 16px;text-align:left;margin-top:14px;font-size:16px;line-height:1.45}.kp .rule b{display:block}.kp .rule p{margin:4px 0 0;font-size:16px}
+.kp .story{display:grid;gap:8px;margin-top:14px}.kp .story button{border:0;border-radius:12px;background:var(--soft);color:var(--ink);text-align:left;padding:12px 14px;font:500 19px/1.35 var(--text);cursor:pointer}.kp .story small{display:block;margin-top:4px;font-size:16px;font-weight:400;color:var(--mute)}
+.kp .marks{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:8px;font-size:17px;line-height:1.35}.kp .marks li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}.kp .marks b{font-size:28px;line-height:1;color:light-dark(#dcb74f,#e6c767)}.kp .marks .no b{color:var(--line)}
+.kp .mine{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0;padding:0;list-style:none}.kp .mine li{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:12px;background:var(--soft);font-size:16px}.kp .mine .ic{width:32px;height:32px}
+/* словарь */
+.kp .dict h3{margin:28px 0 12px;font:500 24px/1.2 var(--display)}.kp .dict h3 small{font:400 16px var(--text);color:var(--mute);margin-left:8px}
+.kp .dict ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+.kp .dict button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);text-align:left;font:400 16px/1.3 var(--text);cursor:pointer}
+.kp .dict .ic{width:56px;height:56px}.kp .dict b{font:500 21px/1.15 var(--display)}.kp .dict em{font-style:normal;color:var(--mute);font-size:15px;margin-left:6px}.kp .dict .know{display:flex;gap:3px;margin-top:6px}.kp .dict .know i{width:18px;height:5px;border-radius:3px;background:var(--line)}.kp .dict .know .on{background:light-dark(#4c8a49,#8cc98a)}
+.kp .steps{margin:0;padding-left:1.2em;font-size:18px;line-height:1.5;max-width:62ch}.kp .steps li{margin-top:10px}
+.kp .kinds2{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.kp .kinds2 li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-size:16px;line-height:1.35}.kp .kinds2 .ic{width:52px;height:52px}.kp .kinds2 b{display:block;font-size:18px}
+.fx-off .kp .p i{animation:none!important}
+@media(max-width:400px){.kp .hud{padding:7px 10px;gap:8px}.kp .goals button{font-size:16px;padding:2px 8px}}
+@media(max-height:700px){.kp .desk{gap:6px}.kp .hud{min-height:64px}.kp .word{min-height:54px;padding:3px 10px}.kp .flash .ic{width:100px;height:100px}.kp .desk{--side:min(100vw - 12px,100svh - 262px,640px)}}
+@media(min-width:1000px){.kp .desk{--side:min(100svh - 100px,640px);grid-template-columns:330px var(--side);grid-template-rows:auto auto auto 1fr;gap:16px 28px}.kp .stage{grid-column:2;grid-row:1/5}
+ .kp .bar{flex-wrap:wrap}.kp .bar h2{order:-1;flex:1 0 100%;text-align:left;font-size:32px}.kp .bar h2 small{font-size:17px}.kp #sound{margin-right:auto}.kp .hud{grid-template-columns:1fr 1fr;padding:20px;gap:18px}.kp .hud b{font-size:44px}.kp .goals{grid-column:1/-1;grid-row:2;justify-content:flex-start}.kp .goals:has(.long) button{font-size:16px}.kp .word{grid-template-columns:72px minmax(0,1fr) 44px;padding:12px 14px}.kp .word .ic{width:72px;height:72px}.kp .tip{text-align:left;font-size:16px}}
+</style>
+<!-- site-meta -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="canonical" href="https://stokhch.github.io/kchr/english.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Карачаево-Черкесия: путеводитель">
+<meta property="og:title" content="Road to Elbrus: игра «три в ряд», которая учит английскому · Карачаево-Черкесия">
+<meta property="og:description" content="Игра «три в ряд» для тех, кто говорит по-русски и учит английский. Шестьдесят слов с произношением, грамматика и короткие тексты о Карачаево-Черкесии, от Черкесска до Эльбруса.">
+<meta property="og:url" content="https://stokhch.github.io/kchr/english.html">
+<meta property="og:image" content="https://stokhch.github.io/kchr/photos/english.jpg">
+<meta property="og:image:alt" content="Игра Road to Elbrus: английский в игре «три в ряд»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/effects.css">
+<script src="assets/effects.js" defer></script>
+<!-- /site-meta -->
+</head>
+<body id="top" class="kp">
+<header class="site"><a href="index.html#home">Карачаево-Черкесия</a><a href="game.html">Игра на карачаевском</a><a href="search.html">Поиск</a></header>
+<main>
+<div id="intro">
+<div class="cover start field c-sky"><div><small>Игра «три в ряд», которая учит английскому</small><h1 lang="en">Road to Elbrus</h1><p>Собирайте картинки в ряд и слушайте, как они называются по-английски. Каждый верный ответ даёт ещё один ход, поэтому пройти уровень помогают слова.</p>
+<div class="btns"><button type="button" class="btn" id="start" lang="en">Play</button><button type="button" class="btn line" id="train" hidden></button></div><p id="best" hidden></p><noscript><p>Для игры нужен JavaScript.</p></noscript></div>
+<div class="road"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="70" cy="70" r="26" fill="#f3dc94" opacity=".9"/>
+<path d="M0 262L60 205L112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L400 250V500H0Z" fill="light-dark(#a9c4d4,#4d6b7c)"/>
+<path d="M112 150Q132 124 154 146L184 178L226 104Q248 74 272 104L330 192L306 182L288 204L262 176L240 206L214 184L190 216L160 184L136 206L112 176L78 188Z" fill="light-dark(#fbfdfd,#cfdfe6)"/>
+<path d="M0 290Q70 226 150 262T300 246T400 270V500H0Z" fill="light-dark(#a3c0b4,#3f5c56)"/>
+<path d="M0 370Q90 318 190 344T400 326V500H0Z" fill="light-dark(#b3cfa4,#46634a)"/>
+<path d="M0 446Q110 404 220 428T400 410V500H0Z" fill="light-dark(#cbdfb6,#54704f)"/>
+<path id="way" d="" fill="none" stroke="light-dark(#fcfcfa,#e3e7e3)" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/></svg><ol class="stops" aria-label="Уровни"></ol></div></div>
+<section class="block" id="rules"><div class="in"><h2>Как учит эта игра</h2>
+<ol class="steps"><li>Перед уровнем вы знакомитесь с пятью словами: картинка, произношение, перевод и пример.</li><li>Задание написано словами, без картинок. С середины пути вместо слова стоит английское описание, и его надо понять.</li><li>Через каждые два хода приходит вопрос. Сначала слово нужно узнать, потом услышать, вставить в предложение, написать по буквам и собрать из слов целую фразу.</li><li>После поля игра ещё раз спросит все пять слов и покажет три предложения о наших местах. Нажмите на предложение, чтобы услышать его и увидеть перевод.</li><li>Слова, в которых вы ошиблись, возвращаются чаще. Выученные приходят снова через день, два, четыре и дальше, чтобы не забыться.</li></ol>
+<ul class="kinds2" id="powers"></ul><p style="margin-top:20px">Слова из игры озвучивает голос вашего телефона или компьютера. Если звука нет, проверьте, что на устройстве установлен английский голос.</p></div></section>
+<section class="block" id="words"><div class="in dict"><h2>Мои слова</h2><p>Нажмите на слово, чтобы услышать его. Полоски показывают, насколько хорошо вы его знаете.</p><div id="dict"></div>
+<p style="margin-top:28px;font-size:15px">Картинки: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a>, Microsoft, лицензия MIT. Сведения для текстов взяты со страниц портала, ссылка есть в конце каждого уровня. Успехи хранятся только в этом браузере.</p></div></section>
+</div>
+<section id="game" tabindex="-1" aria-label="Игра" hidden><div class="desk">
+<div class="bar"><button type="button" id="toMap" lang="en">Map</button><h2 id="where" lang="en"></h2><button type="button" id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
+<div class="hud"><div id="mv"><small lang="en">Moves</small><b></b></div><ul class="goals" id="goals" lang="en"></ul><div class="fuel" role="img" id="fuel"><small lang="en">Question</small><span><i></i><i></i></span></div></div>
+<div class="stage"><div class="field2" id="board" tabindex="0" role="application" aria-label="Поле 8 на 8. Стрелки двигают рамку, Enter берёт фишку, потом стрелка меняет её с соседней."></div><div class="quiz" id="quiz" role="group" aria-label="Вопрос" hidden></div></div>
+<div class="word" id="word"></div>
+<p class="tip" id="tip"></p><p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p>
+</div></section>
+<dialog class="card-box" id="box" aria-labelledby="boxT"></dialog>
+</main>
+<footer class="foot"><a href="index.html#home">На главную</a><a href="game.html">Дорога на Минги-Тау</a><a href="map-game.html">Собери карту</a><a href="#top">Наверх</a></footer>
+<script src="assets/portal.js"></script>
+<script src="assets/match3.js?v=4"></script>
+<script src="assets/english-words.js"></script>
+<script>
+{
+const N=8,$=s=>document.querySelector(s),boardEl=$('#board'),game=$('#game'),intro=$('#intro'),box=$('#box'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const img=p=>`url(assets/english/${p}.webp)`,num=n=>String(n).replace(/(\d)(?=\d{3}$)/,'$1 '),any=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LEVELS=English,WORDS=LEVELS.flatMap(l=>l.w),COLORS=['#e4574f','#f2b632','#3fae6a','#3f8fe0','#9a62d8'];
+const POWER={h:['rocket','ракета','rocket','ˈrɒkɪt','Четыре в ряд. Сметает целый ряд или столбец.'],p:['butterfly','бабочка','butterfly','ˈbʌtəflaɪ','Четыре квадратом. Летит туда, где нужнее всего.'],t:['bomb','бомба','bomb','bɒm','Пять углом или крестом. Взрывает всё вокруг.'],l:['rainbow','радуга','rainbow','ˈreɪnbəʊ','Пять в ряд. Собирает все картинки одного вида.']};
+const pw=s=>{const[en,ru,pic,ipa]=POWER[s==='v'?'h':s];return{en,ru,pic,ipa}};
+const EXTRA={stone:['Break the stones','Разбейте камни: соберите ряд рядом с ними'],ice:['Break the ice','Разбейте лёд: соберите ряд из картинок, которые в нём'],snow:['Clear the snow','Уберите снег: соберите ряды на белых клетках']};
+const MANY={apple:'apples',cucumber:'cucumbers',sheep:'sheep',horse:'horses',bus:'buses',book:'books',sun:'suns',key:'keys',cup:'cups',bear:'bears',fox:'foxes',river:'rivers',tree:'trees'};
+const TENS={20:'twenty',30:'thirty',40:'forty',50:'fifty'},ONES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const words=n=>n<20?ONES[n]:TENS[n-n%10]+(n%10?'-'+ONES[n%10]:'');
+
+// Память слов: s — ступень от 0 до 8, due — когда повторить. Ступень растёт от верных ответов и падает от ошибок.
+let save={stars:[],mute:false,know:{}};try{const s=JSON.parse(localStorage.getItem('english3'));if(s)save={...save,...s}}catch(e){}
+const keep=()=>{try{localStorage.setItem('english3',JSON.stringify(save))}catch(e){}};
+const DAY=864e5,GAP=[0,0,0,0,1,2,4,9,21],LEARNT=4,mem=w=>save.know[w.en]||{s:0,due:0,met:false};
+function grade(w,ok){const m={...mem(w),met:true};m.s=Math.max(0,Math.min(8,m.s+(ok?1:-1)));m.due=Date.now()+(ok?GAP[m.s]*DAY:0);save.know[w.en]=m;keep()}
+const opened=()=>{const i=LEVELS.findIndex((_,i)=>!save.stars[i]);return i<0?LEVELS.length-1:i},met=()=>WORDS.filter(w=>mem(w).met),due=()=>met().filter(w=>mem(w).due<=Date.now());
+
+// Речь: английский голос самого устройства. Повторное нажатие на то же слово произносит его медленнее.
+const synth=globalThis.speechSynthesis;let voice=null,said='',saidAt=0;
+function voices(){const a=synth?.getVoices().filter(v=>/^en[-_]/i.test(v.lang))||[];voice=['en-GB','en-US'].flatMap(l=>{const b=a.filter(v=>v.lang.replace('_','-')===l);return[b.find(v=>/natural|google|premium|enhanced/i.test(v.name)),b[0]]}).find(Boolean)||a[0]||null}
+voices();synth?.addEventListener?.('voiceschanged',voices);
+const ears=()=>!!voice&&!save.mute;
+function speak(text,auto){
+ if(!synth||auto&&save.mute)return;const now=performance.now(),slow=!auto&&said===text&&now-saidAt<4000;said=slow?'':text;saidAt=now;
+ synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voice?.lang||'en-GB';if(voice)u.voice=voice;u.rate=slow?.55:.88;synth.speak(u);
+}
+const EAR='<svg viewBox="0 0 24 24" width="60%" height="60%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12.500 19V5L7.500 9.500ZM16 9Q18 12 16 15M18.500 6.500Q22.500 12 18.500 17.500"/></svg>';
+const hear=(text,cls='')=>`<button type="button" class="hear ${cls}" data-say="${text}" aria-label="Послушать">${EAR}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
+// Звуки игры собираются на ходу, файлов нет.
+let ac,out;const TONES=[262,294,330,392,440,523,587,659,784,880,1047,1175];
+function wake(){if(save.mute)return;try{if(!ac){ac=new AudioContext();out=ac.createGain();out.gain.value=.13;out.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}catch(e){}}
+function tone(f,at=0,len=.35,type='sine',vol=.6){if(save.mute||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len)}
+const chime=(f,at=0)=>{tone(f,at,.5);tone(f*2.01,at,.3,'sine',.2)},buzz=(...p)=>{if(!save.mute&&matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(p)};
+const still=matchMedia('(prefers-reduced-motion:reduce)'),calm=()=>still.matches||document.documentElement.classList.contains('fx-off')||document.body.classList.contains('fx-off');
+
+const cv=document.createElement('canvas'),c=cv.getContext('2d');let bits=[],rays=[],drawing=false,cell=0,last=0;
+function size(){cell=boardEl.clientWidth/N;const d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(cell*N*d);c.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{if(!game.hidden)size()});
+const col=i=>((i%N)+N)%N,row=i=>Math.floor(i/N),mid=i=>[(col(i)+.5)*cell,(row(i)+.5)*cell];
+const run=()=>{if(!drawing){drawing=true;last=performance.now();requestAnimationFrame(paint)}};
+// Каждый удар рассыпает лепестки цвета фишки и белые звёздочки.
+function burst(x,y,color,n=6,power=1,stars=3){
+ if(calm()||bits.length>420)return;
+ for(let j=0;j<n+stars;j++){const a=Math.random()*6.283,v=(.0018+Math.random()*.0042)*cell*power,star=j>=n;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-cell*.0012,r:cell*(star?.07+Math.random()*.09:.05+Math.random()*.06),a,color:star?'#fff':color,star,t:0,life:star?380+Math.random()*420:480+Math.random()*340})}
+ run();
+}
+const spark=(i,...o)=>burst(...mid(i),...o);
+function ray(o){if(!calm()){rays.push({t:0,...o});run()}}
+function star4(r){c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.2:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.closePath();c.fill()}
+function paint(now){
+ const dt=Math.max(0,Math.min(50,now-last));last=now;c.clearRect(0,0,cell*N,cell*N);c.lineCap='round';
+ for(const r of rays){
+  r.t+=dt;const p=Math.min(1,r.t/r.life),q=1-p;c.save();c.globalCompositeOperation='lighter';
+  if(r.kind==='gust'){ // два вихря разлетаются от центра и оставляют светящийся след
+   const[x,y]=mid(r.i),run=Math.min(cell*N,r.t/35*cell);c.translate(x,y);if(r.v)c.rotate(Math.PI/2);
+   for(const s of[1,-1]){
+    const g=c.createLinearGradient(0,0,s*run,0);g.addColorStop(0,'rgba(150,205,255,0)');g.addColorStop(1,`rgba(225,244,255,${.95*q})`);
+    c.strokeStyle=g;c.lineWidth=cell*.5*q+1;c.beginPath();c.moveTo(0,0);c.lineTo(s*run,0);c.stroke();
+    c.strokeStyle=`rgba(255,255,255,${.8*q})`;c.lineWidth=2;for(const w of[-.22,.22]){c.beginPath();for(let u=0;u<=run;u+=cell/4)c.lineTo(s*u,Math.sin(u/cell*3+r.t/45+w*9)*cell*Math.abs(w)*1.3);c.stroke()}
+    c.save();c.translate(s*run,0);c.rotate(r.t/90);c.fillStyle=`rgba(255,255,255,${q})`;star4(cell*.46);c.restore();
+   }
+   if(r.t<300&&Math.random()<.8){const s=Math.random()<.5?1:-1,u=s*run;burst(r.v?x:x+u,r.v?y+u:y,'#cfeaff',1,.6,1)}
+  }else if(r.kind==='boom'){
+   const[x,y]=mid(r.i),R=cell*(r.r+.7),e=1-(1-p)**3,g=c.createRadialGradient(x,y,0,x,y,R*(.4+e*.7));g.addColorStop(0,`rgba(255,250,225,${q*.95})`);g.addColorStop(.45,`rgba(255,214,130,${q*.5})`);g.addColorStop(1,'rgba(160,190,255,0)');
+   c.fillStyle=g;c.fillRect(0,0,cell*N,cell*N);c.strokeStyle=`rgba(255,255,255,${q*.9})`;c.lineWidth=cell*.22*q+1;c.beginPath();c.arc(x,y,R*e,0,7);c.stroke();
+   if(p<.6){c.strokeStyle=`rgba(255,246,205,${1-p})`;c.lineWidth=2.4;for(let b=0;b<6;b++){let a=b*1.047+r.seed,u=x,v=y;c.beginPath();c.moveTo(u,v);for(let k=1;k<6;k++){a+=(Math.random()-.5)*.9;u+=Math.cos(a)*R/5.5;v+=Math.sin(a)*R/5.5;c.lineTo(u,v)}c.stroke()}}
+  }else{ // луч солнца: живая нить от солнца к цветку
+   const[x,y]=mid(r.i),[u,v]=mid(r.j),e=Math.min(1,p*3),a=p<.75?1:(1-p)*4,nx=-(v-y),ny=u-x,L=Math.hypot(nx,ny)||1;
+   for(const[w,s]of[[cell*.15,`rgba(255,206,110,${.4*a})`],[2,`rgba(255,252,232,${a})`]]){c.strokeStyle=s;c.lineWidth=w;c.beginPath();for(let k=0;k<=10;k++){const f=k/10*e,z=Math.sin(k*1.7+r.t/38+r.j)*cell*.1*Math.sin(f*Math.PI);c.lineTo(x+(u-x)*f+nx/L*z,y+(v-y)*f+ny/L*z)}c.stroke()}
+   if(e===1){c.translate(u,v);c.rotate(r.t/160);c.fillStyle=`rgba(255,250,225,${a})`;star4(cell*.38)}
+  }
+  c.restore();
+ }
+ for(const b of bits){b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.985;b.vy+=cell*.0000105*dt*(b.star?.3:1);b.a+=.004*dt;const q=Math.max(0,1-b.t/b.life);c.save();c.translate(b.x,b.y);c.rotate(b.a);c.fillStyle=b.color;if(b.star){c.globalAlpha=q*(.55+.45*Math.sin(b.t/45));star4(b.r*1.7)}else{c.globalAlpha=q;c.beginPath();c.ellipse(0,0,b.r*1.5,b.r*.8,0,0,7);c.fill()}c.restore()}
+ bits=bits.filter(b=>b.t<b.life);rays=rays.filter(r=>r.t<r.life);
+ if(bits.length||rays.length)requestAnimationFrame(paint);else{drawing=false;c.clearRect(0,0,cell*N,cell*N)}
+}
+function shake(k=1){buzz(k>1?60:35);if(calm())return;const d=cell*.07*k;boardEl.animate([0,1,-1,.7,-.5,.2,0].map((q,i)=>({translate:`${q*d}px ${(i%2?-q:q)*d*.7}px`})),{duration:300+k*60})}
+// Партия. run_ меняется при выходе, чтобы недоигранные анимации остановились.
+let lv=0,L=null,B=null,left=0,need={},busy=true,run_=0,els=new Map(),snows=[],cursor=27,pick=-1,over=false,used=0,lateT=[],fuel=0,right=0,asked=0,row3=0,recent=[],gramAt=0,idle=0,nudged=[],spokeAt=0;
+const pos=i=>`${col(i)*100}% ${row(i)*100}%`,later=(t,f)=>{if(calm()||t<=0)f();else{const me=run_;lateT.push(setTimeout(()=>{if(me===run_)f()},t))}};
+const cur=document.createElement('div');cur.className='cur';
+function dress(el,p){el.className='p '+(p.stone?'rock':p.s?'power '+p.s:p.ice?'ice':'');const i=el.firstChild;if(p.stone||p.s){i.style.backgroundImage=img(p.stone?'stone':pw(p.s).pic);i.style.opacity=p.stone===1?.82:1}else{i.style.setProperty('--c',COLORS[p.k]);i.style.backgroundImage='';i.style.setProperty('background-image',`${img(L.w[p.k].pic)},radial-gradient(circle at 32% 22%,color-mix(in srgb,var(--c) 55%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 78%,#123))`)}}
+function addEl(p,i){const el=document.createElement('div');el.append(document.createElement('i'));dress(el,p);el.style.translate=pos(i);boardEl.append(el);els.set(p.id,el);return el}
+function layout(){
+ boardEl.replaceChildren();els.clear();snows=[];lateT.forEach(clearTimeout);lateT=[];
+ for(let i=0;i<N*N;i++)if(!B.hole[i]){const e=document.createElement('b');e.className='sq'+((col(i)+row(i))%2?' alt':'');e.style.translate=pos(i);boardEl.append(e)}
+ B.snow.forEach((l,i)=>{if(l){const e=document.createElement('b');e.className='snow';e.style.translate=pos(i);boardEl.append(e);snows[i]=e}});
+ B.g.forEach((p,i)=>p&&addEl(p,i));cur.hidden=true;boardEl.append(cur,cv);size();
+}
+const say=s=>$('#live').textContent=s,tip=s=>$('#tip').textContent=s;
+// Карточка слова под полем: то, что игрок только что собрал или нажал.
+function show_(w){$('#word').innerHTML=`<span class="ic" style="background-image:${img(w.pic)}"></span><span><b lang="en">${w.en}</b><span>[${w.ipa}]</span><small>${w.ru}</small></span>${hear(w.en)}`}
+function pop(i,text){if(calm())return;const e=document.createElement('div');e.className='pop';e.lang='en';e.textContent=text;boardEl.append(e);const[x,y]=mid(i),w=e.offsetWidth,X=Math.max(4,Math.min(cell*N-w-4,x-w/2)),Y=Math.max(4,y-cell*.4);e.animate([{translate:`${X}px ${Y}px`,scale:.5,opacity:0},{translate:`${X}px ${Y-cell*.3}px`,scale:1.1,opacity:1,offset:.25},{translate:`${X}px ${Y-cell*.5}px`,scale:1,opacity:1,offset:.75},{translate:`${X}px ${Y-cell}px`,opacity:0}],{duration:1100}).finished.finally(()=>e.remove())}
+// Задание: до пятого уровня слово и число, дальше число прописью, с девятого уровня описание вместо слова.
+const riddle=()=>lv>7,plural=w=>MANY[w.en]||w.en;
+function target(k,n){const w=L.w[k];return riddle()?w.def:`${lv>3?words(n):n} ${plural(w)}`}
+function goals(){
+ $('#goals').innerHTML=Object.entries(need).map(([k,n])=>{const w=L.w[k];return`<li data-k="${k}" class="${n?'':'ok'}${w&&riddle()?' long':''}"><button type="button">${w?riddle()?w.def:plural(w):EXTRA[k][0]}<i>${n||'✓'}</i></button></li>`}).join('');
+ $('#goals').querySelectorAll('li').forEach(li=>li.firstChild.addEventListener('click',()=>{const w=L.w[li.dataset.k];if(w){show_(w);speak(riddle()?w.def:w.en);if(riddle())tip(w.defRu)}else{speak(EXTRA[li.dataset.k][0]);tip(EXTRA[li.dataset.k][1])}}));
+}
+function bump(k){need[k]=Math.max(0,need[k]-1);const li=$(`#goals [data-k="${k}"]`);if(!li)return;li.classList.toggle('ok',!need[k]);li.querySelector('i').textContent=need[k]||'✓'}
+function hud(){$('#mv b').textContent=left;$('#mv').classList.toggle('low',left<4);$('#fuel').querySelectorAll('i').forEach((e,i)=>e.classList.toggle('on',i<fuel));$('#fuel').setAttribute('aria-label',`До вопроса ходов: ${2-fuel}`)}
+
+// Одна волна, которую посчитал Match3.burst.
+const T=k=>k<=0?0:135*k**.66,fade=el=>el.animate([{opacity:1},{opacity:.9,offset:.35},{opacity:0}],{duration:360,fill:'forwards'}).finished.finally(()=>el.remove());
+async function wave(w,chain,me){
+ const slow=!calm();
+ for(const f of w.fx)later(f.t,()=>{
+  if(f.type==='h'||f.type==='v'){ray({kind:'gust',i:f.at,v:f.type==='v',life:480});tone(660,0,.3,'triangle')}
+  else if(f.type==='t'){ray({kind:'boom',i:f.at,r:f.r,life:560,seed:Math.random()*6});shake(1.2);tone(80,0,.4,'sine',1.6)}
+  else if(f.type==='fly'){if(slow){const e=document.createElement('div');e.style.cssText=`z-index:7;background:${img('butterfly')} center/contain no-repeat`;boardEl.append(e);e.animate([{translate:pos(f.at)},{translate:`${(col(f.at)+col(f.to))*50+90}% ${(row(f.at)+row(f.to))*50-60}%`,scale:1.3,offset:.5},{translate:pos(f.to)}],{duration:f.ms,easing:'ease-in-out'}).finished.finally(()=>e.remove())}}
+  else{f.to.forEach((j,n)=>later(n*28,()=>ray({kind:'beam',i:f.at,j,life:460})));f.grow?.forEach(([j,s],n)=>later(260+n*45,()=>{const p=w.cleared.find(q=>q.i===j),el=p&&els.get(p.id);if(el)dress(el,{s})}))}
+ });
+ const pitch=TONES[Math.min(10,chain+1)];chime(pitch);buzz(Math.min(40,16+chain*4));
+ // Каждая новая волна показывает и произносит слово, которого собрано больше всего.
+ const count={};for(const q of w.cleared)if(q.k>=0)count[q.k]=(count[q.k]||0)+1;
+ const k=Object.keys(count).sort((a,b)=>count[b]-count[a])[0];
+ if(k!==undefined){const word=L.w[k],at=w.cleared.filter(q=>q.k==k);show_(word);pop(at[at.length>>1].i,word.en);if(performance.now()-spokeAt>900){spokeAt=performance.now();speak(word.en,true)}}
+ for(const q of w.cleared){const el=els.get(q.id);els.delete(q.id);if(!el)continue;later(q.t,()=>{spark(q.i,q.k<0?'#ffe3a0':COLORS[q.k],4,1,2);if(q.k>=0&&need[q.k]>0)bump(q.k);if(!slow)fade(el);else el.animate([{scale:1},{scale:1.22,offset:.35},{scale:0}],{duration:300,easing:'ease-in',fill:'forwards'}).finished.finally(()=>el.remove())})}
+ for(const s of w.snow)later(s.t,()=>{spark(s.i,'#fff',5,1.1,4);if(!s.left){snows[s.i].remove();bump('snow')}});
+ for(const s of w.stone)later(s.t,()=>{const el=els.get(s.id);if(!el)return;spark(s.i,'#b7c0cb',8,1.2,1);tone(150,0,.12,'square',.25);if(s.left)dress(el,{stone:s.left});else{els.delete(s.id);el.remove();bump('stone')}});
+ for(const s of w.thaw)later(s.t,()=>{els.get(s.id)?.classList.remove('ice');spark(s.i,'#d6f0ff',8,1.2,4);chime(1319);bump('ice')});
+ if(w.born.length)later(190,()=>{for(const b of w.born){const el=addEl(b,b.i),p=pw(b.s);chime(TONES[9]);spark(b.i,'#ffe3a0',4,1.2,7);if(slow)el.animate([{scale:0},{scale:1.4,offset:.6},{scale:1}],{duration:320});if(!over){show_(p);tip(`Новое усиление: ${p.ru}. Нажмите на него, и оно сработает.`)}}});
+ await wait(slow?Math.max(w.born.length?270:260,w.end+190):380);if(me!==run_)return;
+ let end=0;
+ for(const d of w.drops){
+  const el=d.fresh?addEl(d.fresh,d.path[0][0]):els.get(d.id),to=d.path.at(-1)[0];if(!el)continue;
+  el.style.translate=pos(to);if(!slow){el.animate([{opacity:.25},{opacity:1}],{duration:220});continue}
+  const ms=T(d.path.at(-1)[1]),start=d.path[0][1];end=Math.max(end,ms);
+  const frames=d.path.map(([i,k])=>({translate:pos(i),offset:T(k)/ms}));if(start>0)frames.unshift({translate:pos(d.path[0][0]),offset:0});
+  if(d.fresh){frames[0].opacity=0;frames.at(start>0?1:0).opacity=0;frames.at(start>0?2:1).opacity=1}
+  el.animate(frames,{duration:ms});
+ }
+ await wait(end+(end?60:0));
+}
+async function waves(w,me){for(let n=1;w;n++){await wave(w,n,me);if(me!==run_)return;w=B.next()}}
+async function play(a,b){
+ if(busy||over||!B.g[a]||!B.g[b])return;const me=run_;busy=true;quiet();setPick(-1);tip('');let w;
+ if(a===b){w=B.tap(a);if(!w){busy=false;return}}
+ else{
+  const ea=els.get(B.g[a].id),eb=els.get(B.g[b].id);w=B.swap(a,b);
+  if(!w){tone(170,0,.16,'sine',.8);say('Так ходить нельзя: ряд не получится.');if(!calm())await Promise.all([[ea,a,b],[eb,b,a]].map(([e,i,j])=>e.firstChild.animate([{translate:'0 0'},{translate:`${(col(j)-col(i))*45}% ${(row(j)-row(i))*45}%`,offset:.4},{translate:'0 0'}],{duration:260}).finished.catch(()=>{})));if(me===run_){busy=false;nudge()}return}
+  await Promise.all([[ea,b],[eb,a]].map(([e,i])=>{const from=e.style.translate;e.style.translate=pos(i);return calm()?0:e.animate([{translate:from},{translate:pos(i)}],{duration:150,easing:'ease-in-out'}).finished.catch(()=>{})}));if(me!==run_)return;
+ }
+ used++;left--;fuel++;hud();await waves(w,me);if(me!==run_)return;
+ if(B.done)return finish(me);
+ if(fuel>1){await question(me);if(me!==run_)return}
+ if(left<=0){over=true;await wait(300);if(me===run_)lose();return}
+ if(!B.moves().length){tip('Ходов не осталось, картинки перемешались.');B.shuffle();layout()}
+ busy=false;say(`Осталось ходов: ${left}`);nudge();
+}
+
+// ВОПРОСЫ. Вид вопроса зависит от того, насколько хорошо слово уже знакомо: узнать, услышать, вспомнить, вставить, написать, собрать фразу.
+function kind(w){
+ const s=mem(w).s,k=s===0?'pic':s===1?ears()?'ear':'back':s===2?'ru':s===3?'gap':s===4?'spell':s===5?'order':any(['def','spell','order','gap',ears()?'ear':'def']);
+ return k;
+}
+const clean=s=>s.replaceAll('*',''),others=(w,n)=>{const near=mix(LEVELS[w.lv].w.filter(x=>x!==w)),far=mix(met().filter(x=>x.lv!==w.lv));return mix([...near,...far].slice(0,mem(w).s>4?n+3:n)).slice(0,n)};
+// Показывает вопрос в host и ждёт ответа. Возвращает true, если ответ верный.
+function ask(host,w,how=kind(w)){return new Promise(done=>{
+ const gram=how==='gram',opts=gram||how==='spell'||how==='order'?null:mix([w,...others(w,3)]);let bad=0;
+ const see=`<span class="ic see" style="background-image:${img(w.pic)}"></span>`,button=(x,html)=>`<button type="button" data-ok="${x===w?1:0}">${html}</button>`,name=x=>button(x,`<span lang="en">${x.en}</span>`),pics=x=>`<button type="button" data-ok="${x===w?1:0}" aria-label="${x.ru}"><span class="ic" style="background-image:${img(x.pic)}"></span></button>`;
+ const help=text=>`<button type="button" class="hint">Перевод</button><p class="ru" hidden>${text}</p>`;
+ const gapped=(s,ru)=>`<p class="big" lang="en">${s}</p><p class="ru">${ru}</p>`;
+ const html={
+  pic:()=>`<p class="ask">Что это по-английски?</p>${see}`,
+  back:()=>`<p class="ask">Найдите картинку</p><p class="big" lang="en">${w.en}</p>`,
+  ear:()=>`<p class="ask">Послушайте и найдите картинку</p>${hear(w.en,'huge')}`,
+  ru:()=>`<p class="ask">Как это будет по-английски?</p><p class="big">${w.ru}</p>`,
+  def:()=>`<p class="ask">Какое это слово?</p><p class="big" lang="en">${w.def}</p>${help(w.defRu)}`,
+  gap:()=>`<p class="ask">Вставьте слово</p>${gapped(w.ex.replace(/\*.+?\*/,'_____'),w.exRu)}`,
+  gram:()=>`<p class="ask">Что подходит?</p>${gapped(w.q[0].replace('___','_____'),w.q[2])}`,
+  spell:()=>`<p class="ask">Напишите по буквам: ${w.ru}</p>${see}<p class="line2" lang="en"></p>`,
+  order:()=>`<p class="ask">Соберите предложение</p><p class="ru" style="font-size:19px">${w.exRu}</p><p class="line2" lang="en"></p>`}[how]();
+ const parts=how==='spell'?[...w.en]:how==='order'?clean(w.ex).split(' '):null;
+ host.innerHTML=html+(parts?`<div class="chips" lang="en">${mix(parts.filter(x=>x!==' ')).map(x=>`<button type="button">${x}</button>`).join('')}</div>`:gram?`<div class="opts three" lang="en">${mix(w.q[1]).map(x=>`<button type="button" data-ok="${x===w.q[1][0]?1:0}">${x}</button>`).join('')}</div>`:`<div class="opts">${opts.map(how==='ear'||how==='back'?pics:name).join('')}</div>`)+'<p class="said" role="status"></p>';
+ host.hidden=false;host.scrollTop=0;if(how==='ear')speak(w.en,true);
+ host.querySelector('.hint')?.addEventListener('click',e=>{e.target.hidden=true;host.querySelector('.ru').hidden=false});
+ const full=gram?w.q[0].replace('___',w.q[1][0]):how==='gap'||how==='order'?clean(w.ex):w.en;
+ const end=ok=>{
+  const s=host.querySelector('.said');if(!gram)grade(w,ok);speak(full,true);
+  if(ok){[7,9,11].forEach((n,i)=>chime(TONES[n],i*.07));buzz(25,40,35)}else{tone(262,0,.3);buzz(70)}
+  const why=gram?`<b lang="en">${full}</b><br>${w.rule[1]}`:`<b lang="en">${w.en}</b> [${w.ipa}] ${w.ru}${how==='gap'||how==='order'?`<br><span lang="en">${full}</span>`:''}`;
+  s.innerHTML=ok?`<b lang="en">${any(['Great!','Well done!','Perfect!','Correct!','Good job!'])}</b> ${gram?'':`<span lang="en">${w.en}</span>: ${w.ru}`}`:why;
+  if(ok){setTimeout(()=>done(true),gram||how==='gap'||how==='order'?1500:1000);return}
+  const b=document.createElement('button');b.type='button';b.className='btn';b.lang='en';b.textContent='Next';b.addEventListener('click',()=>done(false));s.after(b);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
+ };
+ if(parts){
+  let at=0;const line=host.querySelector('.line2'),chips=[...host.querySelectorAll('.chips button')],draw=()=>{line.textContent=how==='spell'?parts.map((x,i)=>i<at?x:x===' '?' ':'·').join(''):parts.slice(0,at).join(' ')||'…'};draw();
+  chips.forEach(b=>b.addEventListener('click',()=>{
+   if(parts[at]===' ')at++;
+   if(b.textContent===parts[at]){at++;b.disabled=true;tone(TONES[Math.min(11,3+at)],0,.15);draw();if(at===parts.length)end(bad<2)}
+   else{bad++;tone(170,0,.16);b.animate([0,-6,6,-3,0].map(x=>({translate:x+'px'})),{duration:220});
+    if(bad>2){at=parts.length;draw();chips.forEach(c=>c.disabled=true);end(false)}}
+  }));chips[0].focus({preventScroll:true});
+ }else{
+  const all=[...host.querySelectorAll('.opts button')];all.forEach(b=>b.addEventListener('click',()=>{if(all[0].disabled)return;all.forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('good')});const ok=b.dataset.ok==='1';if(!ok)b.classList.add('bad');end(ok)}));all[0].focus({preventScroll:true});
+ }
+})}
+// Какое слово спросить: чаще из этого уровня и хуже знакомое, иногда старое, которому пора повториться.
+function choose(pool,old=[]){
+ const fresh=a=>a.filter(w=>!recent.includes(w.en)),o=fresh(old).sort((a,b)=>mem(a).due-mem(b).due);
+ const from=fresh(pool).length?fresh(pool):pool,w=o.length&&Math.random()<.35?o[0]:mix(from).sort((a,b)=>mem(a).s-mem(b).s)[0];
+ recent=[...recent,w.en].slice(-2);return w;
+}
+async function question(me){
+ fuel=0;asked++;const host=$('#quiz'),g=asked%4===3,w=g?{q:L.gram[gramAt++%3],rule:L.rule,pic:''}:choose(L.w,due().filter(x=>x.lv<lv));
+ const ok=await ask(host,w,g?'gram':undefined);if(me!==run_)return;host.hidden=true;host.replaceChildren();hud();
+ if(!ok){row3=0;tip('Ничего страшного, это слово ещё вернётся.');boardEl.focus({preventScroll:true});return}
+ right++;row3++;left++;hud();const s=row3%3===0?'l':any(['h','v','t','p']),i=B.plant(s);
+ if(i!==null){const p=B.g[i];dress(els.get(p.id),p);spark(i,'#ffe3a0',6,1.2,8);const x=pw(s);show_(x);tip(`Верно! Ещё один ход и подарок: ${x.ru}, по-английски ${x.en}.`)}
+ $('#mv b').animate([{scale:1.6},{scale:1}],{duration:400});boardEl.focus({preventScroll:true});
+}
+
+// Окна.
+let onEsc=null;
+function card(html,buttons,esc){
+ box.innerHTML=html+'<div class="btns"></div>';onEsc=esc||null;
+ buttons.forEach(([name,fn],i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i?' line':'');b.innerHTML=name;b.addEventListener('click',()=>{wake();fn()});box.lastChild.append(b)});
+ if(!box.open)box.showModal();box.scrollTop=0;box.querySelector('.btns .btn')?.focus({preventScroll:true});
+}
+box.addEventListener('cancel',e=>{e.preventDefault();onEsc?.()});
+const en=(s,ru)=>`<span lang="en">${s}</span>${ru?`&nbsp;· ${ru}`:''}`;
+const flash=(w,i,n)=>`<div class="flash"><p class="count">Слово ${i+1} из ${n}</p><span class="ic" style="background-image:${img(w.pic)}"></span><h2 class="en" id="boxT" lang="en">${w.en}</h2><p class="ipa">[${w.ipa}] ${w.ru}</p>${hear(w.en)}<p class="ex" lang="en">${w.ex.replace(/\*(.+?)\*/,'<b>$1</b>')}</p><p>${w.exRu}</p></div>`;
+function teach(i,then){const w=L.w[i];card(flash(w,i,5),[[en(i<4?'Next':'OK'),()=>i<4?teach(i+1,then):then()],...(i?[[en('Back'),()=>teach(i-1,then)]]:[])],toMap);speak(w.en,true)}
+function open_(n){
+ lv=n;L=LEVELS[n];run_++;synth?.cancel();intro.hidden=true;game.hidden=false;if(history.state!=='play')history.pushState('play','');
+ game.className=['c-pasture','c-clay','c-sun','c-wool','c-sky','c-pasture','c-night','c-madder','c-wool','c-clay','c-pasture','c-sky'][n];
+ B=new Match3({map:L.map,snow:L.snow,set:[0,1,2,3,4],goal:Object.fromEntries(L.goal)});need={...B.need};left=16;used=fuel=right=asked=row3=gramAt=0;recent=[];over=false;busy=true;
+ $('#where').innerHTML=`${L.name}<small>${L.topic}</small>`;$('#quiz').hidden=true;layout();goals();hud();show_(L.w[0]);tip('');game.scrollIntoView({behavior:'instant'});
+ const start=()=>{
+  const list=L.goal.map(([k,c])=>target(k,c)),extra=Object.keys(need).filter(k=>EXTRA[k]),line=[...(list.length&&!riddle()?[`Collect ${list.join(' and ')}.`]:[]),...extra.map(k=>EXTRA[k][0]+'.')];
+  card(`<p>${num(L.up)} м · ${L.ru}</p><h2 id="boxT" lang="en">${L.topic}</h2><p>${L.topicRu}</p><div class="rule"><b>${L.rule[0]}</b><p>${L.rule[1]}</p></div><p style="margin-top:16px">Задание</p>${line.map(s=>`<p lang="en" style="font-size:21px;font-weight:600;margin-top:4px">${s}</p>`).join('')}${riddle()?L.goal.map(([k,c])=>`<p lang="en" style="font-size:19px;font-weight:600;margin-top:4px">Collect ${words(c)}: ${L.w[k].def}.</p>`).join('')+'<p>Догадайтесь, какая это картинка.</p>':extra.map(k=>`<p>${EXTRA[k][1]}.</p>`).join('')}<p>Ходов: ${left}. Верный ответ на вопрос даёт ещё один.</p>`,[[en('Start'),()=>{box.close();busy=false;boardEl.focus({preventScroll:true});nudge()}],[en('Words','слова'),()=>teach(0,start)]],toMap);
+  if(line.length)speak(line.join(' '),true);
+ };
+ L.w.some(w=>!mem(w).met)?teach(0,()=>{L.w.forEach(w=>{save.know[w.en]={...mem(w),met:true}});keep();start()}):start();
+}
+async function finish(me){
+ over=true;setPick(-1);[5,6,8,10,11].forEach((n,i)=>chime(TONES[n],i*.09));buzz(40,60,40,60,150);tip('');
+ for(let j=0;j<Math.min(left,8);j++){const i=B.plant(any(['h','v','t']));if(i===null)break;const p=B.g[i];dress(els.get(p.id),p);left--;hud();if(!calm())await wait(90);if(me!==run_)return}
+ if(B.cells(p=>p.s).length){await waves(B.blast(),me);if(me!==run_)return}
+ await wait(300);if(me!==run_)return;check(me);
+}
+// После поля все пять слов уровня спрашивают ещё раз, уже на следующей ступени.
+function check(me){
+ let list=mix(L.w);card(`<h2 id="boxT" lang="en">Word check</h2><p>Поле пройдено! Теперь проверим пять слов этого уровня.</p>`,[[en('Go'),async()=>{const n=await exam(5,()=>list.pop());if(me!==run_)return;right+=n;asked+=5;story()}]],toMap);
+}
+function story(){
+ card(`<h2 id="boxT" lang="en">${L.name}</h2><p>Прочитайте и ответьте на вопрос. Нажмите на предложение, чтобы услышать его и увидеть перевод.</p><div class="story" lang="en">${L.read.map(([e,r])=>`<button type="button" data-say="${e}">${e}<small lang="ru" hidden>${r}</small></button>`).join('')}</div><p style="margin-top:18px">Верно ли это?</p><p lang="en" style="font-size:21px;font-weight:600">${L.check[0]}</p>`,[[en('True','верно'),()=>result(L.check[1])],[en('False','неверно'),()=>result(!L.check[1])]],toMap);
+ box.querySelectorAll('.story button').forEach(b=>b.addEventListener('click',()=>b.lastChild.hidden=false));box.querySelectorAll('.btns .btn')[0].classList.add('line');
+}
+function result(read){
+ const sharp=asked>0&&right/asked>=.8,stars=1+sharp+read,was=save.stars[lv]||0,top=lv===LEVELS.length-1;save.stars[lv]=Math.max(was,stars);keep();
+ const mark=(ok,text)=>`<li class="${ok?'':'no'}"><b aria-hidden="true">★</b><span>${text}</span></li>`;
+ card(`<h2 id="boxT" lang="en">${top?'You are at the top!':any(['Well done!','Great job!'])}</h2><ul class="marks">${mark(true,'Задание выполнено')}${mark(sharp,`Верных ответов: ${right} из ${asked}${sharp?'':'. Звезду дают, если верных 80 из 100'}`)}${mark(read,read?'Текст понят':`Ошибка в вопросе к тексту. <span lang="en">${L.check[0]}</span> Это ${L.check[1]?'верно':'неверно'}`)}</ul><ul class="mine">${L.w.map(w=>`<li><span class="ic" style="background-image:${img(w.pic)}"></span><span lang="en">${w.en}</span>${mem(w).s>=LEARNT?' ✓':''}</li>`).join('')}</ul><p style="font-size:15px">Галочкой отмечены слова, которые вы уже знаете твёрдо. <a href="${L.href}" target="_blank" rel="noopener">Подробнее об этом по-русски</a></p>`,
+  [top?[en('Map','карта'),toMap]:[`${en('Next')}:&nbsp;<span lang="en">${LEVELS[lv+1].name}</span>`,()=>{box.close();open_(lv+1)}],[en('Again','ещё раз'),()=>{box.close();open_(lv)}],...(top?[]:[[en('Map','карта'),toMap]])],toMap);
+ speak(top?'You are at the top!':'Well done!',true);
+}
+// Ходы кончились: их можно заработать словами.
+function lose(){
+ card(`<h2 id="boxT" lang="en">Out of moves</h2><p>Ходы закончились. Ответьте на три вопроса: если верных хотя бы два, получите ещё пять ходов.</p>`,[[en('Earn 5 moves','заработать'),async()=>{
+  const me=run_,n=await exam(3,()=>choose(L.w));if(me!==run_)return;
+  if(n>1){box.close();left=5;fuel=0;over=false;busy=false;hud();tip('Ещё пять ходов ваши.');if(!B.moves().length){B.shuffle();layout()}boardEl.focus({preventScroll:true});nudge()}else card(`<h2 id="boxT" lang="en">Try again</h2><p>Верных ответов: ${n} из 3. Повторите слова и попробуйте ещё раз.</p>`,[[en('Try again','заново'),()=>{box.close();open_(lv)}],[en('Map','карта'),toMap]],toMap);
+ }],[en('Try again','заново'),()=>{box.close();open_(lv)}],[en('Map','карта'),toMap]],toMap);
+}
+// Несколько вопросов подряд в окне. next даёт очередное слово.
+async function exam(n,next,quit){
+ let ok=0;const me=run_;for(let i=0;i<n;i++){card(`<p class="ask" id="boxT">Вопрос ${i+1} из ${n}</p><div class="quiz"></div>`,quit?[[en('Stop','закончить'),quit]]:[],quit||(()=>{}));if(await ask(box.querySelector('.quiz'),next()))ok++;if(me!==run_)return ok}
+ return ok;
+}
+async function train(){
+ run_++;wake();recent=[];const me=run_,stop=()=>{run_++;box.close();map()},pool=()=>{const d=due();return d.length?d:met()};
+ const n=await exam(10,()=>choose(pool()),stop);if(me!==run_)return;
+ card(`<h2 id="boxT" lang="en">${n>7?'Excellent!':'Good practice!'}</h2><p>Верных ответов: ${n} из 10.</p>`,[[en('OK'),stop],[en('More','ещё десять'),train]],stop);
+}
+function toMap(){if(history.state==='play')history.back();else home()}
+function home(){run_++;quiet();synth?.cancel();lateT.forEach(clearTimeout);if(box.open)box.close();game.hidden=true;intro.hidden=false;map();scrollTo({top:0,behavior:'instant'})}
+addEventListener('popstate',()=>{if(history.state==='play'){if(game.hidden)history.back()}else if(!game.hidden)home()});
+if(history.state==='play')history.replaceState(null,'');
+
+// Подсказка хода после паузы.
+function quiet(){clearTimeout(idle);nudged.forEach(a=>a.cancel());nudged=[]}
+function nudge(){clearTimeout(idle);const me=run_;idle=setTimeout(()=>{if(me!==run_||busy||over||calm())return;const m=B.moves().filter(([a,b])=>a!==b);if(!m.length)return;const[a,b]=any(m),d=b-a===1?'10% 0':'0 10%',o=b-a===1?'-10% 0':'0 -10%';nudged=[[a,d],[b,o]].map(([i,t])=>els.get(B.g[i].id).firstChild.animate([{translate:'0 0'},{translate:t},{translate:'0 0'}],{duration:640,iterations:4}));nudge()},7000)}
+
+// Управление: сдвиг, два нажатия, нажатие на усиление, стрелки и Enter. Нажатая картинка называет себя.
+function setPick(i,keys){pick=i;if(i>=0)cursor=i;cur.classList.toggle('pick',i>=0);cur.hidden=i<0&&!keys;cur.style.translate=pos(cursor)}
+const cellAt=e=>{const r=boardEl.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);return x<0||y<0||x>=N||y>=N?-1:y*N+x};
+const nameIt=i=>{const p=B.g[i];if(!p||p.stone)return;const w=p.s?pw(p.s):L.w[p.k];show_(w);speak(w.en,true)};
+let drag=null;
+boardEl.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button)return;wake();if(busy||over)return;const i=cellAt(e);if(i<0||!B.g[i])return;
+ if(!B.free(i)){tip(B.g[i].stone?EXTRA.stone[1]+'.':EXTRA.ice[1]+'.');nameIt(i);return}
+ quiet();nudge();try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
+ if(pick>=0&&B.near(pick,i)){const a=pick;drag=null;play(a,i);return}
+ drag={i,x:e.clientX,y:e.clientY,same:pick===i};setPick(i);
+});
+boardEl.addEventListener('pointermove',e=>{
+ if(!drag||busy)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.max(Math.abs(dx),Math.abs(dy))<cell*.35)return;
+ const{i}=drag;drag=null;let u=col(i),v=row(i);Math.abs(dx)>Math.abs(dy)?u+=Math.sign(dx):v+=Math.sign(dy);const to=v*N+u;
+ if(u<0||v<0||u>=N||v>=N||!B.g[to]||!B.free(to)){setPick(-1);return}play(i,to);
+});
+boardEl.addEventListener('pointerup',()=>{if(!drag)return;const{i,same}=drag;drag=null;if(B.g[i]?.s)play(i,i);else if(same)setPick(-1);else nameIt(i)});
+boardEl.addEventListener('pointercancel',()=>{drag=null;setPick(-1)});
+const label=i=>{const p=B.g[i];return`${!p?'Пусто':p.stone?'Камень':p.s?pw(p.s).en:L.w[p.k].en+(p.ice?', во льду':'')}. Ряд ${row(i)+1}, место ${col(i)+1}`};
+boardEl.addEventListener('keydown',e=>{
+ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(d){e.preventDefault();wake();if(busy||over)return;const x=col(cursor)+d[0],y=row(cursor)+d[1];if(x<0||y<0||x>=N||y>=N)return;const to=y*N+x;if(pick>=0){const a=pick;cursor=to;if(!B.g[to])setPick(-1,true);else play(a,to);return}cursor=to;setPick(-1,true);say(label(to))}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(busy||over||!B.g[cursor])return;if(pick>=0){if(B.g[pick].s)play(pick,pick);else setPick(-1,true)}else if(B.free(cursor)){setPick(cursor);nameIt(cursor)}}
+ else if(e.key==='Escape'&&pick>=0){e.preventDefault();setPick(-1,true)}
+});
+$('#toMap').addEventListener('click',toMap);
+const muted=()=>$('#sound').setAttribute('aria-pressed',!save.mute);$('#sound').addEventListener('click',()=>{save.mute=!save.mute;keep();muted();if(save.mute)synth?.cancel();else{wake();chime(TONES[5])}});muted();
+
+// Начальный экран.
+function map(){
+ const now=opened(),got=save.stars.reduce((a,b)=>a+(b||0),0),known=WORDS.filter(w=>mem(w).s>=LEARNT).length,m=met(),d=due().length;
+ $('.stops').innerHTML=LEVELS.map((l,i)=>{const s=save.stars[i]||0,shut=i>now;return`<li style="left:${l.at[0]/4}%;top:${l.at[1]/5}%"><button type="button" class="${s?'done':i===now?'now':''}"${shut?' aria-disabled="true"':''} aria-label="Уровень ${i+1}, ${l.ru}, ${l.topicRu}${s?`, звёзд: ${s}`:shut?', ещё закрыт':''}">${i+1}${s?`<em aria-hidden="true">${'★'.repeat(s)}</em>`:''}<small aria-hidden="true" lang="en">${l.name}</small></button></li>`}).join('');
+ $('.stops').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{if(i<=opened()){wake();open_(i)}}));
+ $('#start').textContent=got?`Go on: ${LEVELS[now].name}`:'Play';$('#train').hidden=!m.length;$('#train').innerHTML=en('Practise',d?`повторить слова: ${d}`:'повторить слова');
+ $('#best').hidden=!m.length;$('#best').textContent=`Твёрдо выучено слов: ${known} из ${WORDS.length}. Звёзд: ${got} из ${LEVELS.length*3}.`;
+ $('#dict').innerHTML=LEVELS.map(l=>`<h3 lang="en">${l.topic}<small lang="ru">${l.topicRu}</small></h3><ul>${l.w.map(w=>`<li><button type="button" data-say="${w.en}"><span class="ic" data-pic="${w.pic}"></span><span><b lang="en">${w.en}</b><em>[${w.ipa}]</em><br>${w.ru}<span class="know" role="img" aria-label="Знание: ${Math.min(LEARNT,mem(w).s)} из ${LEARNT}">${Array.from({length:LEARNT},(_,i)=>`<i class="${i<mem(w).s?'on':''}"></i>`).join('')}</span></span></button></li>`).join('')}</ul>`).join('');
+ $('#dict').querySelectorAll('[data-pic]').forEach(e=>seen.observe(e));
+}
+const seen=new IntersectionObserver(a=>a.forEach(({isIntersecting,target:e})=>{if(isIntersecting){e.style.backgroundImage=img(e.dataset.pic);seen.unobserve(e)}}),{rootMargin:'400px'});
+$('#way').setAttribute('d','M'+LEVELS.map(l=>l.at.join(' ')).join('L'));
+$('#powers').innerHTML=Object.values(POWER).map(([e,ru,pic,ipa,text])=>`<li><span class="ic" style="background-image:${img(pic)}"></span><span><b><span lang="en">${e}</span>, ${ru}</b>${text}</span></li>`).join('');
+$('#start').addEventListener('click',()=>{wake();open_(opened())});$('#train').addEventListener('click',train);
+map();
+}
+</script></body></html>

@@ -13,6 +13,7 @@ IMAGE = "photos/dombay.jpg"
 IMAGE_ALT = "Горы над Домбаем"
 IMAGES = {"quiz.html": ("photos/quiz.jpg", "Викторина «Знаешь ли ты Карачай?»"),
           "game.html": ("photos/game.jpg", "Игра «Дорога на Минги-Тау»"),
+          "english.html": ("photos/english.jpg", "Игра Road to Elbrus: английский в игре «три в ряд»"),
           "map-game.html": ("photos/map-game.jpg", "Игра «Собери карту республики»")}  # своя картинка для превью
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- site-meta -->", "<!-- /site-meta -->"
